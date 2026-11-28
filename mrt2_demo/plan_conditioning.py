@@ -33,12 +33,18 @@ def _described_part(part, name):
 def score_stream_style(style, state, *, lead_voice=None, guitar_riff=False):
     """Describe the current audible lineup before any background style cues."""
     active = [part for part in state.layers if part.active and part.level > 0 and part.density > 0]
-    if guitar_riff and (style or "").strip().casefold() in {"", "solo drum groove", "drum groove"}:
-        # The neutral kit and bass setup already has a clean electric lead in the score.
-        roles = {"gm_27": "clean electric lead guitar playing a clear melodic riff",
-                 "bass": "fingered electric bassline underneath", "drums": "steady acoustic drums"}
+    if (style or "").strip().casefold() in {"", "solo drum groove", "drum groove"}:
         players = {part.name: part for part in active}
-        return english_style(", ".join(_described_part(players[name], role) for name, role in roles.items()))
+        if guitar_riff:
+            roles = {"gm_27": "clean electric lead guitar playing a clear melodic riff",
+                     "bass": "fingered electric bassline underneath", "drums": "steady acoustic drums"}
+            return english_style(", ".join(_described_part(players[name], role) for name, role in roles.items()))
+        if not lead_voice and state.key is None and players.keys() == {"drums", "lead"} and state.last_ai_motif:
+            phrase = sorted(state.last_ai_motif, key=lambda note: note.start)
+            if all(left.end <= right.start + 1e-9 for left, right in zip(phrase, phrase[1:])):
+                lead = _described_part(players["lead"], "acoustic piano playing a clear single-note lead melody")
+                drums = _described_part(players["drums"], "steady acoustic drum kit")
+                return english_style(f"{lead}, {drums}, instrumental")
     names = [part_name(lead_voice if part.name == "lead" and lead_voice else part.name) for part in active]
     joined = ", ".join(names)
     families = {part.name for part in active}

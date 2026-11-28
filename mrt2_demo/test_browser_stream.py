@@ -112,6 +112,31 @@ def test_guitar_chords_keep_the_original_style_condition(model):
     assert model.prompts == ["drum kit, bass, electric guitar (clean), drum groove"]
 
 
+@pytest.mark.parametrize(("requested_voice", "style", "chord", "expected"), [
+    (None, "solo drum groove", False,
+     "acoustic piano playing a clear single-note lead melody, steady acoustic drum kit, instrumental"),
+    ("gm_73", "solo drum groove", False, "drum kit, flute, drum groove"),
+    (None, "dusty boom bap", False, "drum kit, lead melody, dusty boom bap"),
+    (None, "solo drum groove", True, "drum kit, lead melody, drum groove"),
+])
+def test_keyless_lead_uses_explicit_voice_or_neutral_default(model, requested_voice, style, chord, expected):
+    clock = BarClock(SR)
+    backing = JamState(tempo_bpm=90, key=None, layers=(Layer("drums"), Layer("bass", active=False),
+        Layer("keys", active=False), Layer("lead", active=False)))
+    phrase = (Note(64, .25, .5, instrument="lead"),)
+    if chord:
+        phrase += (replace(phrase[0], pitch=67),)
+    lead = replace(backing, layers=(*backing.layers[:-1], Layer("lead")), last_ai_motif=phrase)
+    playback = stream.BrowserMRT2Stream(style, "mrt2_small", lead_voice=requested_voice)
+    drum = Note(36, 0., .125, instrument="drums")
+    consume(playback.open_bar(PlaybackBar(clock.reserve(90), (drum,), state=backing), SR))
+    parts = (replace(drum, start=4.), *(replace(note, start=note.start + 4.) for note in phrase))
+    consume(playback.open_bar(PlaybackBar(clock.reserve(90), parts, state=lead), SR))
+    assert model.prompts[-1] == expected
+    assert sum(frame[PITCH_KEY][64] == 2 for frame, _ in model.frames) == 1
+    assert "lead" not in model.prompts[0]
+
+
 @pytest.mark.parametrize(("tempo", "beats"), [(120, 4), (110, 2)])
 def test_mrt2_guitar_mix_protects_backing_and_replays_the_same_pcm(monkeypatch, model, tempo, beats):
     monkeypatch.setattr(stream, "SCORE_STREAM_LEAD_S", 10.)
