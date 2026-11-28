@@ -14,7 +14,7 @@ from jammate.analysis.key import estimate_key
 from jammate.analysis.tempo import tempo_from_onsets
 from jammate.contracts.adapters import to_legacy_phrase
 from jammate.contracts.input_event import _unique_object
-from jammate.generate.harmony import PROGRESSIONS, progression
+from jammate.generate.harmony import PROGRESSIONS, harmony_cycle, progression
 from jammate.generate.motif_backing import has_melodic_contour
 from jammate.instruments import ADDED_INSTRUMENTS, added_program
 from jammate.interaction import Layer
@@ -478,15 +478,24 @@ def prepare_opening(events, config, programs, *, tempo_override=None, key_overri
         auto_harmony=key is not None and any(name not in {"drums", "lead"} for name in selected),
         interaction=replace(base.interaction, allow_initiative=len(selected) > 1),
     )
+    lineup = [{"name": name, "label": instruments[name]} for name in selected]
+    names = "、".join(instrument["label"] for instrument in lineup)
+    settings = [f"{bpm:g} BPM"]
+    if key is not None:
+        settings.append(key.name)
+    reason = f"以{names}开场，{'，'.join(settings)}。"
+    if cycle := harmony_cycle(state):
+        reason += f"和弦依次为{'、'.join(chord.name for chord in cycle)}。"
     reply_text = reply.text.replace(config.api_key, "[redacted]")
     selection = {"mode": "warm", "requested_model": config.model, "model": reply.model, "usage": reply.usage,
                  "reply": reply_text[:8000], "reply_truncated": len(reply_text) > 8000,
-                 "instruments": [{"name": name, "label": instruments[name]} for name in selected],
+                 "instruments": lineup,
                  "settings": {"tempo_bpm": bpm, "tempo_source": tempo_source,
                               "key": key.name if key else None, "key_source": "text" if text_key else "model" if key else None,
                               "rhythm_source": rhythm_source,
                               "rhythm_beats_zero_based": list(rhythm.onset_beats) if rhythm else []},
-                 "reason": data["reason"].replace(config.api_key, "[redacted]")[:500]}
+                 "reason": reason,
+                 "model_reason": data["reason"].replace(config.api_key, "[redacted]")[:500]}
     return state, selection
 
 

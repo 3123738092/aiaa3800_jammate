@@ -359,7 +359,7 @@ def test_text_can_supply_exact_opening_bpm_key_and_beats_without_audio():
             return ModelReply(json.dumps({
                 "tempo_bpm": 100, "rhythm_steps": [0, 4, 8, 12], "tonic": 0, "mode": "major",
                 "chords": [{"offset": 0, "quality": "maj"}, {"offset": 7, "quality": "maj"}],
-                "instruments": ["drums", "harp"], "reason": "Selected ensemble",
+                "instruments": ["drums", "harp"], "reason": "Use 100 BPM in C major with C and E.",
             }), "fixture-model", {})
 
     event = from_text("92 BPM，D 大调，4/4，每小节在第 1、2.5、4 拍起音", session_id="text-opening")
@@ -367,6 +367,9 @@ def test_text_can_supply_exact_opening_bpm_key_and_beats_without_audio():
     assert state.tempo_bpm == 92 and state.key.name == "D major"
     assert state.beats_per_bar == 4
     assert selection["settings"]["rhythm_source"] == "text"
+    assert "92 BPM" in selection["reason"] and "D major" in selection["reason"]
+    assert "D、A" in selection["reason"] and "100 BPM" not in selection["reason"]
+    assert selection["model_reason"] == "Use 100 BPM in C major with C and E."
     with ThreadPoolExecutor(1) as workers:
         jam = BrowserJam(92, RuleAgent, workers, opening=(state, (event,), selection))
         jam.reserve()

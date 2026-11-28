@@ -286,7 +286,8 @@ async function inspect(active) {
     trace(id, 'capture', 'accepted', data.opening.suggestion);
     trace(id, 'input_event', 'received', data.opening.input_events);
     if (data.opening.model) trace(id, 'model_response', 'completed', {
-      model: data.opening.model, reason: data.opening.reason, response: data.opening.reply,
+      model: data.opening.model, reason: data.opening.model_reason ?? data.opening.reason,
+      response: data.opening.reply, opening_summary: data.opening.reason,
     });
     trace(id, 'band_plan', 'scheduled', data.opening.melody_replay_plan ?? data.opening.mrt2_plan ?? data.opening.solo_plan ?? data.opening.rhythm_plan);
     trace(id, 'render', data.opening.mrt2_preview?.status, data.opening.mrt2_preview);
