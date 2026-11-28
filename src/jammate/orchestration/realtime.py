@@ -170,8 +170,8 @@ class RealtimeSession:
         return self._sample
 
     @property
-    def has_pending_change(self) -> bool:
-        return self._queued is not None
+    def pending_change_bar(self) -> int | None:
+        return self._queued.decision.slot.bar if self._queued else None
 
     def schedule_window(self) -> tuple[ScheduleSlot, ...]:
         """Upcoming writable boundaries in the same sample domain as advance_to."""

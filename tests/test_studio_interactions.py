@@ -196,6 +196,37 @@ def test_stream_can_change_tempo_after_reserved_short_bars(monkeypatch, command)
         assert after["turns"] == before["turns"]
 
 
+def test_stream_replaces_an_older_plan_before_it_enters_the_audio_buffer(monkeypatch):
+    monkeypatch.setattr(BrowserJamService, "mrt2_stream_available", staticmethod(lambda: True))
+    with closing(BrowserJamService()) as service:
+        opening = service.dispatch("start", {"renderer": "mrt2_stream", "stream_lookahead": True,
+            "opening_mode": "cold", "meter": "6/8", "bpm": 110, "opening": {"text": "只要鼓点"}})
+        jam = service.sessions[opening["session"]]
+        jam.poll(0, 0, 3)
+        old = jam.submit("把速度调到 100 BPM")
+        jam.future.result(timeout=3)
+        previous_turn = jam.debug_turns[old["id"]]
+        old_plan = previous_turn["bound_plan"]
+        assert old_plan["effective_at"]["bar"] > jam.last_reserved_bar()
+        assert previous_turn["feedback"]["status"] == "scheduled"
+
+        new = jam.submit("把速度调到 120 BPM")
+        assert new["status"] != "buffered"
+        jam.future.result(timeout=3)
+        assert previous_turn["feedback"]["status"] == "superseded"
+        assert "playback_receipt" not in previous_turn
+        assert jam.manager.plan_status(old_plan["plan_id"]) == "cancelled"
+        assert jam.feedback["status"] == "scheduled"
+        for _ in range(12):
+            packet = jam.packet
+            view = jam.poll(packet["bar"], packet["start"], jam.last_reserved_bar())
+            assert view["bpm"] in {110, 120}
+            assert view["feedback"]["id"] == new["id"]
+            if view["feedback"]["status"] == "applied":
+                break
+        assert view["feedback"]["status"] == "applied" and view["bpm"] == 120
+
+
 def test_stream_defers_an_edit_if_a_previous_plan_is_already_in_the_buffer(monkeypatch):
     monkeypatch.setattr(BrowserJamService, "mrt2_stream_available", staticmethod(lambda: True))
     with closing(BrowserJamService()) as service:
@@ -218,6 +249,10 @@ def test_stream_defers_an_edit_if_a_previous_plan_is_already_in_the_buffer(monke
             jam.poll(packet["bar"], packet["start"], jam.last_reserved_bar())
         assert jam.playing.started.plan_id == plan["plan_id"]
         assert jam.manager.state.tempo_bpm == 100
+        previous = jam.debug_turns[old["id"]]
+        assert previous["feedback"]["status"] == "applied"
+        assert previous["playback_receipt"]["bar"] == previous["feedback"]["playback"]["bar"] == boundary
+        assert jam.feedback["id"] == newer["id"]
 
 
 def test_named_guitar_riff_and_followups_keep_the_same_part():

@@ -481,16 +481,19 @@ class BrowserJam:
                                 if self.is_current(event_id) and self.manager.state.playing:
                                     self.preview_status = {"status": "generating", "event": event_id}
                                     self.preview_future = self.preview_workers.submit(self.finish_plan_preview, *job)
+                            feedback = row["feedback"]
+                            fields = {"status": "applied", "playback": {
+                                "bar": started, "sample": bar.started.start_sample,
+                                "mode": "mrt2_conditioning" if self.mrt2_stream else "rendered_score",
+                            }}
+                            if self.renderer == "mrt2_stream" and not feedback.get("keeps_material"):
+                                fields["message"] = (feedback.get("partial_result")
+                                                     or "正在播放按本轮编排生成的 MRT2 伴奏。")
+                            if self.feedback and self.feedback["id"] == event_id:
+                                self.update_feedback(**fields)
+                            else:
+                                self.record_turn(event_id, feedback={**feedback, **fields})
                             break
-                    if self.feedback and self.feedback.get("plan") == bar.started.plan_id:
-                        fields = {}
-                        if self.renderer == "mrt2_stream" and not self.feedback.get("keeps_material"):
-                            fields["message"] = (self.feedback.get("partial_result")
-                                                 or "正在播放按本轮编排生成的 MRT2 伴奏。")
-                        self.update_feedback(status="applied", playback={
-                            "bar": started, "sample": bar.started.start_sample,
-                            "mode": "mrt2_conditioning" if self.mrt2_stream else "rendered_score",
-                        }, **fields)
                 if self.deferred is not None and started >= self.deferred_after:
                     batch, self.deferred = self.deferred, None
                     self.begin(*batch)
@@ -570,8 +573,17 @@ class BrowserJam:
                     self.preview_future.cancel()
                 self.preview_job = None
                 self.preview_status = None
-            if self.feedback and self.feedback["status"] in {"buffered", "thinking", "waiting_ready", "arranging"}:
-                self.update_feedback(status="superseded")
+            reserved_bar = self.last_reserved_bar()
+            pending_bar = self.runtime.pending_change_bar
+            # Already issued audio must play as promised. A plan outside that
+            # range is still replaceable by the latest accepted input.
+            can_plan_ahead = (self.stream_lookahead and self.playing is not None and self.deferred is None
+                              and (pending_bar is None or pending_bar > reserved_bar))
+            supersedable = {"buffered", "thinking", "waiting_ready", "arranging"}
+            if can_plan_ahead:
+                supersedable.add("scheduled")
+            if self.feedback and self.feedback["status"] in supersedable:
+                self.update_feedback(status="superseded", message="已被新的指令替换。")
             self.feedback = {"id": event.event_id, "text": label, "source": event.source, "status": "thinking"}
             self.debug_turns[event.event_id] = {"input_event": event.to_dict(), "feedback": self.feedback}
             if suggestion:
@@ -580,14 +592,9 @@ class BrowserJam:
                 self.debug_turns[event.event_id]["input_events"] = [item.to_dict() for item in batch]
             if len(self.debug_turns) > DEBUG_HISTORY:
                 del self.debug_turns[next(iter(self.debug_turns))]
-            # Scored MRT2 input registers material without changing the
-            # sounding backing. Plan past the buffer while it plays, unless a
-            # previous plan still needs to receive its playback acknowledgement.
-            can_plan_ahead = (self.stream_lookahead and self.playing is not None
-                              and self.deferred is None and not self.runtime.has_pending_change)
             if self.reserved is not None and not can_plan_ahead:
                 self.deferred = batch
-                self.deferred_after = self.last_reserved_bar()
+                self.deferred_after = reserved_bar
                 self.update_feedback(status="buffered")
             else:
                 self.begin(*batch)

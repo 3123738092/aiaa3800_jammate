@@ -298,7 +298,8 @@ async function inspect(active) {
     trace(id, 'input_event', 'received', turn.input_events ?? turn.input_event);
     trace(id, 'jam_state', 'received', turn.decision_state);
     trace(id, 'model_response', turn.error ? 'error' : 'received', turn.decision);
-    trace(id, 'band_plan', turn.plan_status?.status ?? turn.feedback?.status, turn.bound_plan ?? turn.proposed_plan);
+    const planStatus = turn.plan_status === 'pending' ? 'scheduled' : turn.plan_status;
+    trace(id, 'band_plan', planStatus ?? turn.feedback?.status, turn.bound_plan ?? turn.proposed_plan);
     trace(id, 'arrangement', turn.arrangement?.status, turn.arrangement);
     trace(id, 'render', turn.inference?.status ?? 'prepared', turn.inference ?? turn.renderer_input);
     trace(id, 'playback', 'applied', turn.playback_receipt);
