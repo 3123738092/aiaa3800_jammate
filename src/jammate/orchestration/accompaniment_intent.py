@@ -26,6 +26,8 @@ _REPLAY = re.compile(
     rf"(?:(?:请|先)?(?:照着|原样复奏){_INPUT_PHRASE}(?:弹(?:一遍)?)?(?:\s*(?:不要自由发挥|不要改音|别改音))?"
     r"|(?:replay|repeat|echo) (?:this|the uploaded) (?:melody|riff|hummed phrase)(?: exactly)?)"
 )
+_USER_PHRASE = re.compile(r"(?:接下来|先)?我(?:来|自己)(?:弹|唱)(?:下(?:一)?句|这(?:一)?句|一段)?")
+_LEAVE_SPACE = re.compile(r"(?:(?:请|你|请你)?给我留(?:一点|点|些)?空间|先别接(?:我的)?(?:下一句|这句))")
 _PRESERVE = ["tempo", "key", "progression", "playing"]
 
 
@@ -34,7 +36,18 @@ def accompaniment_plan(request, plan_id):
         return None
     if len(request.events) == 2:
         return _uploaded_phrase(request, plan_id)
-    text = " ".join(speech_clauses(request.events))
+    clauses = speech_clauses(request.events)
+    if (len(clauses) == 2 and request.events[0].provenance.get("target") in {None, "band", "lead", "motif"}
+            and any(_USER_PHRASE.fullmatch(a) and _LEAVE_SPACE.fullmatch(b)
+                    for a, b in (clauses, clauses[::-1]))):
+        state = request.state
+        actions = []
+        if state.layer("lead").active:
+            actions.append({"action": "REMOVE_LAYER", "scope": "lead", "strength": .5, "parameters": {}})
+        preserve = [*_PRESERVE, "groove", *(f"layer:{p.name}" for p in state.layers if p.name != "lead")]
+        return make_plan(state, request.events, plan_id, "LISTEN", actions, preserve, {}, 1,
+                         "主旋律给你，伴奏照旧。", [])
+    text = " ".join(clauses)
     if _KEEP_AND_THIN.fullmatch(text):
         return _thin_with_phrase(request, plan_id)
     if _RESTORE.fullmatch(text):

@@ -127,6 +127,51 @@ def test_stream_can_develop_a_hummed_phrase_over_drums_without_a_session_key(pit
             with_jam.close()
 
 
+def test_stream_leaves_the_next_phrase_to_the_user_then_plays_the_new_take():
+    def unavailable_provider():
+        raise AssertionError("the user explicitly asked to take the next phrase")
+
+    initial = JamState(session_id="motif-jam", layers=(Layer("drums"), Layer("bass"), Layer("keys"),
+                                                     Layer("lead", active=False)))
+    with ThreadPoolExecutor(1) as workers:
+        jam = BrowserJam(96, unavailable_provider, workers, renderer="mrt2_stream",
+                         opening=(initial, (), {"reason": "Fixture", "instruments": []}))
+        try:
+            runtime = jam.runtime
+            runtime.advance_to(0)
+            text = from_text("照着我上传的这段哼唱弹，不要自由发挥。", session_id=jam.id)
+            jam.submit_event(text, humming(jam.id, "first-take", (60, 64, 67, 69)))
+            jam.future.result(timeout=3)
+            first = runtime.preview_next_bar()
+            runtime.advance_to(first.timing.start_sample)
+            assert for_layer(first.notes, "lead")
+
+            jam.submit("我来弹下一句，你给我留空间。")
+            jam.future.result(timeout=3)
+            offered = runtime.preview_next_bar()
+            assert offered.plan.to_dict()["strategy"] == "LISTEN"
+            assert [(a["action"], a["scope"]) for a in offered.plan.actions] == [("REMOVE_LAYER", "lead")]
+            assert offered.notes == prepare_bar(initial, offered.timing.bar_index)
+            assert jam.manager.state.layer("lead").active
+            confirmed, = runtime.advance_to(offered.timing.start_sample)
+            assert confirmed.started.plan_id == offered.plan.plan_id
+            assert jam.manager.state.layers == initial.layers
+            assert jam.manager.state.current_motif_id == "motif_first-take"
+            waiting = runtime.preview_next_bar()
+            assert waiting.notes == prepare_bar(initial, waiting.timing.bar_index)
+            runtime.advance_to(waiting.timing.start_sample)
+
+            text = from_text("照着我上传的这段哼唱弹。", session_id=jam.id)
+            jam.submit_event(text, humming(jam.id, "new-take", (67, 64, 62, 60)))
+            jam.future.result(timeout=3)
+            reply = runtime.preview_next_bar()
+            assert [a["action"] for a in reply.plan.actions] == ["ADD_LAYER", "ECHO_MOTIF"]
+            assert reply.plan.actions[-1]["parameters"]["motif_id"] == "motif_new-take"
+            assert tuple(n.pitch for n in for_layer(reply.notes, "lead")) == (67, 64, 62, 60)
+        finally:
+            jam.close()
+
+
 def test_stream_continues_the_played_phrase_and_restores_the_prior_backing():
     def unexpected_provider():
         raise AssertionError("an explicit audio operation does not need the model to choose its action")
