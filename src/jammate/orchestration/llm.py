@@ -19,7 +19,7 @@ from .plans import make_plan
 from .llm_config import LLMConfig, LLMConfigurationError
 from .transitions import project
 from .context import select_state
-from .tempo_intent import explicit_tempo, speech_clauses, tempo_hold, validate_tempo_plan
+from .tempo_intent import explicit_tempo, requested_compound_tempo, speech_clauses, tempo_hold, validate_tempo_plan
 from .explicit_request import explicit_mix_plan, explicit_request, request_hold, validate_request_plan
 from .initiative import initiative_plan
 from .key_intent import explicit_key_plan
@@ -242,6 +242,9 @@ def validate_plan(plan, events, state):
     """Execution invariants, not a second natural-language interpreter."""
     target = project(state, plan)
     data = plan.to_dict()
+    if ((intent := requested_compound_tempo(events)) is not None and not intent.refusal(state)
+            and target.tempo_bpm != float(intent.target(state))):
+        raise PlanError(f"transport must apply {intent.target(state)} BPM even if a separate request is unavailable")
     if (cycle := requested_ordinal_cycle(events, state)) is not None and harmony_cycle(target) != cycle:
         expected = " → ".join(chord.name for chord in cycle)
         raise PlanError(f"exact chord replacement requires {expected}; keep the other chords in order")
@@ -448,6 +451,14 @@ class LLMAgent:
             )
         if request:
             prompt += "\n\n" + request.guide(state)
+        elif (intent := requested_compound_tempo(events)) is not None and not intent.refusal(state):
+            prompt += (
+                f"\n\nThe user explicitly requests {intent.target(state)} BPM. Set transport.tempo_bpm "
+                "to that value and omit tempo from preserve if it changes. Apply the independent musical "
+                "changes that the current state supports. If an adjustment targets a part that is absent "
+                "or muted, report it in unresolved unless the user also asks for that part to play. "
+                "To keep the melody, use layer:lead and only use motif:<id> when that ID appears in the schema."
+            )
         if (cycle := requested_ordinal_cycle(events, state)) is not None:
             expected = " → ".join(chord.name for chord in cycle)
             prompt += (

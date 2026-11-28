@@ -18,7 +18,7 @@ _UNIT = r"(?:bpm|拍每分钟)"
 _SET_VERBS = r"调整到|调到|调至|设成|设到|设为|改到|改为|改成|提高到|提高至|提到|升到|升至"
 _SET = re.compile(
     rf"(?:(?:请|只)?\s*(?:把|将)?\s*(?:速度|bpm)\s*(?:{_SET_VERBS})\s*{_NUMBER}(?:\s*{_UNIT})?"
-    rf"|(?:请\s*)?(?:set(?:\s+the)?\s+(?:tempo|speed)(?:\s+to)?|设到|设为|改成)\s*{_NUMBER}\s*{_UNIT})"
+    rf"|(?:请\s*)?(?:set(?:\s+the)?\s+(?:tempo|speed)(?:\s+to)?|{_SET_VERBS}|大拍)\s*{_NUMBER}\s*{_UNIT})"
 )
 _DOWN = re.compile(rf"(?:(?:从(?:当前速度|现在这个数))?\s*(?:再)?\s*(?:减(?:慢)?|降(?:低)?|慢)|(?:reduce|decrease)(?:\s+tempo)?\s+by)\s*{_NUMBER}\s*{_UNIT}")
 _UP = re.compile(rf"(?:(?:从(?:当前速度|现在这个数))?\s*(?:再)?\s*(?:加(?:快)?|升(?:高)?|快)|(?:increase|raise)(?:\s+tempo)?\s+by)\s*{_NUMBER}\s*{_UNIT}")
@@ -93,6 +93,21 @@ def explicit_tempo(events):
     if len(requests) != 1:
         return None
     return tempo_clause(requests[0])
+
+
+def requested_compound_tempo(events):
+    """Find an explicit BPM clause while leaving separate musical changes to the agent."""
+    clauses = speech_clauses(events)
+    if len(clauses) < 2:
+        return None
+    matches = []
+    for clause in clauses:
+        clause = re.sub(r"^(?:同时|并且|并|and\s+|also\s+)\s*", "", clause)
+        if (intent := tempo_clause(clause)) is not None:
+            matches.append(intent)
+        elif re.search(r"bpm|拍每分钟|速度|原速|\btempo\b|^(?:不$|不对|等等|等一下|算了|如果)", clause):
+            return None
+    return matches[0] if len(matches) == 1 and matches[0].mode == "set" else None
 
 
 def validate_tempo_plan(intent, state, plan):

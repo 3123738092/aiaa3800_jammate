@@ -16,11 +16,13 @@ def apply_next(service, session_id, packet):
     return service.dispatch("poll", {"session": session_id, "started": packet["bar"],
                                       "sample": packet["end"] - 1000, "buffered": packet["bar"]})
 
-@pytest.mark.parametrize("phrase,meter,beats", [
-    ("从 4/4 换到 3/4，鼓轻一点", "3/4", 3),
-    ("切换成八分之六拍", "6/8", 2),
+@pytest.mark.parametrize("phrase,meter,beats,bpm", [
+    ("从 4/4 换到 3/4，鼓轻一点", "3/4", 3, 96),
+    ("切换成八分之六拍", "6/8", 2, 96),
+    ("改为 6/8，大拍 60 BPM", "6/8", 2, 60),
+    ("切到 3/4，改到 110 BPM，鼓轻一点", "3/4", 3, 110),
 ])
-def test_studio_switches_live_meter_on_confirmed_audio_boundary(phrase, meter, beats):
+def test_studio_switches_live_meter_on_confirmed_audio_boundary(phrase, meter, beats, bpm):
     with closing(BrowserJamService()) as service:
         view = service.dispatch("start", {
             "opening_mode": "cold", "opening": {"text": "完整乐队伴奏，96 BPM"},
@@ -38,9 +40,9 @@ def test_studio_switches_live_meter_on_confirmed_audio_boundary(phrase, meter, b
             view = apply_next(service, session_id, packet)
             if view["feedback"]["status"] == "applied":
                 break
-        assert view["session"] == session_id and view["meter"] == meter
+        assert view["session"] == session_id and view["meter"] == meter and view["bpm"] == bpm
         assert view["feedback"]["playback"]["bar"] == packet["bar"]
-        assert packet["end"]-packet["start"] == pytest.approx(view["sample_rate"] * beats * 60/96, abs=1)
+        assert packet["end"]-packet["start"] == pytest.approx(view["sample_rate"] * beats * 60/bpm, abs=1)
         assert view["next"]["start"] == packet["end"]
         frame = service.dispatch("debug", {"session": session_id})
         if "鼓轻一点" in phrase:

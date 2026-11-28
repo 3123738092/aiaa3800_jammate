@@ -43,7 +43,7 @@ from jammate.orchestration.jam_opening import cold_audio_plan, prepare_opening, 
 from jammate.orchestration.mrt2_intent import resolve_style, style_plan
 from jammate.orchestration.key_intent import explicit_key_plan
 from jammate.orchestration.progression_intent import asks_for_new_progression, explicit_progression_plan
-from jammate.orchestration.tempo_intent import compile_jev_tempo, explicit_tempo
+from jammate.orchestration.tempo_intent import compile_jev_tempo, explicit_tempo, speech_clauses, tempo_clause
 from jammate.orchestration.llm import LLMAgent, OpenAIProvider, ProviderFailure, validate_plan
 from jammate.orchestration.llm_config import LLMConfig, LLMConfigurationError, studio_providers
 from jammate.orchestration.live_text import JEV_TIMEOUT, JevLiveTagger, LiveTextAgent
@@ -817,23 +817,43 @@ class BrowserJam:
                     route = "mrt2_audio_reference"
             meter = next((meter for event in request.events if event.event_type == "speech"
                           and (meter := requested_meter(event.payload["text"]))), None)
-            if plan is None and meter and METERS[meter] != request.state.beats_per_bar:
-                plan_id = f"meter_{uuid4().hex}"
+            if plan is None and meter:
                 remaining = [remaining_meter_clauses(event.payload["text"]) for event in request.events
                              if event.event_type == "speech"]
-                extras = [from_text(text, session_id=request.state.session_id) for text in remaining if text]
-                mix_plan = explicit_mix_plan(extras, request.state, plan_id) if extras else None
-                mix = mix_plan.to_dict() if mix_plan else None
-                reason = f"切换到 {meter} 拍。"
-                if mix:
-                    reason += mix["reason"]
-                elif extras:
-                    reason += "如需其他调整，可以接着说。"
-                plan = make_plan(request.state, request.events, plan_id, "FOLLOW", mix["actions"] if mix else [],
-                                 ("tempo", "key", "progression", "playing"),
-                                 {"beats_per_bar": METERS[meter]}, mix["valid_for_bars"] if mix else 1,
-                                 reason, mix["unresolved"] if mix else [])
-                route = "local_explicit"
+                extra_events = [from_text(text, session_id=request.state.session_id) for text in remaining if text]
+                clauses = [(clause, tempo_clause(clause))
+                           for event in extra_events for clause in speech_clauses((event,))]
+                tempos = {intent for _, intent in clauses if intent}
+                mix_clauses = [clause for clause, intent in clauses if intent is None]
+                if METERS[meter] != request.state.beats_per_bar or tempos:
+                    plan_id = f"meter_{uuid4().hex}"
+                    mix_events = [from_text("，".join(mix_clauses), session_id=request.state.session_id)] if mix_clauses else []
+                    mix_plan = explicit_mix_plan(mix_events, request.state, plan_id) if mix_events else None
+                    mix = mix_plan.to_dict() if mix_plan else None
+                    preserve = ["key", "progression", "playing"]
+                    transport = {"beats_per_bar": METERS[meter]}
+                    reason = f"拍号设为 {meter}。"
+                    unresolved = list(mix["unresolved"]) if mix else []
+                    if len(tempos) > 1:
+                        unresolved.append("指令里有多个速度，请确认需要多少 BPM。")
+                    elif tempos:
+                        tempo = next(iter(tempos))
+                        if problem := tempo.refusal(request.state):
+                            unresolved.append(problem)
+                        else:
+                            target_bpm = tempo.target(request.state)
+                            transport["tempo_bpm"] = float(target_bpm)
+                            reason += f"速度设为 {target_bpm:g} BPM。"
+                    if "tempo_bpm" not in transport:
+                        preserve.append("tempo")
+                    if mix:
+                        reason += mix["reason"]
+                    elif mix_clauses:
+                        reason += "如需其他调整，可以接着说。"
+                    plan = make_plan(request.state, request.events, plan_id, "FOLLOW", mix["actions"] if mix else [],
+                                     preserve, transport, mix["valid_for_bars"] if mix else 1,
+                                     reason, unresolved)
+                    route = "local_explicit"
             if plan is None and (tempo := explicit_tempo(request.events)):
                 plan = compile_jev_tempo(request.events, request.state, f"tempo_{uuid4().hex}",
                                          mode=tempo.mode, value=tempo.value)

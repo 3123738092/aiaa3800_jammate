@@ -112,6 +112,25 @@ def test_exact_chord_in_compound_request_retries_an_unplayable_plan(command, inv
     assert plan.to_dict()["unresolved"] == ["目前无法单独调整吉他混响。"]
 
 
+def test_model_cannot_drop_a_named_bpm_when_the_optional_bass_change_is_unavailable():
+    state = JamState(session_id="drums-only", tempo_bpm=90, playing=True, auto_harmony=False,
+                     layers=(Layer("drums"), Layer("bass", active=False), Layer("keys", active=False),
+                             Layer("lead", active=False)))
+    events = [from_text("改到 110 BPM，bass 更弹性一点，但不要改旋律。", session_id=state.session_id)]
+    reason = "现在只有鼓，贝斯尚未加入。"
+    provider = FakeProvider(
+        decision(actions=[], preserve=["tempo", "layer:lead"], reason=reason, unresolved=[reason]),
+        decision(actions=[], preserve=["layer:lead"], transport={"playing": None, "tempo_bpm": 110},
+                 reason="速度改到 110 BPM。", unresolved=[reason]),
+    )
+    agent = LLMAgent(LLMConfig(SECRET), provider=provider, execution_validator=project)
+    plan = agent.decide(events, state)
+    assert [attempt["status"] for attempt in agent.last_trace["attempts"]] == ["invalid_output", "accepted"]
+    assert "110 BPM" in provider.calls[0]["messages"][0]["content"]
+    target = project(state, plan)
+    assert target.tempo_bpm == 110 and target.layers == state.layers and should_execute(state, plan)
+
+
 def test_schema_requires_every_branch_field_and_has_no_backend_notes():
     def check(schema):
         if schema.get("type") == "object":
