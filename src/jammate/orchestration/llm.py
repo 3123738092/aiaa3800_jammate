@@ -267,8 +267,8 @@ def validate_plan(plan, events, state):
         raise PlanError("audio/idle alone cannot restart a stopped session")
     if motifs and (not target.playing or not target.layer("lead").active or target.layer("lead").level == 0):
         raise PlanError("motif response needs playing and audible lead")
-    if target.key is None and any(motif["action"] != "ECHO_MOTIF" for motif in motifs):
-        raise PlanError("motif variation or generation needs a configured key")
+    if target.key is None and any(motif["action"] == "INTRODUCE_MOTIF" for motif in motifs):
+        raise PlanError("introducing a new motif needs a configured key")
     if motifs and "layer:lead" in data["preserve"]:
         raise PlanError("a new lead utterance cannot preserve the lead track")
     for action in motifs:

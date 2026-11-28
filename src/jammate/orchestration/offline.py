@@ -14,7 +14,7 @@ import numpy as np
 
 from jammate.contracts.band_plan import BandPlan, PlanError
 from jammate.generate.arranger import arrange_bar, chord_for_bar, place_lead
-from jammate.generate.response import answer_motif, bossa_motif, continue_motif, initiate_motif
+from jammate.generate.response import answer_motif, bossa_motif, continue_motif, initiate_motif, rephrase_motif
 from jammate.interaction import Motif
 from jammate.music import BEATS_PER_BAR, Note
 from jammate.render.synth import render, TAIL_S
@@ -119,12 +119,13 @@ def prepare_plan(state: JamState, plan: BandPlan, *, seed=3800, opening_answer: 
     rng = random.Random(int.from_bytes(hashlib.sha256(f"{seed}:{plan.plan_id}".encode()).digest()[:8], "big"))
     for action in data["actions"]:
         name, params = action["action"], action["parameters"]
-        if target.key is None and name in {"VARY_MOTIF", "INTRODUCE_MOTIF"}:
-            raise PlanError("需要先指定调性才能生成或变奏旋律。")
+        if target.key is None and name == "INTRODUCE_MOTIF":
+            raise PlanError("需要先指定调性才能生成新的旋律。")
         if name == "ECHO_MOTIF":
             lead = tuple(replace(n, instrument="lead") for n in target.motif(params["motif_id"]).notes)
         elif name == "VARY_MOTIF":
-            lead = answer_motif(target.motif(params["motif_id"]).notes, target.key, rng).notes
+            phrase = target.motif(params["motif_id"]).notes
+            lead = rephrase_motif(phrase) if target.key is None else answer_motif(phrase, target.key, rng).notes
         elif name == "INTRODUCE_MOTIF":
             lead = (bossa_motif(target.key, target.beats_per_bar) if target.style == "bossa nova"
                     and bars >= 2 else initiate_motif(target.key, rng))

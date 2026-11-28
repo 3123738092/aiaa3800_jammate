@@ -78,7 +78,7 @@ def _play_phrase(request, plan_id, phrase, action, actions, preserve, reason):
     if state.interaction.user_active:
         return request_hold(events, state, plan_id, "等你弹完这句，就能接着演奏这段素材。")
     if action == "VARY_MOTIF" and state.key is None:
-        return request_hold(events, state, plan_id, "先给当前演奏指定调性，就能发展这段旋律。")
+        reason = "用这段素材的原音高做节奏变奏，继续当前伴奏。"
     bars = ceil(max(n.end for n in phrase.notes) / state.beats_per_bar)
     if bars > MAX_PLAN_BARS:
         return request_hold(events, state, plan_id, "这段旋律太长，请指定要演奏的片段。")

@@ -91,6 +91,42 @@ def test_only_a_new_phrase_with_contour_replaces_the_backing_motif():
         assert for_layer(queued.notes, "lead")[0].pitch == 64
 
 
+@pytest.mark.parametrize("pitches", [(55, 57, 60, 57), (64, 64, 64, 64), (64,)])
+def test_stream_can_develop_a_hummed_phrase_over_drums_without_a_session_key(pitches):
+    def unexpected_provider():
+        raise AssertionError("a scope-preserving phrase variation should not require a model request")
+
+    initial = JamState(session_id="motif-jam", key=None, auto_harmony=False,
+                       layers=(Layer("drums"), Layer("bass", active=False), Layer("keys", active=False),
+                               Layer("lead", active=False)))
+    with ThreadPoolExecutor(1) as workers:
+        with_jam = BrowserJam(96, unexpected_provider, workers, renderer="mrt2_stream",
+                              opening=(initial, (), {"reason": "Fixture", "instruments": []}))
+        try:
+            runtime = with_jam.runtime
+            runtime.advance_to(0)
+            text = from_text("接着我上传的这段哼唱旋律往下发展。", session_id=with_jam.id)
+            with_jam.submit_event(text, humming(with_jam.id, "keyless-take", pitches,
+                                               onsets=(0., .3, .75, 1.1)[:len(pitches)]))
+            with_jam.future.result(timeout=3)
+            queued = runtime.preview_next_bar()
+            assert queued.plan is not None
+            assert [a["action"] for a in queued.plan.actions] == ["ADD_LAYER", "VARY_MOTIF"]
+            assert set(n.instrument for n in queued.notes) == {"drums", "lead"}
+            assert for_layer(queued.notes, "drums") == for_layer(prepare_bar(initial, 1), "drums")
+            started, = runtime.advance_to(queued.timing.start_sample)
+            assert started.started.plan_id == queued.plan.plan_id
+            state = with_jam.manager.state
+            assert state.key is None and state.chord_cycle == () and state.tempo_bpm == 96
+            assert not state.auto_harmony and not state.layer("bass").active and not state.layer("keys").active
+            assert tuple(n.pitch for n in state.last_ai_motif) == pitches
+            assert [(n.start, n.duration) for n in state.last_ai_motif] != [
+                (n.start, n.duration) for n in state.last_user_motif]
+            assert max(n.end for n in state.last_ai_motif) <= max(n.end for n in state.last_user_motif)
+        finally:
+            with_jam.close()
+
+
 def test_stream_continues_the_played_phrase_and_restores_the_prior_backing():
     def unexpected_provider():
         raise AssertionError("an explicit audio operation does not need the model to choose its action")

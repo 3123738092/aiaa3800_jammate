@@ -151,6 +151,26 @@ def answer_motif(
     return _build("echo", notes, key, rng)
 
 
+def rephrase_motif(motif: tuple[Note, ...]) -> tuple[Note, ...]:
+    """Move rhythmic accents within the phrase while keeping its original pitches."""
+    notes = normalize(motif)
+    if not notes:
+        return ()
+    if notes[-1].start == 0:
+        # A single attack can answer with a shorter articulation.
+        return tuple(replace(note, duration=note.duration * .75, instrument="lead") for note in notes)
+    span = max(note.end for note in notes)
+    amount = min(.5, .5 / span)  # Delay the middle of the phrase by at most a quarter beat.
+
+    def shift(beat: float) -> float:
+        return beat + amount * min(beat, span - beat)
+
+    # The same timing change applies to each onset and release, preserving
+    # chord voices, repeated attacks and the order of all rests.
+    return tuple(replace(note, start=shift(note.start), duration=shift(note.end) - shift(note.start),
+                         instrument="lead") for note in notes)
+
+
 def continue_motif(motif: tuple[Note, ...], key: Key, *,
                    low: int = LEAD_LOW, high: int = LEAD_HIGH) -> tuple[Note, ...]:
     """Develop a short ending from the last few notes of a recognized melody."""
