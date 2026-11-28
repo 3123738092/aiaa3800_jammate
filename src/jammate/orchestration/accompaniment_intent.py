@@ -27,6 +27,15 @@ _REPLAY = re.compile(
     rf"(?:(?:请|先)?(?:照着|原样复奏){_INPUT_PHRASE}(?:弹(?:一遍)?)?(?:\s*(?:不要自由发挥|不要改音|别改音))?"
     r"|(?:replay|repeat|echo) (?:this|the uploaded) (?:melody|riff|hummed phrase)(?: exactly)?)"
 )
+_ANSWER = re.compile(
+    r"(?:请)?(?:你)?(?:再|来|也)?接(?:上)?(?:一小?句|下一句|一段)"
+    r"|(?:then )?(?:play|give me) (?:a |your )?reply"
+)
+_ANSWER_CONTEXT = re.compile(
+    r"(?:请)?(?:导入|用)(?:这段(?:旋律|哼唱)|\s*riff(?:\s+[a-z0-9]+)?)"
+    r"|(?:当成|作为)我(?:的)?(?:新|这次的)?(?:回答|回应)"
+    r"|(?:use|take) (?:this|my new riff) as my (?:reply|answer)"
+)
 _USER_PHRASE = re.compile(r"(?:接下来|先)?我(?:来|自己)(?:弹|唱)(?:下(?:一)?句|这(?:一)?句|一段)?")
 _LEAVE_SPACE = re.compile(r"(?:(?:请|你|请你)?给我留(?:一点|点|些)?空间|先别接(?:我的)?(?:下一句|这句))")
 _DEVELOP_CURRENT = re.compile(
@@ -91,7 +100,9 @@ def _uploaded_phrase(request, plan_id):
     if keep := _opening_request(clauses, _DEVELOP):
         return _develop_with_opening(request, plan_id, phrase, keep)
     text = " ".join(clauses)
-    if _DEVELOP.fullmatch(text):
+    if _DEVELOP.fullmatch(text) or (
+        clauses and _ANSWER.fullmatch(clauses[-1]) and all(_ANSWER_CONTEXT.fullmatch(clause) for clause in clauses[:-1])
+    ):
         action, reason = "VARY_MOTIF", "根据这段素材发展旋律，继续当前伴奏。"
     elif _REPLAY.fullmatch(text):
         action, reason = "ECHO_MOTIF", "按素材的原音符与时值复奏，继续当前伴奏。"

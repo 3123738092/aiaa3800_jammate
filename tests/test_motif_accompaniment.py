@@ -128,7 +128,8 @@ def test_stream_can_develop_a_hummed_phrase_over_drums_without_a_session_key(pit
             with_jam.close()
 
 
-def test_stream_leaves_the_next_phrase_to_the_user_then_plays_the_new_take():
+@pytest.mark.parametrize("respond", [False, True])
+def test_stream_leaves_the_next_phrase_to_the_user_then_plays_the_new_take(respond):
     def unavailable_provider():
         raise AssertionError("the user explicitly asked to take the next phrase")
 
@@ -162,13 +163,23 @@ def test_stream_leaves_the_next_phrase_to_the_user_then_plays_the_new_take():
             assert waiting.notes == prepare_bar(initial, waiting.timing.bar_index)
             runtime.advance_to(waiting.timing.start_sample)
 
-            text = from_text("照着我上传的这段哼唱弹。", session_id=jam.id)
+            command = "导入 riff B，当成我的新回答，你再接一句。" if respond else "照着我上传的这段哼唱弹。"
+            text = from_text(command, session_id=jam.id)
             jam.submit_event(text, humming(jam.id, "new-take", (67, 64, 62, 60)))
             jam.future.result(timeout=3)
             reply = runtime.preview_next_bar()
-            assert [a["action"] for a in reply.plan.actions] == ["ADD_LAYER", "ECHO_MOTIF"]
+            expected = "VARY_MOTIF" if respond else "ECHO_MOTIF"
+            assert [a["action"] for a in reply.plan.actions] == ["ADD_LAYER", expected]
             assert reply.plan.actions[-1]["parameters"]["motif_id"] == "motif_new-take"
-            assert tuple(n.pitch for n in for_layer(reply.notes, "lead")) == (67, 64, 62, 60)
+            assert for_layer(reply.notes, "lead")
+            assert for_layer(reply.notes, "drums") == for_layer(prepare_bar(initial, reply.timing.bar_index), "drums")
+            confirmed, = runtime.advance_to(reply.timing.start_sample)
+            assert confirmed.started.plan_id == reply.plan.plan_id
+            source = jam.manager.state.last_user_motif
+            actual = jam.manager.state.last_ai_motif
+            score = lambda notes: [(n.pitch, n.start, n.duration) for n in notes]
+            assert (score(actual) != score(source)) is respond
+            assert jam.manager.state.current_motif_id == "motif_new-take"
         finally:
             jam.close()
 
