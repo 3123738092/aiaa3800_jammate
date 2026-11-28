@@ -98,6 +98,44 @@ def test_schema_requires_every_branch_field_and_has_no_backend_notes():
                     if isinstance(child, dict):
                         check(child)
     check(decision_schema())
+    check(decision_schema(mrt2_style_enabled=True))
+
+
+def test_live_mrt2_style_does_not_get_reduced_to_texture_only():
+    initial = JamState(session_id="style-turn", key=None, auto_harmony=False, beats_per_bar=2, style="solo drum groove",
+                       layers=(Layer("drums"), Layer("bass", active=False), Layer("keys", active=False),
+                               Layer("lead", active=False)))
+    manager = StateManager(initial)
+    events = manager.ingest((from_text("把鼓点换成 lo-fi hip hop 风格，保留速度和拍号，只要鼓。",
+                                      session_id=initial.session_id),))
+    preserve = ["tempo", "key", "groove", "layer:drums", "layer:bass", "layer:keys", "layer:lead"]
+    omitted = decision(actions=[action("SET_TEXTURE", "band", scale="default", drums="sparse",
+                                       bass="default", keys="default")], preserve=["tempo", "key"])
+    answer = decision(actions=[], style="lo-fi hip hop", preserve=preserve)
+    provider = FakeProvider(omitted, answer)
+    agent = LLMAgent(LLMConfig(SECRET), provider=provider, fallback="error", mrt2_style_enabled=True)
+    plan = agent.decide(events, manager.state)
+    assert provider.calls[0]["schema"]["properties"]["style"]["type"] == ["string", "null"]
+    assert agent.last_trace["attempts"][0]["status"] == "invalid_output"
+    assert plan.to_dict()["style"] == "lo-fi hip hop"
+    assert manager.state.style == initial.style
+    assert manager.stage(plan)
+    OfflineRuntime(sample_rate=8000).execute(manager, plan)
+    assert manager.state.style == "lo-fi hip hop"
+    assert manager.state.tempo_bpm == initial.tempo_bpm and manager.state.beats_per_bar == 2
+    assert manager.state.layers == initial.layers and manager.state.key is None
+
+
+def test_live_mrt2_drum_density_edit_preserves_genre_when_requested():
+    initial = JamState(session_id="style-turn", style="hard rock")
+    manager = StateManager(initial)
+    events = manager.ingest((from_text("鼓少一点，别改成其他风格。", session_id=initial.session_id),))
+    edit = decision(actions=[action("SIMPLIFY", "drums")], reason="鼓点减薄")
+    provider = FakeProvider({**edit, "style": "lo-fi hip hop"}, edit)
+    agent = LLMAgent(LLMConfig(SECRET), provider=provider, fallback="error", mrt2_style_enabled=True)
+    plan = agent.decide(events, manager.state)
+    assert agent.last_trace["attempts"][0]["status"] == "invalid_output"
+    assert "style" not in plan.to_dict()
 
 
 def test_current_turn_follows_history_and_preserve_choices_match_state():

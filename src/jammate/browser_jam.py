@@ -1392,7 +1392,8 @@ class BrowserJamService:
                 options = {"execution_validator": project} if arrangement == "llm_all" or renderer == "mrt2_direct" else {}
                 make_agent = lambda: LiveTextAgent(
                     LLMAgent(config, fallback="error", soundfont_programs=programs,
-                             arrangement_enabled=arrangement == "llm_all", capture_replies=True, **options), jev,
+                             arrangement_enabled=arrangement == "llm_all", capture_replies=True,
+                             mrt2_style_enabled=renderer == "mrt2_stream", **options), jev,
                 )
             with self.lock:
                 now = monotonic()

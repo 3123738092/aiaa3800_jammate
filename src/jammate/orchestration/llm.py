@@ -14,6 +14,7 @@ from jammate.contracts import BandPlan, PlanError
 from jammate.contracts.input_event import _json_values, _unique_object
 from jammate.generate.harmony import harmony_cycle
 from jammate.instruments import ADDED_INSTRUMENTS, MAX_JAM_LAYERS, added_program, gm_program
+from jammate.render.mrt2_style import STYLE_LIMIT, english_style
 from .plans import make_plan
 from .llm_config import LLMConfig, LLMConfigurationError
 from .transitions import project
@@ -24,6 +25,16 @@ from .initiative import initiative_plan
 from .key_intent import explicit_key_plan
 from .addition_intent import asks_for_instruments
 from .progression_intent import asks_for_new_progression, explicit_progression_plan
+
+
+_CHANGE_GENRE = re.compile(r"(?:换|改|切换)(?:成|为|到).+(?:风格|曲风)|"
+                           r"\b(?:switch|change)\b.*\b(?:genre|style)\b")
+_KEEP_GENRE = re.compile(
+    r"(?:不要|别|不必)(?:再)?(?:改变|更换|切换|改|换)"
+    r"(?:(?:成|为|到)?(?:其他|别的|另一种)|(?:原有|当前|现在的|原来的|这个)?)的?(?:风格|曲风)|"
+    r"(?:保持|保留|沿用)(?:原来|原有|原|当前|现有)?的?(?:风格|曲风)|"
+    r"\b(?:keep|retain|do not change) (?:the )?(?:(?:current|same|existing|original) )?(?:genre|style)\b"
+)
 
 
 class ProviderFailure(RuntimeError):
@@ -76,8 +87,11 @@ def available_instruments(state, soundfont_programs):
     return local + from_soundfont
 
 
-def decision_schema(state=None, plan_id=None, *, soundfont_programs=None):
+def decision_schema(state=None, plan_id=None, *, soundfont_programs=None, mrt2_style_enabled=False):
     schema = json.loads(files(__package__).joinpath("llm_decision.schema.json").read_text(encoding="utf-8"))
+    if mrt2_style_enabled:
+        schema["required"].append("style")
+        schema["properties"]["style"] = {"type": ["string", "null"], "minLength": 1, "maxLength": STYLE_LIMIT}
     if state is not None:
         layer_names = [layer.name for layer in state.layers]
         allowed = ["tempo", "key", "progression", "groove", "playing", *(f"layer:{name}" for name in layer_names)]
@@ -242,14 +256,14 @@ def validate_plan(plan, events, state):
     if asks_for_new_progression(events):
         actions = {action["action"] for action in data["actions"]}
         if (actions - {"SET_PROGRESSION", "PRESERVE"} or target.key != state.key
-                or target.tempo_bpm != state.tempo_bpm or target.playing != state.playing):
+                or target.tempo_bpm != state.tempo_bpm or target.playing != state.playing or target.style != state.style):
             raise PlanError("a progression-only request must keep key, transport and other musical controls")
         if "SET_PROGRESSION" not in actions and (state.key is not None or not data["unresolved"]):
             raise PlanError("SET_PROGRESSION is available; choose a different chord cycle in the current key")
     if asks_for_instruments(events):
         actions = {action["action"] for action in data["actions"]}
         if (actions - {"INTRODUCE_LAYER", "PRESERVE"}
-                or target.tempo_bpm != state.tempo_bpm or target.playing != state.playing):
+                or target.tempo_bpm != state.tempo_bpm or target.playing != state.playing or target.style != state.style):
             raise PlanError("an unspecified instrument addition must keep the existing arrangement and transport")
         if "INTRODUCE_LAYER" not in actions and not data["unresolved"]:
             raise PlanError("add a playable instrument or explain why no new instrument was added")
@@ -300,7 +314,7 @@ def validate_plan(plan, events, state):
 class LLMAgent:
     def __init__(self, config: LLMConfig, *, provider=None, max_attempts=2, fallback="hold",
                  max_context_chars=100000, execution_validator=None, arrangement_enabled=False,
-                 direct_bass_enabled=False, soundfont_programs=None, capture_replies=False):
+                 direct_bass_enabled=False, soundfont_programs=None, capture_replies=False, mrt2_style_enabled=False):
         if max_attempts not in (1, 2) or fallback not in {"hold", "rule", "error"}:
             raise ValueError("use one or two attempts and fallback hold/rule/error")
         self.config, self.provider = config, provider or OpenAIProvider(config)
@@ -313,6 +327,7 @@ class LLMAgent:
         self.direct_bass_enabled = direct_bass_enabled
         self.soundfont_programs = dict(soundfont_programs or {})
         self.capture_replies = capture_replies
+        self.mrt2_style_enabled = mrt2_style_enabled
         self.last_trace = {}
 
     def _compile(self, content, events, state, plan_id, *, schema=None):
@@ -326,12 +341,16 @@ class LLMAgent:
             if "reason" not in decision and isinstance(decision.get("explanation"), str):
                 decision["reason"] = decision["explanation"]
             decision.pop("explanation", None)
+            if self.mrt2_style_enabled:
+                decision.setdefault("style", None)
             if isinstance(decision.get("actions"), list):
                 for action in decision["actions"]:
                     if (isinstance(action, dict) and action.get("action") == "VARY_MOTIF"
                             and isinstance(action.get("parameters"), dict)):
                         action["parameters"].setdefault("keep_prefix_onsets", None)
-        schema = schema if schema is not None else decision_schema(state, plan_id, soundfont_programs=self.soundfont_programs)
+        if schema is None:
+            schema = decision_schema(state, plan_id, soundfont_programs=self.soundfont_programs,
+                                     mrt2_style_enabled=self.mrt2_style_enabled)
         error = next(Draft202012Validator(schema).iter_errors(decision), None)
         if error:
             if error.validator == "anyOf" and isinstance(error.instance, dict):
@@ -341,9 +360,19 @@ class LLMAgent:
                     error = next(Draft202012Validator(branch).iter_errors(error.instance), error)
             raise PlanError(f"decision schema violation at {'.'.join(map(str, error.absolute_path))}: {error.message[:240]}")
         actions = [{**a, "parameters": {k: v for k, v in a["parameters"].items() if v is not None}} for a in decision["actions"]]
+        style = decision.get("style")
+        if self.mrt2_style_enabled and decision["transport"].get("playing") is not False:
+            clauses = [clause for event in events for clause in speech_clauses((event,))]
+            if any(_KEEP_GENRE.search(clause) for clause in clauses):
+                if style is not None and style != state.style:
+                    raise PlanError("keep the current style; set style to null")
+            elif (any(_CHANGE_GENRE.search(clause) for clause in clauses) and not style
+                  and not any(re.search(r"风格|曲风|genre|style", reason, re.I) for reason in decision["unresolved"])):
+                raise PlanError("use the style field for the requested genre; texture changes do not send it to MRT2")
+        style_intent = {"style": english_style(style)} if style is not None else {}
         plan = make_plan(state, events, plan_id, decision["strategy"], actions, decision["preserve"],
                                {k: v for k, v in decision["transport"].items() if v is not None},
-                               decision["valid_for_bars"], decision["reason"], decision["unresolved"])
+                               decision["valid_for_bars"], decision["reason"], decision["unresolved"], **style_intent)
         for action in actions:
             if action["action"] == "INTRODUCE_MOTIF" and action["parameters"]["motif_id"] != f"motif_{plan_id}":
                 raise PlanError("INTRODUCE_MOTIF must use context.new_motif_id")
@@ -391,13 +420,24 @@ class LLMAgent:
             hold = request_hold if request else tempo_hold
             return hold(events, state, plan_id, reason)
         view, selection = select_state(events, state)
-        schema = decision_schema(view, plan_id, soundfont_programs=self.soundfont_programs)
+        schema = decision_schema(view, plan_id, soundfont_programs=self.soundfont_programs,
+                                 mrt2_style_enabled=self.mrt2_style_enabled)
         context_data = build_context(events, view, plan_id, history, selection=selection,
                                      soundfont_programs=self.soundfont_programs)
         if intent_hints:
             context_data = {"classifier_hints": intent_hints, **context_data}
         context = json.dumps(context_data, ensure_ascii=False, allow_nan=False)
         prompt = files(__package__).joinpath("llm_prompt.md").read_text(encoding="utf-8")
+        if self.mrt2_style_enabled:
+            prompt += (
+                "\n\nThis session renders with MRT2. For a change of genre or overall sound, set style "
+                "to a short English musical description. Put the requested genre first and separate cues by commas. "
+                "Keep existing sound cues only when compatible or explicitly requested. Keep tempo, meter, key, "
+                "motifs and the current lineup unless the user requests a change. An explicit drum-only request "
+                "must stay drum-only even when the new genre usually has other parts. SET_TEXTURE can independently "
+                "change the note patterns, but it cannot pass a genre to the model. Set style to null when keeping "
+                "the current sound, and never put arrangement instructions, reasons or omitted instruments in style."
+            )
         if request:
             prompt += "\n\n" + request.guide(state)
         if self.direct_bass_enabled:

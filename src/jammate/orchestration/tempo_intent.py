@@ -100,6 +100,7 @@ def validate_tempo_plan(intent, state, plan):
     transport = data["transport"]
     if (Decimal(str(transport.get("tempo_bpm", state.tempo_bpm))) != intent.target(state)
             or transport.get("playing", state.playing) != state.playing
+            or data.get("style", state.style) != state.style
             or any(action["action"] != "PRESERVE" for action in data["actions"])
             or data["unresolved"]):
         raise PlanError("explicit tempo command requires its exact target and unchanged playback and layers")

@@ -201,7 +201,7 @@ def validate_request_plan(request, state, plan):
     expected_layers = tuple(replace(layer, active=changes[layer.name]) if layer.name in changes else layer
                             for layer in state.layers)
     if (Decimal(str(target.tempo_bpm)) != expected_bpm or target.layers != expected_layers
-            or target.playing != state.playing):
+            or target.playing != state.playing or target.style != state.style):
         raise PlanError("plan must apply the exact requested tempo and layer switches while keeping playback")
 
 
