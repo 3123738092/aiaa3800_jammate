@@ -440,7 +440,10 @@ function stop(phase = 'ended', retain = true) {
     active.close();
     release(active.id);
   }
-  if (retain) idle(phase);
+  if (retain) {
+    idle(phase);
+    if (active?.id && phase === 'ended') reply(active.id + '/stop', '播放已停止。', 'completed');
+  }
   renderConnection();
 }
 
