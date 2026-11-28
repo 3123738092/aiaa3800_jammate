@@ -379,11 +379,11 @@ async function poll(active) {
   let delay = 100;
   try {
     const position = active.position();
-    // Between bar starts the compressed stream already owns its lookahead.
-    // A slow status-only query should not sit in front of the next acknowledgement.
-    if (active.scoreLookahead && active.streamDecoder && active.firstBar && !active.decisionBusy
+    // Enqueued audio already owns the lookahead, including before the first
+    // start. Leave the next playback acknowledgement free to release more bars.
+    if (active.scoreLookahead && active.streamDecoder && !active.decisionBusy
         && position.started === active.confirmedBar && active.pollUnavailableSince == null
-        && performance.now() - active.lastPollAt < 2000) {
+        && (!active.firstBar || performance.now() - active.lastPollAt < 2000)) {
       timer = setTimeout(() => poll(active), delay);
       return;
     }
