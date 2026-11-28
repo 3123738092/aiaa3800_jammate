@@ -38,7 +38,10 @@ def score_stream_style(style, state, *, lead_voice=None, guitar_riff=False):
         if guitar_riff:
             roles = {"gm_27": "clean electric lead guitar playing a clear melodic riff",
                      "bass": "fingered electric bassline underneath", "drums": "steady acoustic drums"}
-            return english_style(", ".join(_described_part(players[name], role) for name, role in roles.items()))
+            cues = [_described_part(players[name], role) for name, role in roles.items() if name in players]
+            if "bass" not in players:
+                cues.append("instrumental")
+            return english_style(", ".join(cues))
         if not lead_voice and state.key is None and players.keys() == {"drums", "lead"} and state.last_ai_motif:
             phrase = sorted(state.last_ai_motif, key=lambda note: note.start)
             if all(left.end <= right.start + 1e-9 for left, right in zip(phrase, phrase[1:])):

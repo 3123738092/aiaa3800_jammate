@@ -196,7 +196,7 @@ class BrowserMRT2Stream:
                            if bar.state.playing and layer.active and layer.level > 0 and layer.density > 0)
             audible = {layer.name for layer in layers}
             self._held_pitches = {key: length for key, length in self._held_pitches.items() if key[0] in audible}
-            if audible != {"drums", "bass", "gm_27"}:
+            if audible not in ({"drums", "bass", "gm_27"}, {"drums", "gm_27"}):
                 self._guitar_riff = False
             else:
                 guitar = sorted((note for note in bar.notes if note.instrument == "gm_27"), key=lambda note: note.start)

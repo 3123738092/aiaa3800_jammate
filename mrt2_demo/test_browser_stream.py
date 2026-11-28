@@ -112,6 +112,33 @@ def test_guitar_chords_keep_the_original_style_condition(model):
     assert model.prompts == ["drum kit, bass, electric guitar (clean), drum groove"]
 
 
+def test_removing_bass_preserves_the_guitar_role_in_stream_conditioning(model):
+    clock = BarClock(SR)
+    with_bass = JamState(tempo_bpm=120, layers=(Layer("drums"), Layer("bass"), Layer("gm_27"),
+        Layer("keys", active=False), Layer("lead", active=False)))
+    without_bass = replace(with_bass, layers=tuple(replace(layer, active=False) if layer.name == "bass" else layer
+                                                  for layer in with_bass.layers))
+    playback = stream.BrowserMRT2Stream("solo drum groove", "mrt2_small")
+    for bar, state in enumerate((with_bass, without_bass)):
+        start = 4. * bar
+        notes = (Note(36, start, .125, instrument="drums"),
+                 Note(69, start, .5, instrument="gm_27"),
+                 Note(72, start + .5, .5, instrument="gm_27"))
+        if bar == 0:
+            notes += (Note(45, start, 1., instrument="bass"),)
+        consume(playback.open_bar(PlaybackBar(clock.reserve(120), notes, state=state), SR))
+
+    assert model.prompts == [
+        "clean electric lead guitar playing a clear melodic riff, fingered electric bassline underneath, steady acoustic drums",
+        "clean electric lead guitar playing a clear melodic riff, steady acoustic drums, instrumental",
+    ]
+    assert model.frames[50][1] == 50
+    for index in (0, 12):
+        assert model.frames[index][0][DRUM_KEY] == model.frames[index+50][0][DRUM_KEY]
+        assert model.frames[index][0][PITCH_KEY][69:73] == model.frames[index+50][0][PITCH_KEY][69:73]
+        assert model.frames[index][0][PITCH_KEY][45] and not model.frames[index+50][0][PITCH_KEY][45]
+
+
 @pytest.mark.parametrize(("requested_voice", "style", "chord", "expected"), [
     (None, "solo drum groove", False,
      "acoustic piano playing a clear single-note lead melody, steady acoustic drum kit, instrumental"),
