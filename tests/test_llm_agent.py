@@ -8,9 +8,10 @@ import pretty_midi
 
 from jammate.contracts import PlanError, load_input_event
 from jammate.contracts.adapters import from_text, from_system
+from jammate.generate.harmony import harmony_cycle
 from jammate.instruments import ADDED_INSTRUMENTS
 from jammate.interaction import Interaction, Layer, Motif
-from jammate.music import Note
+from jammate.music import Key, Note
 from jammate.orchestration.agent import RuleAgent
 from jammate.orchestration.llm import LLMAgent, ModelReply, OpenAIProvider, ProviderFailure, build_context, decision_schema
 from jammate.orchestration.llm_config import LLMConfig, LLMConfigurationError
@@ -20,6 +21,7 @@ from jammate.orchestration.decision_gate import should_execute
 from jammate.orchestration.explicit_request import compile_jev_request
 from jammate.orchestration.jev_hybrid import JevHybridAgent
 from jammate.orchestration.tempo_intent import compile_jev_tempo
+from jammate.orchestration.transitions import project
 from jammate.render.midi_out import to_pretty_midi
 from jammate.render.soundfont import bank_zero_programs
 from jammate.state import JamState
@@ -82,6 +84,32 @@ def test_optional_model_reply_trace_redacts_credentials():
     assert rejected["reply"] == "bad reply [redacted]"
     assert rejected["status"] == "invalid_output"
     assert json.loads(accepted["reply"])["reason"] == "只增强鼓"
+
+
+@pytest.mark.parametrize("command,invalid_chord,protected_part", [
+    ("只换第二个和弦为 Am7，同时吉他加些空间感", "min", None),
+    ("吉他加些空间感，同时只把第二个和弦改为 Am7", "min7", "layer:bass"),
+])
+def test_exact_chord_in_compound_request_retries_an_unplayable_plan(command, invalid_chord, protected_part):
+    state = JamState(session_id="chord-test", key=Key(0, "major"), tempo_bpm=110, playing=True, auto_harmony=True)
+    events = [from_text(command, session_id=state.session_id)]
+    preserve = ["tempo", "key", "groove", "layer:drums"]
+
+    def change(quality, preserve):
+        return decision(preserve=preserve, actions=[action("SET_PROGRESSION", "band", chords=[
+            {"offset": 0, "quality": "maj"}, {"offset": 9, "quality": quality},
+            {"offset": 9, "quality": "min"}, {"offset": 5, "quality": "maj"},
+        ])], reason="只替换第二个和弦。", unresolved=["目前无法单独调整吉他混响。"])
+
+    first_preserve = preserve + [protected_part] if protected_part else preserve
+    provider = FakeProvider(change(invalid_chord, first_preserve), change("min7", preserve))
+    agent = LLMAgent(LLMConfig(SECRET), provider=provider, execution_validator=project)
+    plan = agent.decide(events, state)
+    assert [attempt["status"] for attempt in agent.last_trace["attempts"]] == ["invalid_output", "accepted"]
+    assert "C → Am7 → Am → F" in provider.calls[0]["messages"][0]["content"]
+    assert [chord.name for chord in harmony_cycle(project(state, plan))] == ["C", "Am7", "Am", "F"]
+    assert prepare_plan(state, plan).tempo_bpm == 110 and should_execute(state, plan)
+    assert plan.to_dict()["unresolved"] == ["目前无法单独调整吉他混响。"]
 
 
 def test_schema_requires_every_branch_field_and_has_no_backend_notes():

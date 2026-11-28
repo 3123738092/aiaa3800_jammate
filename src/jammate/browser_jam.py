@@ -483,9 +483,10 @@ class BrowserJam:
                                     self.preview_future = self.preview_workers.submit(self.finish_plan_preview, *job)
                             break
                     if self.feedback and self.feedback.get("plan") == bar.started.plan_id:
-                        fields = {"message": "正在播放按本轮编排生成的 MRT2 伴奏。"} if (
-                            self.renderer == "mrt2_stream" and not self.feedback.get("keeps_material")
-                        ) else {}
+                        fields = {}
+                        if self.renderer == "mrt2_stream" and not self.feedback.get("keeps_material"):
+                            fields["message"] = (self.feedback.get("partial_result")
+                                                 or "正在播放按本轮编排生成的 MRT2 伴奏。")
                         self.update_feedback(status="applied", playback={
                             "bar": started, "sample": bar.started.start_sample,
                             "mode": "mrt2_conditioning" if self.mrt2_stream else "rendered_score",
@@ -934,6 +935,7 @@ class BrowserJam:
                         self.record_turn(event_id, bound_plan=bound.plan.to_dict(), slot=asdict(bound.slot))
                         continue
                     keeps_material = bound.keeps_playing_material()
+                    partial_result = " ".join((data["reason"], *data["unresolved"])) if data["unresolved"] else None
                     self.record_turn(event_id, renderer_input={
                         "kind": "conditioning" if self.direct_mrt2 else "score",
                         "arrangement": "llm" if use_score else "rule" if not self.direct_mrt2 else None,
@@ -943,7 +945,7 @@ class BrowserJam:
                     if self.renderer == "mrt2" and not keeps_material and project(bound.state, bound.plan).playing:
                         self.preview_job = (event_id, bound, change.performance if use_score else None)
                     self.update_feedback(status="scheduled", bar=bound.slot.bar, plan=plan.plan_id,
-                                         keeps_material=keeps_material,
+                                         keeps_material=keeps_material, partial_result=partial_result,
                                          message=("MRT2 将按这次编排生成混合伴奏，请以实际声音为准。"
                                                   if self.renderer == "mrt2_stream" and not keeps_material
                                                   else data["reason"]), decision_source=route,

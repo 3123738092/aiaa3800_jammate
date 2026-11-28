@@ -24,7 +24,7 @@ from .explicit_request import explicit_mix_plan, explicit_request, request_hold,
 from .initiative import initiative_plan
 from .key_intent import explicit_key_plan
 from .addition_intent import asks_for_instruments
-from .progression_intent import asks_for_new_progression, explicit_progression_plan
+from .progression_intent import asks_for_new_progression, explicit_progression_plan, requested_ordinal_cycle
 
 
 _CHANGE_GENRE = re.compile(r"(?:换|改|切换)(?:成|为|到).+(?:风格|曲风)|"
@@ -242,6 +242,9 @@ def validate_plan(plan, events, state):
     """Execution invariants, not a second natural-language interpreter."""
     target = project(state, plan)
     data = plan.to_dict()
+    if (cycle := requested_ordinal_cycle(events, state)) is not None and harmony_cycle(target) != cycle:
+        expected = " → ".join(chord.name for chord in cycle)
+        raise PlanError(f"exact chord replacement requires {expected}; keep the other chords in order")
     has_style_clause = any(
         re.fullmatch(r"[\w\s]{1,24}(?:风情|风格|曲风|氛围)", clause)
         and not re.search(r"不|别|保持|保留|沿用|延续|什么|哪种|分析|介绍|解释",
@@ -381,6 +384,11 @@ class LLMAgent:
         elif intent := explicit_tempo(events):
             validate_tempo_plan(intent, state, plan)
         validate_plan(plan, events, state)
+        if self.execution_validator is project and requested_ordinal_cycle(events, state) is not None:
+            # Harmony can invalidate a preserved bass or chordal score even
+            # when the layer settings themselves are unchanged.
+            from .offline import prepare_plan
+            prepare_plan(state, plan)
         self.execution_validator(state, plan)
         return plan
 
@@ -440,6 +448,17 @@ class LLMAgent:
             )
         if request:
             prompt += "\n\n" + request.guide(state)
+        if (cycle := requested_ordinal_cycle(events, state)) is not None:
+            expected = " → ".join(chord.name for chord in cycle)
+            prompt += (
+                f"\n\nThe requested indexed chord replacement yields exactly {expected} in that order. "
+                "Use SET_PROGRESSION unless this is already the current cycle. Keep the drum groove, "
+                "timing and melody unless separately requested. Let bass and chordal parts follow "
+                "the new harmony, without claiming their notes are unchanged. Apply independent "
+                "supported changes and put any unavailable effects, such as per-instrument reverb "
+                "or delay, in unresolved. An effect request alone does not grant permission to add "
+                "a missing instrument or substitute volume or density changes."
+            )
         if self.direct_bass_enabled:
             prompt += (
                 "\n\nThe user selected direct bass arrangement. A separate model can write a complete bass part "
