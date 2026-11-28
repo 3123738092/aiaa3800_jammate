@@ -326,6 +326,11 @@ class LLMAgent:
             if "reason" not in decision and isinstance(decision.get("explanation"), str):
                 decision["reason"] = decision["explanation"]
             decision.pop("explanation", None)
+            if isinstance(decision.get("actions"), list):
+                for action in decision["actions"]:
+                    if (isinstance(action, dict) and action.get("action") == "VARY_MOTIF"
+                            and isinstance(action.get("parameters"), dict)):
+                        action["parameters"].setdefault("keep_prefix_onsets", None)
         schema = schema if schema is not None else decision_schema(state, plan_id, soundfont_programs=self.soundfont_programs)
         error = next(Draft202012Validator(schema).iter_errors(decision), None)
         if error:

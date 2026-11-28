@@ -1,9 +1,10 @@
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict
+from dataclasses import asdict, replace
 
 import pytest
 
 from jammate.browser_jam import BrowserJam
+from jammate.contracts import PlanError
 from jammate.contracts.adapters import from_humming, from_text
 from jammate.generate.arranger import chord_for_bar
 from jammate.interaction import Layer
@@ -168,6 +169,60 @@ def test_stream_leaves_the_next_phrase_to_the_user_then_plays_the_new_take():
             assert [a["action"] for a in reply.plan.actions] == ["ADD_LAYER", "ECHO_MOTIF"]
             assert reply.plan.actions[-1]["parameters"]["motif_id"] == "motif_new-take"
             assert tuple(n.pitch for n in for_layer(reply.notes, "lead")) == (67, 64, 62, 60)
+        finally:
+            jam.close()
+
+
+@pytest.mark.parametrize("pitches,onsets", [
+    ((60, 63, 67, 69, 72), (.2, .5, .8, 1.1, 1.4)),
+    ((60, 63, 65, 67, 69), (.2, .2, .5, .8, 1.15)),  # the first onset has two notes
+    ((60, 63), (.2, .5)),  # a short phrase still gets a continuation
+])
+def test_stream_develops_the_last_user_phrase_with_a_protected_opening(pitches, onsets):
+    initial = JamState(session_id="motif-jam", layers=(Layer("drums"), Layer("bass"), Layer("keys"),
+                                                     Layer("lead", active=False)))
+
+    def unexpected_provider():
+        raise AssertionError("the user named the motif and the part to preserve")
+
+    with ThreadPoolExecutor(1) as workers:
+        jam = BrowserJam(96, unexpected_provider, workers, renderer="mrt2_stream",
+                         opening=(initial, (), {"reason": "Fixture", "instruments": []}))
+        try:
+            runtime = jam.runtime
+            runtime.advance_to(0)
+            text = from_text("照着我上传的这段哼唱弹。", session_id=jam.id)
+            jam.submit_event(text, humming(jam.id, "riff-a", pitches, onsets=onsets))
+            jam.future.result(timeout=3)
+            replay = runtime.preview_next_bar()
+            runtime.advance_to(replay.timing.start_sample)
+            original = jam.manager.state.last_ai_motif
+            starts = sorted({n.start for n in original})[:3]
+            protected = tuple(n for n in original if n.start in starts)
+            assert protected[0].start > 0
+
+            jam.submit("接着我的这一句往下发展，保留前几个音的动机。")
+            jam.future.result(timeout=3)
+            variation = runtime.preview_next_bar()
+            assert variation.plan.actions[-1]["parameters"] == {
+                "motif_id": "motif_riff-a",
+                "keep_prefix_onsets": len(starts),
+            }
+            assert variation.notes != replay.notes
+            assert for_layer(variation.notes, "drums") == for_layer(
+                prepare_bar(initial, variation.timing.bar_index), "drums")
+            assert jam.manager.state.last_ai_motif == original
+            altered = (replace(protected[0], pitch=protected[0].pitch + 1), *original[1:])
+            with pytest.raises(PlanError, match="did not preserve and develop the opening"):
+                jam.manager.playback_started(variation.plan, bar=variation.timing.bar_index,
+                                             start_sample=variation.timing.start_sample, lead_notes=altered)
+            assert jam.manager.state.last_ai_motif == original
+            confirmed, = runtime.advance_to(variation.timing.start_sample)
+            assert confirmed.started.plan_id == variation.plan.plan_id
+            answer = jam.manager.state.last_ai_motif
+            assert answer[:len(protected)] == protected
+            assert answer != original
+            assert len(answer) > len(protected)
         finally:
             jam.close()
 

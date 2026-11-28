@@ -125,6 +125,8 @@ def prepare_conditioning(state, plan, _events):
     """Validate plan intent and timing for a generator that owns its output."""
     target = project(state, plan)
     data = plan.to_dict()
+    if any("keep_prefix_onsets" in action["parameters"] for action in data["actions"]):
+        raise PlanError("保留开头音符需要使用按谱面演奏的音频后端。")
     return PlannedPerformance((), (), None, target.tempo_bpm,
                               data["effective_at"]["bar"], data["valid_for_bars"], beats_per_bar=target.beats_per_bar)
 

@@ -13,6 +13,7 @@ from jammate.contracts import InputEvent
 from jammate.contracts.adapters import to_legacy_phrase
 from jammate.contracts.band_plan import BandPlan, PlanError
 from jammate.generate.motif_backing import has_melodic_contour
+from jammate.generate.response import split_motif_opening
 from jammate.interaction import AccompanimentMotif, Interaction, Motif, RhythmSource, Strategy, TransportPosition
 from jammate.music import Note
 from jammate.rhythm import RhythmContext
@@ -293,9 +294,19 @@ class StateManager:
                 expected = tuple(replace(n, instrument="lead") for n in state.motif(action["parameters"]["motif_id"]).notes)
                 if tuple(lead_notes) != expected:
                     raise PlanError("ECHO_MOTIF receipt changed the user's motif")
-            elif not any(m.notes == tuple(lead_notes) for m in target.motifs):
-                response = Motif(f"response:{plan.plan_id}", "ai", tuple(data["trigger_event_ids"]), tuple(lead_notes))
-                target = target.with_updates(motifs=(*target.motifs, response))
+            else:
+                params = action["parameters"]
+                if "keep_prefix_onsets" in params:
+                    try:
+                        prefix, _ = split_motif_opening(state.motif(params["motif_id"]).notes, params["keep_prefix_onsets"])
+                    except ValueError as exc:
+                        raise PlanError(str(exc)) from exc
+                    expected = tuple(replace(n, instrument="lead") for n in prefix)
+                    if tuple(lead_notes[:len(prefix)]) != expected or len(lead_notes) <= len(prefix):
+                        raise PlanError("VARY_MOTIF receipt did not preserve and develop the opening")
+                if not any(m.notes == tuple(lead_notes) for m in target.motifs):
+                    response = Motif(f"response:{plan.plan_id}", "ai", tuple(data["trigger_event_ids"]), tuple(lead_notes))
+                    target = target.with_updates(motifs=(*target.motifs, response))
             target = target.with_updates(last_ai_motif=tuple(lead_notes), interaction=replace(target.interaction,
                      strategy=Strategy.LISTEN, initiative=0., current_lead="user",
                      awaiting_user=action["action"] == "INTRODUCE_MOTIF"))

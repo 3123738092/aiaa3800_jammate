@@ -153,11 +153,16 @@
                 "type": "object",
                 "additionalProperties": false,
                 "required": [
-                  "motif_id"
+                  "motif_id",
+                  "keep_prefix_onsets"
                 ],
                 "properties": {
                   "motif_id": {
                     "type": "string"
+                  },
+                  "keep_prefix_onsets": {
+                    "type": ["integer", "null"],
+                    "minimum": 1
                   }
                 }
               }

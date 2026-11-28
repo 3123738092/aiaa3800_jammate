@@ -171,6 +171,39 @@ def rephrase_motif(motif: tuple[Note, ...]) -> tuple[Note, ...]:
                          instrument="lead") for note in notes)
 
 
+def split_motif_opening(motif: tuple[Note, ...], onsets: int) -> tuple[tuple[Note, ...], tuple[Note, ...]]:
+    """Split after the requested attacks, keeping chord voices together."""
+    ordered = tuple(sorted(motif, key=lambda note: (note.start, note.pitch)))
+    starts = sorted({note.start for note in ordered})
+    if not 0 < onsets <= len(starts):
+        raise ValueError("not enough onsets to preserve the requested opening")
+    end = starts[onsets - 1]
+    return (tuple(note for note in ordered if note.start <= end),
+            tuple(note for note in ordered if note.start > end))
+
+
+def develop_motif_opening(motif: tuple[Note, ...], key: Key | None, rng: random.Random,
+                          *, keep_onsets: int, end_beat: float) -> tuple[Note, ...]:
+    opening, suffix = split_motif_opening(motif, keep_onsets)
+    # Leave held notes in the protected opening intact. Start the response after them.
+    start = max(max(note.end for note in opening), suffix[0].start if suffix else 0.)
+    if start >= end_beat:
+        raise ValueError("the plan leaves no time to develop the melody after its opening")
+    source = suffix or opening
+    original = normalize(source)
+    tail = answer_motif(source, key, rng).notes if key else rephrase_motif(source)
+    if [(n.pitch, n.start, n.duration) for n in tail] == [(n.pitch, n.start, n.duration) for n in original]:
+        tail = rephrase_motif(source)
+    # Retain the original phrase length where it leaves room for a response.
+    original_end = max(note.end for note in motif)
+    limit = min(end_beat, original_end) if original_end > start else end_beat
+    scale = min(1., (limit - start) / max(note.end for note in tail))
+    protected = tuple(replace(note, instrument="lead") for note in opening)
+    developed = tuple(replace(note, start=start + note.start * scale, duration=note.duration * scale)
+                      for note in tail)
+    return protected + developed
+
+
 def continue_motif(motif: tuple[Note, ...], key: Key, *,
                    low: int = LEAD_LOW, high: int = LEAD_HIGH) -> tuple[Note, ...]:
     """Develop a short ending from the last few notes of a recognized melody."""

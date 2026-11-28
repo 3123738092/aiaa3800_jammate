@@ -38,7 +38,7 @@ class BandPlan:
             raise PlanError(f"{'.'.join(map(str, error.absolute_path))}: {error.message}")
         for action in data["actions"]:
             params = action["parameters"]
-            allowed = {"PRESERVE": set(), "ECHO_MOTIF": {"motif_id"}, "VARY_MOTIF": {"motif_id"},
+            allowed = {"PRESERVE": set(), "ECHO_MOTIF": {"motif_id"}, "VARY_MOTIF": {"motif_id", "keep_prefix_onsets"},
                        "INTRODUCE_MOTIF": {"motif_id"}, "BUILD": {"duration_bars"}, "SIMPLIFY": {"duration_bars"},
                        "ADJUST_FEEL": {"rhythm_event_id", "level_delta", "brightness", "density"},
                        "INTRODUCE_LAYER": set(), "ADD_LAYER": set(), "REMOVE_LAYER": set(),
@@ -56,6 +56,8 @@ class BandPlan:
                 raise PlanError("action duration exceeds plan lifetime")
             if action["action"] in {"ECHO_MOTIF", "VARY_MOTIF", "INTRODUCE_MOTIF"} and "motif_id" not in params:
                 raise PlanError("motif action requires parameters.motif_id")
+            if "keep_prefix_onsets" in params and type(params["keep_prefix_onsets"]) is not int:
+                raise PlanError("keep_prefix_onsets must count whole attacks")
         if data["strategy"] == "INITIATE" and not any(a["action"] == "INTRODUCE_MOTIF" for a in data["actions"]):
             raise PlanError("INITIATE needs an INTRODUCE_MOTIF action")
         motifs = [a for a in data["actions"] if a["action"] in {"ECHO_MOTIF", "VARY_MOTIF", "INTRODUCE_MOTIF"}]
