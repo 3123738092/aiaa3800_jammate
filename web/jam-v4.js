@@ -99,7 +99,7 @@ function reply(id, message, status) {
 
 function idle(phase = 'ready') {
   state({...config, phase, key: null, chord: null, progression: null, progressionIndex: null,
-    bar: null, tracks: null, scheduledNotes: null, playbackReceipt: null, volumes: {...volume}});
+    bar: null, buffering: false, tracks: null, scheduledNotes: null, playbackReceipt: null, volumes: {...volume}});
 }
 
 function saveRequest(id, requestId) {
@@ -500,7 +500,10 @@ async function openPlayback() {
       timeout = setTimeout(() => reject(new DOMException('浏览器限制了自动播放，请点一次播放或发送。',
         'PlaybackGestureRequired')), 1800);
     })]);
-    return new StudioPlayback(clock, volume.band, failPlayback);
+    const playback = new StudioPlayback(clock, volume.band, failPlayback, buffering => {
+      if (live === playback) state({buffering});
+    });
+    return playback;
   } catch (error) {
     void clock.close();
     throw error;

@@ -598,7 +598,8 @@ function mergeJMMusicState(previous, patch) {
     $('play').setAttribute('aria-label',transportPending?'等待播放回执':playing?'暂停演奏':p==='paused'?'继续演奏':online()?'开始演奏':'播放本地节拍');
     $('tempoValue').textContent=online()?(bpmValid(state.bpm)?String(state.bpm):'—'):String(localBpm);
     const labels={ready:'未开始',playing:'正在演奏',paused:'已暂停',starting:'正在准备',pausing:'正在暂停',ended:'已结束',error:'发生错误'};
-    $('sessionStatus').textContent=transportPending?(transportPending.action==='pause'?'暂停待确认':'等待播放'):(labels[p]||'等待状态');
+    $('sessionStatus').textContent=transportPending?(transportPending.action==='pause'?'暂停待确认':'等待播放')
+      :playing&&state.buffering?'正在缓冲':labels[p]||'等待状态';
     if($('sourceLabel'))$('sourceLabel').textContent=meterPending?meterPending.meter+' 拍待确认':tempoPending?tempoPending.bpm+' BPM 待确认':wheelTempoDraft!==null?wheelTempoDraft+' BPM 待提交':online()?'已连接乐队':'本地试听';
     updateMeter();updateHarmony();updateMixControls();renderMixer();
   }

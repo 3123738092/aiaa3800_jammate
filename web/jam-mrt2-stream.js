@@ -65,6 +65,7 @@ export async function requestWithReplay(request, deadline, replay) {
 export async function readEncodedMrt2Bar(session, packet, signal, decoder, format, replay) {
   const reconnect = AbortSignal.any([signal, AbortSignal.timeout(MRT2_RECONNECT_MS)]);
   const download = deadline => downloadEncodedBar(session, packet.bar, format, deadline);
+  const nearPlayback = replay?.nearPlayback;
   let bytes;
   let retryDelay = 180;
   for (;;) {
@@ -76,7 +77,8 @@ export async function readEncodedMrt2Bar(session, packet, signal, decoder, forma
     } catch (error) {
       if (reconnect.aborted || !retryableConnection(error)) throw error;
       replay = undefined;
-      await new Promise(resolve => setTimeout(resolve, retryDelay));
+      const delay = nearPlayback?.() ? Math.min(retryDelay, 450) : retryDelay;
+      await new Promise(resolve => setTimeout(resolve, delay));
       retryDelay = Math.min(retryDelay * 2, 1250);
     }
   }

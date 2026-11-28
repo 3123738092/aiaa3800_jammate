@@ -11,13 +11,14 @@ export function wave(samples, rate, channels = 1) {
 }
 
 export class StudioPlayback {
-  constructor(clock, volume, onStreamError) {
+  constructor(clock, volume, onStreamError, onBuffering) {
     this.clock = clock;
     this.output = clock.createGain();
     this.output.gain.value = volume;
     this.volumeChanges = [{at: clock.currentTime, value: volume}];
     this.output.connect(clock.destination);
     this.onStreamError = onStreamError;
+    this.onBuffering = onBuffering;
     this.abort = new AbortController();
     this.markers = [];
     this.recorded = [];
@@ -25,6 +26,7 @@ export class StudioPlayback {
     this.confirmedBar = -1;
     this.epoch = null;
     this.streamEnd = 0;
+    this.recoveryAt = 0;
     this.streamQueue = Promise.resolve();
     this.streamReady = [];
     this.streamTimer = null;
@@ -47,6 +49,15 @@ export class StudioPlayback {
         : lossless && audio.canPlayType('audio/flac') ? 'flac' : null;
       if (this.streamFormat) this.streamDecoder = new OfflineAudioContext(2, 1, MRT2_RATE);
       this.encodedLimit = parallel ? 2 : 1;
+      if (this.onBuffering) {
+        let buffering = false;
+        this.bufferStatusTimer = setInterval(() => {
+          const current = this.isBuffering();
+          if (buffering === current) return;
+          buffering = current;
+          this.onBuffering(buffering);
+        }, 100);
+      }
     }
   }
 
@@ -65,6 +76,7 @@ export class StudioPlayback {
       if (boundary) this.boundaryGaps++;
       at = now + .05;
       this.epoch = at - planned;
+      if (this.stream) this.recoveryAt = at;
     }
     const node = this.clock.createBufferSource();
     node.buffer = buffer;
@@ -118,9 +130,12 @@ export class StudioPlayback {
 
   async receiveEncoded(request) {
     try {
+      const secondsUntilPlayback = () => this.epoch + request.packet.start / this.rate - this.clock.currentTime;
       const replay = this.epoch === null ? undefined : {
-        afterMs: Math.max(1500, (this.epoch + request.packet.start / this.rate - this.clock.currentTime - 1.25) * 1000),
+        afterMs: Math.max(1500, (secondsUntilPlayback() - 1.25) * 1000),
         needed: () => this.clock.state === 'running' && this.encodedPending[0] === request,
+        nearPlayback: () => this.clock.state === 'running' && this.encodedPending[0] === request
+          && secondsUntilPlayback() < 2.2,
       };
       request.pcm = await readEncodedMrt2Bar(this.id, request.packet, this.abort.signal,
         this.streamDecoder, this.streamFormat, replay);
@@ -185,6 +200,12 @@ export class StudioPlayback {
     };
   }
 
+  isBuffering() {
+    if (!this.stream || this.epoch === null || this.clock.state !== 'running') return false;
+    const now = this.clock.currentTime;
+    return now < this.recoveryAt || now > this.streamEnd + .02;
+  }
+
   async export() {
     const now = this.clock.currentTime;
     if (this.stream) {
@@ -227,6 +248,7 @@ export class StudioPlayback {
   close() {
     this.abort.abort();
     clearTimeout(this.streamTimer);
+    clearInterval(this.bufferStatusTimer);
     this.streamReady.length = 0;
     this.encodedPending.length = 0;
     return this.clock.close().catch(() => {});
