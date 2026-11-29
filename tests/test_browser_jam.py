@@ -126,6 +126,7 @@ def test_browser_debug_keeps_model_errors_with_the_failed_input():
         (turn,) = jam.debug()["turns"]
         assert turn["input_event"]["payload"]["text"] == "测试风格"
         assert turn["feedback"]["status"] == "held"
+        assert turn["feedback"]["message"] == "模型响应超时，这一轮保持原样。"
         assert turn["decision"]["requested_model"] == "test-model"
         assert turn["error"] == {"type": "ProviderFailure", "message": "timeout"}
         assert "playback_receipt" not in turn

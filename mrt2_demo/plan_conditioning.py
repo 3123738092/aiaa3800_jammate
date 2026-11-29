@@ -18,6 +18,7 @@ _PART_WORDS = {
     "guitar": r"\bguitars?\b",
     "lead": r"\b(?:lead|melody|melodic|harmony)\b",
 }
+_DRUM_OPENING_STYLES = {"", "solo drum groove", "drum groove", "clean drum beat, clear percussion, tight production"}
 
 def part_name(scope):
     program = gm_program(scope)
@@ -28,6 +29,29 @@ def _described_part(part, name):
     level = "prominent " if part.level >= .65 else "soft " if part.level < .4 else ""
     density = "sparse " if part.density < .8 else ""
     return level + density + name
+
+
+def _rhythm_section_roles(active, beats_per_bar):
+    players = {part.name: part for part in active}
+    if ("drums" not in players or not players.keys() <= {"drums", "bass", "gm_34", "gm_29"}
+            or not players.keys() & {"gm_34", "gm_29"}):
+        return None
+    meter = {2: "6/8 ", 3: "3/4 "}.get(beats_per_bar, "")
+    drums = _described_part(players["drums"], f"steady {meter}acoustic drums")
+    if guitar := players.get("gm_29"):
+        # The same riff cue weakened the guitar on the straight-meter control.
+        if beats_per_bar != 2:
+            return None
+        riff = ("soft overdriven electric guitar playing a single-note riff" if guitar.level < .4
+                else "overdriven electric guitar playing an upfront single-note riff")
+        bass = players.get("gm_34") or players.get("bass")
+        if bass:
+            name = "gritty picked electric bass underneath" if bass.name == "gm_34" else "electric bass underneath"
+            return [riff, ("soft " if bass.level < .4 else "") + name, drums]
+        return [riff, drums]
+    bass = players["gm_34"]
+    emphasis = "soft " if bass.level < .4 else "prominent "
+    return [emphasis + "gritty electric bass played with a pick", "clearly defined repeating low bass riff", drums]
 
 
 def score_stream_style(style, state, *, lead_voice=None, guitar_riff=False, lead_present=True):
@@ -58,6 +82,11 @@ def score_stream_style(style, state, *, lead_voice=None, guitar_riff=False, lead
             families.add(family)
     pieces = [("solo " if len(active) == 1 else "") + _described_part(part, name)
               for part, name in zip(active, names)]
+    if roles := _rhythm_section_roles(active, state.beats_per_bar):
+        pieces = roles
+        if (style or "").strip().casefold() in _DRUM_OPENING_STYLES:
+            style = None
+            pieces.append("instrumental")
     for cue in re.split(r"[,;]", style if style and style != DREAMY_SYNTH_SOLO else ""):
         cue = cue.strip()
         if not cue:

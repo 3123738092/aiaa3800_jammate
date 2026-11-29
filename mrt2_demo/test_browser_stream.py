@@ -142,6 +142,30 @@ def test_guitar_chords_keep_the_original_style_condition(model):
     assert model.prompts == ["drum kit, bass, electric guitar (clean), drum groove"]
 
 
+def test_picked_bass_and_overdriven_guitar_have_distinct_roles_in_six_eight(model):
+    clock = BarClock(SR, beats_per_bar=2)
+    backing = JamState(tempo_bpm=96, beats_per_bar=2,
+        style="clean drum beat, clear percussion, tight production",
+        layers=(Layer("drums"), Layer("bass", active=False), Layer("keys", active=False),
+                Layer("lead", active=False), Layer("gm_34")))
+    layered = replace(backing, layers=(*backing.layers, Layer("gm_29")))
+    playback = stream.BrowserMRT2Stream(backing.style, "mrt2_small")
+    for index, state in enumerate((backing, layered)):
+        start = index * 2
+        notes = (Note(36, start, .125, instrument="drums"), Note(40, start, 1., instrument="gm_34"))
+        if state is layered:
+            notes += (Note(64, start+.5, .5, instrument="gm_29"),)
+        consume(playback.open_bar(PlaybackBar(clock.reserve(96), notes, state=state), SR))
+    assert model.prompts == [
+        "prominent gritty electric bass played with a pick, clearly defined repeating low bass riff, steady 6/8 acoustic drums, instrumental",
+        "overdriven electric guitar playing an upfront single-note riff, gritty picked electric bass underneath, steady 6/8 acoustic drums, instrumental",
+    ]
+    straight = replace(layered, beats_per_bar=4)
+    assert stream.score_stream_style(straight.style, straight) == (
+        "drum kit, electric bass (pick), overdriven guitar, clean drum beat, clear percussion, tight production"
+    )
+
+
 def test_removing_bass_preserves_the_guitar_role_in_stream_conditioning(model):
     clock = BarClock(SR)
     with_bass = JamState(tempo_bpm=120, layers=(Layer("drums"), Layer("bass"), Layer("gm_27"),
