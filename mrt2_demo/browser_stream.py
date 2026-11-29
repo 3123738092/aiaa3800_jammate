@@ -227,8 +227,10 @@ class BrowserMRT2Stream:
             lead_present = any(note.instrument == "lead" for note in bar.notes) or any(
                 instrument == "lead" for instrument, _ in self._held_pitches)
             response_voice = bar.plan.to_dict().get("response_voice") if bar.plan and lead_present else None
+            humming_reply = bool(bar.plan and lead_present and any(
+                action["parameters"].get("reply_on_grid") for action in bar.plan.actions))
             if lead_present:
-                self._short_reply = response_voice is not None
+                self._short_reply = response_voice is not None or humming_reply
             include_lead = lead_present or not self._short_reply
             layers = tuple(layer for layer in bar.state.layers
                            if bar.state.playing and layer.active and layer.level > 0 and layer.density > 0
@@ -242,7 +244,8 @@ class BrowserMRT2Stream:
                 if len(guitar) >= 2:
                     self._guitar_riff = (len({note.pitch for note in guitar}) >= 2
                                          and all(left.end <= right.start + 1e-9 for left, right in zip(guitar, guitar[1:])))
-            prompt = (score_stream_style(bar.state.style or self.prompt, bar.state, lead_voice=response_voice or self.lead_voice,
+            lead_voice = response_voice or ("gm_0" if humming_reply else self.lead_voice)
+            prompt = (score_stream_style(bar.state.style or self.prompt, bar.state, lead_voice=lead_voice,
                                          guitar_riff=self._guitar_riff, lead_present=include_lead)
                       if bar.notes or self._held_pitches else None)
         active = prompt is not None or reference is not None

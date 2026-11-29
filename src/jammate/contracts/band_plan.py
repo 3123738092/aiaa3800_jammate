@@ -40,7 +40,7 @@ class BandPlan:
             raise PlanError("audio reference must belong to the current input batch")
         for action in data["actions"]:
             params = action["parameters"]
-            allowed = {"PRESERVE": set(), "ECHO_MOTIF": {"motif_id"}, "VARY_MOTIF": {"motif_id", "keep_prefix_onsets"},
+            allowed = {"PRESERVE": set(), "ECHO_MOTIF": {"motif_id"}, "VARY_MOTIF": {"motif_id", "keep_prefix_onsets", "reply_on_grid"},
                        "INTRODUCE_MOTIF": {"motif_id"}, "BUILD": {"duration_bars"}, "SIMPLIFY": {"duration_bars"},
                        "ADJUST_FEEL": {"rhythm_event_id", "level_delta", "brightness", "density", "articulation"},
                        "INTRODUCE_LAYER": set(), "ADD_LAYER": set(), "REMOVE_LAYER": set(),
@@ -64,6 +64,8 @@ class BandPlan:
                 raise PlanError("motif action requires parameters.motif_id")
             if "keep_prefix_onsets" in params and type(params["keep_prefix_onsets"]) is not int:
                 raise PlanError("keep_prefix_onsets must count whole attacks")
+            if "reply_on_grid" in params and (data["valid_for_bars"] != 1 or "keep_prefix_onsets" in params):
+                raise PlanError("a short gridded reply takes one bar without an exact prefix")
         if data["strategy"] == "INITIATE" and not any(a["action"] == "INTRODUCE_MOTIF" for a in data["actions"]):
             raise PlanError("INITIATE needs an INTRODUCE_MOTIF action")
         motifs = [a for a in data["actions"] if a["action"] in {"ECHO_MOTIF", "VARY_MOTIF", "INTRODUCE_MOTIF"}]

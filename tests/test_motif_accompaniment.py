@@ -92,6 +92,26 @@ def test_only_a_new_phrase_with_contour_replaces_the_backing_motif():
         assert for_layer(queued.notes, "lead")[0].pitch == 64
 
 
+@pytest.mark.parametrize("beats,subdivision", [(4, .5), (2, 1 / 3)])
+def test_unaccompanied_mrt2_humming_gets_one_gridded_opening_reply(beats, subdivision):
+    event = humming("motif-jam", "loose-melody", (48, 52, 55, 53), (.3, .92, 1.27, 2.2))
+    state, selection = prepare_opening((event,), None, {}, mode="cold", renderer="mrt2_stream", beats_override=beats)
+    assert selection["humming_reply"]
+    with ThreadPoolExecutor(1) as workers:
+        opening = BrowserJam(96, RuleAgent, workers, renderer="mrt2_stream",
+                             opening=(state.with_updates(beats_per_bar=beats), (event,), selection))
+        opening.reserve()
+        queued = opening.debug()["queued"]
+        plan = opening.opening["humming_response_plan"]
+        assert opening.opening["input_events"] == [event.to_dict()]
+        assert plan["actions"][0]["parameters"]["reply_on_grid"] is True
+        assert plan["valid_for_bars"] == 1
+        assert len(queued["notes"]) == 4 and queued["notes"][0]["start"] == 0
+        assert all((n["start"] / subdivision) == pytest.approx(round(n["start"] / subdivision))
+                   and n["start"] + n["duration"] <= beats for n in queued["notes"])
+        opening.close()
+
+
 @pytest.mark.parametrize("pitches", [(55, 57, 60, 57), (64, 64, 64, 64), (64,)])
 def test_stream_can_develop_a_hummed_phrase_over_drums_without_a_session_key(pitches):
     def unexpected_provider():

@@ -15,7 +15,7 @@ import numpy as np
 from jammate.contracts.band_plan import BandPlan, PlanError
 from jammate.generate.arranger import arrange_bar, chord_for_bar, place_lead
 from jammate.generate.response import (
-    answer_motif, bossa_motif, continue_motif, develop_motif_opening, initiate_motif, rephrase_motif,
+    answer_motif, bossa_motif, continue_motif, develop_motif_opening, initiate_motif, rephrase_motif, reply_on_grid,
 )
 from jammate.interaction import Motif
 from jammate.music import BEATS_PER_BAR, Note
@@ -128,7 +128,12 @@ def prepare_plan(state: JamState, plan: BandPlan, *, seed=3800, opening_answer: 
             lead = tuple(replace(n, instrument="lead") for n in target.motif(params["motif_id"]).notes)
         elif name == "VARY_MOTIF":
             phrase = target.motif(params["motif_id"]).notes
-            if "keep_prefix_onsets" in params:
+            if params.get("reply_on_grid"):
+                chord = chord_for_bar(target, start)
+                lead = reply_on_grid(phrase, target.beats_per_bar, target.key, chord.pcs if chord else ())
+                if not lead:
+                    raise PlanError("请哼出至少两个清楚、音高不同的音。")
+            elif "keep_prefix_onsets" in params:
                 try:
                     lead = develop_motif_opening(phrase, target.key, rng, keep_onsets=params["keep_prefix_onsets"],
                                                  end_beat=bars * target.beats_per_bar)

@@ -5,6 +5,7 @@ from unicodedata import normalize
 STYLE_LIMIT = 240
 DREAMY_SYNTH_SOLO = "solo dreamy synthesizer"
 SIMPLE_DRUM_GROOVE = "acoustic drum kit, simple sparse kick and snare groove, soft hi-hat, dry studio recording, no fills"
+HUMMING_REPLY_STYLE = "solo acoustic piano, one warm melodic phrase, dry studio recording"
 
 _TERMS = (
     (r"完整(?:的)?乡村(?:音乐)?伴奏", "full country accompaniment"),

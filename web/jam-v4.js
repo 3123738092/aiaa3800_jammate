@@ -289,7 +289,7 @@ async function inspect(active) {
       model: data.opening.model, reason: data.opening.model_reason ?? data.opening.reason,
       response: data.opening.reply, opening_summary: data.opening.reason,
     });
-    trace(id, 'band_plan', 'scheduled', data.opening.melody_replay_plan ?? data.opening.mrt2_plan ?? data.opening.solo_plan ?? data.opening.rhythm_plan);
+    trace(id, 'band_plan', 'scheduled', data.opening.humming_response_plan ?? data.opening.melody_replay_plan ?? data.opening.mrt2_plan ?? data.opening.solo_plan ?? data.opening.rhythm_plan);
     trace(id, 'render', data.opening.mrt2_preview?.status, data.opening.mrt2_preview);
     trace(id, 'playback', 'applied', data.opening.playback_receipt);
   }

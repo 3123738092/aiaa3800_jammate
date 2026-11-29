@@ -16,9 +16,11 @@ from jammate.contracts.adapters import to_legacy_phrase
 from jammate.contracts.input_event import _unique_object
 from jammate.generate.harmony import PROGRESSIONS, harmony_cycle, progression
 from jammate.generate.motif_backing import has_melodic_contour
+from jammate.generate.response import reply_on_grid
 from jammate.instruments import ADDED_INSTRUMENTS, added_program
 from jammate.interaction import Layer
 from jammate.music import CHORD_INTERVALS, ChordStep, Key
+from jammate.render.mrt2_style import HUMMING_REPLY_STYLE
 from jammate.rhythm import RhythmContext
 from jammate.state import JamState, MAX_TEMPO_BPM, MIN_TEMPO_BPM
 from jammate.texture import ArrangementTexture
@@ -334,6 +336,26 @@ def prepare_opening(events, config, programs, *, tempo_override=None, key_overri
     tempo_source = ("manual" if tempo_override is not None else "text" if text_bpm is not None else
                     input_rhythm or ("session" if tempo_hint is not None else "clock" if mode == "cold" else "model"))
     focus = opening_focus(text_event, {} if renderer == "mrt2_direct" else programs)
+    if (renderer == "mrt2_stream" and mode != "humming" and text_event is None and rhythm_event is None
+            and humming_event is not None
+            and humming_event.source == "humming"
+            and humming_event.provenance.get("target") in (None, "band", "keys", "lead", "motif")):
+        phrase = to_legacy_phrase(humming_event, tempo_bpm=locked_tempo or JamState.tempo_bpm).notes
+        if not reply_on_grid(phrase, beats_per_bar):
+            raise ValueError("请哼出至少两个清楚、音高不同的音。")
+        key = None
+        if key_override is not None:
+            match = _KEY.fullmatch(normalize("NFKC", key_override).strip()) if isinstance(key_override, str) else None
+            if match is None:
+                raise ValueError("请选择有效的调性，例如 D 大调。")
+            key = named_key(*match.groups())
+        state, selection = _cold_opening(events, by_source, locked_tempo, tempo_source,
+                                         key, "manual" if key else None, None, None)
+        selection.update(mode=mode, humming_reply=True, style_hint=HUMMING_REPLY_STYLE,
+                         reason="从哼唱里取几个音，接一句短旋律。")
+        selection["instruments"] = [{**part, "label": "钢琴 · 哼唱回应"} if part["name"] == "lead" else part
+                                    for part in selection["instruments"]]
+        return state, selection
     if (renderer == "mrt2_stream" and text_event and not humming_event and not rhythm_event and key_override is None
             and mode != "humming" and (style := rhythm_section_style(text_event))):
         state, selection = _cold_opening(events, by_source, locked_tempo, tempo_source if locked_tempo else "clock",

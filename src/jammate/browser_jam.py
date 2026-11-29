@@ -150,11 +150,14 @@ class BrowserJam:
             if humming is not None and state.layer("lead").active:
                 registered = self.manager.state
                 motif = registered.motif(f"motif_{humming.event_id}")
-                bars = ceil(max(note.end for note in motif.notes) / registered.beats_per_bar)
+                short_reply = selection.get("humming_reply")
+                bars = 1 if short_reply else ceil(max(note.end for note in motif.notes) / registered.beats_per_bar)
+                action = "VARY_MOTIF" if short_reply else "ECHO_MOTIF"
+                params = {"motif_id": motif.motif_id, "reply_on_grid": True} if short_reply else {"motif_id": motif.motif_id}
                 opening_plan = make_plan(registered, events, f"opening_{self.id}", "RESPOND", [
-                    {"action": "ECHO_MOTIF", "scope": "lead", "strength": .5, "parameters": {"motif_id": motif.motif_id}},
+                    {"action": action, "scope": "lead", "strength": .5, "parameters": params},
                 ], [], {}, bars, selection["reason"], [])
-                self.opening["melody_replay_plan"] = opening_plan.to_dict()
+                self.opening["humming_response_plan" if short_reply else "melody_replay_plan"] = opening_plan.to_dict()
                 if (selection.get("mode") == "humming" or selection.get("develop_humming")) and not self.direct_mrt2:
                     self.opening_answer = prepare_humming_answer(registered, motif)
                     self.opening["melody_continuation"] = {
@@ -482,7 +485,7 @@ class BrowserJam:
                 if bar.started is not None:
                     self.last_applied = {"bar": started, "plan": bar.started.plan_id}
                     if self.opening and any(self.opening.get(key, {}).get("plan_id") == bar.started.plan_id
-                                            for key in ("melody_replay_plan", "mrt2_plan", "solo_plan", "rhythm_plan")):
+                                            for key in ("humming_response_plan", "melody_replay_plan", "mrt2_plan", "solo_plan", "rhythm_plan")):
                         self.opening = {**self.opening, "playback_receipt": asdict(bar.started)}
                     for event_id, row in self.debug_turns.items():
                         if row.get("bound_plan", {}).get("plan_id") == bar.started.plan_id:

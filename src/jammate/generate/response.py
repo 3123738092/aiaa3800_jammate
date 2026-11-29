@@ -171,6 +171,46 @@ def rephrase_motif(motif: tuple[Note, ...]) -> tuple[Note, ...]:
                          instrument="lead") for note in notes)
 
 
+def reply_on_grid(motif: tuple[Note, ...], beats_per_bar: int, key: Key | None = None,
+                  chord_tones: tuple[int, ...] = ()) -> tuple[Note, ...]:
+    """Play one short motif from the clearest attacks in a sung phrase."""
+    notes = normalize(motif)
+    durable = tuple(note for note in notes if note.duration >= .18)
+    source = durable if len({note.pitch for note in durable}) >= 2 else notes
+    attacks = []
+    for note in source:
+        # Merge detections too close to be separate sung attacks. Keep the
+        # longer note when a transition was detected as an extra pitch.
+        if attacks and note.start - attacks[-1].start < .18:
+            if note.duration > attacks[-1].duration:
+                attacks[-1] = note
+        else:
+            attacks.append(note)
+    if len({note.pitch for note in attacks}) < 2 or beats_per_bar < 2:
+        return ()
+    selected = attacks[:4]
+    if len({note.pitch for note in selected}) < 2:
+        selected[-1] = next(note for note in attacks[4:] if note.pitch != selected[0].pitch)
+
+    subdivision = 1 / (3 if beats_per_bar == 2 else 2)
+    available = round(beats_per_bar / subdivision)
+    elapsed = selected[-1].start - selected[0].start
+    scale = min(1., (available - 2) * subdivision / elapsed)
+    starts = []
+    for i, note in enumerate(selected):
+        wanted = round((note.start - selected[0].start) * scale / subdivision)
+        earliest = starts[-1] + 1 if starts else 0
+        starts.append(min(available - len(selected) + i - 1, max(earliest, wanted)))
+    pitches = fit_register([key.snap(note.pitch) if key else note.pitch for note in selected], 55, 79)
+    if chord_tones:
+        guide = tuple(p for p in range(55, 80) if p % 12 in chord_tones)
+        pitches[-1] = min(guide, key=lambda pitch: (abs(pitch - pitches[-1]), pitch))
+    return tuple(Note(pitch, start * subdivision,
+                      min(max(subdivision * .6, note.duration * scale), (end - start) * subdivision * .85),
+                      _LEAD_VELOCITY, "lead")
+                 for pitch, note, start, end in zip(pitches, selected, starts, (*starts[1:], available), strict=True))
+
+
 def split_motif_opening(motif: tuple[Note, ...], onsets: int) -> tuple[tuple[Note, ...], tuple[Note, ...]]:
     """Split after the requested attacks, keeping chord voices together."""
     ordered = tuple(sorted(motif, key=lambda note: (note.start, note.pitch)))

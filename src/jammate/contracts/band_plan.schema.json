@@ -28,6 +28,7 @@
           "properties": {
             "motif_id": {"type": "string", "minLength": 1},
             "keep_prefix_onsets": {"type": "integer", "minimum": 1},
+            "reply_on_grid": {"const": true},
             "rhythm_event_id": {"type": "string", "minLength": 1},
             "duration_bars": {"type": "integer", "minimum": 1, "maximum": 16},
             "level_delta": {"type": "number", "minimum": -1, "maximum": 1},
