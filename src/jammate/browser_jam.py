@@ -31,7 +31,7 @@ from jammate.generate.harmony import harmony_cycle
 from jammate.instruments import gm_program
 from jammate.music import BEATS_PER_BAR
 from jammate.orchestration.agent import SCOPES, RuleAgent, _clauses
-from jammate.orchestration.accompaniment_intent import accompaniment_plan
+from jammate.orchestration.accompaniment_intent import accompaniment_plan, uploaded_phrase_action
 from jammate.orchestration.addition_intent import asks_for_instruments, guitar_command_plan
 from jammate.orchestration.backend_arrangement import (
     LLMBackendArranger, MRTArrangement, prepare_scoped_score, writable_layers,
@@ -176,11 +176,15 @@ class BrowserJam:
                 if opening_plan is None:
                     opening_plan = make_plan(self.manager.state, events, f"opening_{self.id}", "FOLLOW",
                                              [], [], {}, 1, selection["reason"], [])
+                reference_id = next((event.event_id for event in reversed(events)
+                                     if event.event_id in (self.audio_references or {})), None)
+                if reference_id is not None:
+                    opening_plan = BandPlan.from_dict({**opening_plan.to_dict(), "audio_reference_event_id": reference_id})
                 self.opening["mrt2_plan"] = opening_plan.to_dict()
         self.renderer, self.profile, self.arrangement_config = renderer, profile, arrangement_config
         self.mrt2_style = state.style or os.environ.get("JAMMATE_MRT2_PROMPT", "a warm instrumental band")
         self.mrt2_stream = None
-        self.stream_lookahead = stream_lookahead and renderer == "mrt2_stream"
+        self.stream_lookahead = stream_lookahead and renderer in MRT2_STREAM_RENDERERS
         self.following_mrt2 = ()
         if renderer in MRT2_STREAM_RENDERERS:
             from mrt2_demo.browser_stream import BrowserMRT2Stream
@@ -362,11 +366,10 @@ class BrowserJam:
             if self.mrt2_stream is None or bar is None or bar.timing.bar_index != index:
                 raise ValueError("这个 MRT2 小节尚未预约或已失效。")
             reference = None
-            if (self.audio_references and bar.plan is not None and bar.state is not None and bar.state.playing
-                    and bar.state.interaction.allow_initiative):
-                ids = bar.plan.to_dict()["trigger_event_ids"]
-                reference = next(((event_id, *self.audio_references[event_id]) for event_id in reversed(ids)
-                                  if event_id in self.audio_references), None)
+            if self.audio_references and bar.plan is not None and bar.state is not None and bar.state.playing:
+                event_id = bar.plan.to_dict().get("audio_reference_event_id")
+                if stored := self.audio_references.get(event_id):
+                    reference = (event_id, *stored)
             return self.mrt2_stream.open_bar(bar, SR, reference=reference, replayable=replayable)
 
     def keep_audio_reference(self, event, audio, rate):
@@ -821,12 +824,15 @@ class BrowserJam:
                 plan = style_plan(request.events, request.state, self.style_config)
                 if plan is not None:
                     route = "mrt2_style"
-                elif (request.state.playing and request.state.interaction.allow_initiative and self.audio_references
-                      and any(event.event_id in self.audio_references for event in request.events)):
-                    plan = make_plan(request.state, request.events, f"audio_{uuid4().hex}", "FOLLOW", [],
-                                     ["tempo", "key", "progression", "groove", "playing"], {}, 1,
-                                     "已将该录音安排为 MRT2 音频参考。", [])
-                    route = "mrt2_audio_reference"
+                elif request.state.playing and self.audio_references:
+                    reference_id = next((event.event_id for event in reversed(request.events)
+                                         if event.event_id in self.audio_references), None)
+                    speech = tuple(event for event in request.events if event.event_type == "speech")
+                    if reference_id is not None and (len(request.events) == 1 or uploaded_phrase_action(speech)):
+                        plan = make_plan(request.state, request.events, f"audio_{uuid4().hex}", "FOLLOW", [],
+                                         ["tempo", "key", "progression", "groove", "playing"], {}, 1,
+                                         "已将该录音安排为 MRT2 音频参考。", [], audio_reference_event_id=reference_id)
+                        route = "mrt2_audio_reference"
             meter = next((meter for event in request.events if event.event_type == "speech"
                           and (meter := requested_meter(event.payload["text"]))), None)
             if plan is None and meter:

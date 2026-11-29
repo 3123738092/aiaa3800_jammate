@@ -20,7 +20,7 @@ _KEEP_AND_THIN = re.compile(
 )
 _RESTORE = re.compile(r"(?:(?:恢复|回到)(?:(?:刚才|刚刚|原来|之前)的|原)(?:干净的?)?伴奏"
                       r"|(?:restore|go back to) (?:the )?(?:previous|original) (?:backing|accompaniment))")
-_INPUT_PHRASE = r"(?:我(?:刚才)?(?:上传|录|哼|弹)的|我的)?(?:这|那)(?:段|句)(?:哼唱(?:旋律)?|旋律|riff)"
+_INPUT_PHRASE = r"(?:我(?:刚才)?(?:上传|录|哼|弹)的|我的)?(?:这|那)(?:段|句)\s*(?:哼唱(?:旋律)?|旋律|riff)"
 _DEVELOP = re.compile(rf"(?:(?:请)?(?:接着|顺着|根据){_INPUT_PHRASE}(?:往下|继续)?(?:发展|变奏)"
                       r"|develop (?:this|the uploaded) (?:melody|riff|hummed phrase))")
 _REPLAY = re.compile(
@@ -29,10 +29,12 @@ _REPLAY = re.compile(
 )
 _ANSWER = re.compile(
     r"(?:请)?(?:你)?(?:再|来|也)?接(?:上)?(?:一小?句|下一句|一段)"
+    r"|(?:请)?给我(?:一[个句段]|个)?(?:相关|相近)的?回应"
     r"|(?:then )?(?:play|give me) (?:a |your )?reply"
 )
 _ANSWER_CONTEXT = re.compile(
-    r"(?:请)?(?:导入|用)(?:这段(?:旋律|哼唱)|\s*riff(?:\s+[a-z0-9]+)?)"
+    rf"(?:请)?(?:导入|用)(?:这段(?:旋律|哼唱)|\s*riff(?:\s+[a-z0-9]+)?)"
+    rf"|(?:我)?(?:现在)?(?:明确)?授权(?:你)?使用{_INPUT_PHRASE}"
     r"|(?:当成|作为)我(?:的)?(?:新|这次的)?(?:回答|回应)"
     r"|(?:use|take) (?:this|my new riff) as my (?:reply|answer)"
 )
@@ -99,19 +101,24 @@ def _uploaded_phrase(request, plan_id):
     phrase = next((m for m in state.motifs if m.motif_id == f"motif_{material.event_id}"), None)
     if keep := _opening_request(clauses, _DEVELOP):
         return _develop_with_opening(request, plan_id, phrase, keep)
-    text = " ".join(clauses)
-    if _DEVELOP.fullmatch(text) or (
-        clauses and _ANSWER.fullmatch(clauses[-1]) and all(_ANSWER_CONTEXT.fullmatch(clause) for clause in clauses[:-1])
-    ):
-        action, reason = "VARY_MOTIF", "根据这段素材发展旋律，继续当前伴奏。"
-    elif _REPLAY.fullmatch(text):
-        action, reason = "ECHO_MOTIF", "按素材的原音符与时值复奏，继续当前伴奏。"
-    else:
+    action = uploaded_phrase_action(speech)
+    if action is None:
         return None
+    reason = ("根据这段素材发展旋律，继续当前伴奏。" if action == "VARY_MOTIF"
+              else "按素材的原音符与时值复奏，继续当前伴奏。")
     if phrase is None:
         return request_hold(events, state, plan_id, "这段素材没有可播放的音符。")
     preserve = [*_PRESERVE, "groove", *(f"layer:{p.name}" for p in state.layers if p.name != "lead")]
     return _play_phrase(request, plan_id, phrase, action, [], preserve, reason)
+
+
+def uploaded_phrase_action(speech):
+    clauses = speech_clauses(speech)
+    text = " ".join(clauses)
+    if _DEVELOP.fullmatch(text) or (clauses and _ANSWER.fullmatch(clauses[-1])
+                                   and all(_ANSWER_CONTEXT.fullmatch(clause) for clause in clauses[:-1])):
+        return "VARY_MOTIF"
+    return "ECHO_MOTIF" if _REPLAY.fullmatch(text) else None
 
 
 def _opening_request(clauses, develop):

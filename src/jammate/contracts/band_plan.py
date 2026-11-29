@@ -36,6 +36,8 @@ class BandPlan:
         error = next(_validator().iter_errors(data), None)
         if error:
             raise PlanError(f"{'.'.join(map(str, error.absolute_path))}: {error.message}")
+        if (reference := data.get("audio_reference_event_id")) and reference not in data["trigger_event_ids"]:
+            raise PlanError("audio reference must belong to the current input batch")
         for action in data["actions"]:
             params = action["parameters"]
             allowed = {"PRESERVE": set(), "ECHO_MOTIF": {"motif_id"}, "VARY_MOTIF": {"motif_id", "keep_prefix_onsets"},
@@ -70,7 +72,7 @@ class BandPlan:
         for action in ("SET_KEY", "SET_PROGRESSION", "SET_TEXTURE"):
             if sum(a["action"] == action for a in data["actions"]) > 1:
                 raise PlanError(f"a plan can specify {action} only once")
-        if data["transport"].get("playing") is False and (data["actions"] or "style" in data):
+        if data["transport"].get("playing") is False and (data["actions"] or "style" in data or reference):
             raise PlanError("stop control cannot also request musical actions")
         object.__setattr__(self, "_json", json.dumps(data, ensure_ascii=False, sort_keys=True))
 

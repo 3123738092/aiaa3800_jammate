@@ -73,10 +73,7 @@ class BoundDecision:
                 and all(getattr(self.state, field) == value for field, value in data["transport"].items()))
 
     def updates_conditioning(self) -> bool:
-        return not self.keeps_playing_material() or any(
-            event.source == "humming" and event.to_dict()["provenance"].get("audio_ref")
-            for event in self.request.events
-        )
+        return not self.keeps_playing_material() or "audio_reference_event_id" in self.plan.to_dict()
 
     def prepare(self, arrange=None) -> PreparedChange:
         """Worker-side note preparation using a frozen snapshot."""

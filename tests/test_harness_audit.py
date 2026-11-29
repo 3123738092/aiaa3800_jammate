@@ -1,6 +1,7 @@
 import base64
 from contextlib import closing
 import io
+from unittest.mock import Mock
 
 import numpy as np
 import pytest
@@ -169,3 +170,41 @@ def test_opt_in_accepts_audible_audio_without_inventing_pitch(monkeypatch):
     assert event.payload["melody"]["notes"] == []
     assert event.to_dict()["provenance"]["audio_ref"] == f"jam:{event.session_id}/{event.event_id}"
     assert references[event.event_id][1] == rate
+
+
+def test_direct_mrt2_uses_an_authorized_recording_with_initiative_disabled(monkeypatch):
+    monkeypatch.setattr(BrowserJamService, "mrt2_stream_available", staticmethod(lambda: True))
+    rate = 16000
+    audio = .2 * np.sin(2 * np.pi * 220 * np.arange(rate) / rate)
+    stream = io.BytesIO()
+    sf.write(stream, audio, rate, format="WAV")
+    clip = {"mime_type": "audio/wav", "audio": base64.b64encode(stream.getvalue()).decode()}
+    with closing(BrowserJamService()) as service:
+        opened = service.dispatch("start", {"renderer": "mrt2_direct", "opening_mode": "cold",
+            "opening": {"text": "只要鼓点"}, "mrt2_audio_reference": True, "stream_lookahead": True})
+        session = service.sessions[opened["session"]]
+        first = opened["next"]
+        assert first["following"]["bar"] == 1
+        session.poll(0, first["start"], 1)
+        assert not session.manager.state.interaction.allow_initiative
+
+        feedback = service.dispatch("studio-input", {"session": session.id, "input": {
+            "text": "我现在明确授权使用这段 riff，给我一个相关回应。", "humming": clip}})["feedback"]
+        session.future.result(timeout=3)
+        turn = session.debug()["turns"][0]
+        assert turn["feedback"]["id"] == feedback["id"]
+        plan = turn["bound_plan"]
+        material = next(e for e in turn["input_events"] if e["source"] == "humming")
+        assert plan["audio_reference_event_id"] == material["event_id"]
+        target = plan["effective_at"]["bar"]
+        assert target == session.last_reserved_bar() + 1
+        open_audio = Mock()
+        monkeypatch.setattr(session.mrt2_stream, "open_bar", open_audio)
+        session.open_mrt2_bar(session.last_reserved_bar())
+        assert open_audio.call_args.kwargs["reference"] is None
+        packet = session.packet
+        session.poll(packet["bar"], packet["start"], session.last_reserved_bar())
+        session.open_mrt2_bar(target)
+        event_id, samples, actual_rate = open_audio.call_args.kwargs["reference"]
+        assert event_id == material["event_id"] and actual_rate == rate and len(samples) == len(audio)
+        assert not session.manager.state.interaction.allow_initiative
