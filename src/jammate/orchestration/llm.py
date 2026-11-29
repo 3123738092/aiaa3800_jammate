@@ -94,6 +94,7 @@ def decision_schema(state=None, plan_id=None, *, soundfont_programs=None, mrt2_s
         schema["properties"]["style"] = {"type": ["string", "null"], "minLength": 1, "maxLength": STYLE_LIMIT}
     if state is not None:
         layer_names = [layer.name for layer in state.layers]
+        new_names = [item["name"] for item in available_instruments(state, soundfont_programs)]
         allowed = ["tempo", "key", "progression", "groove", "playing", *(f"layer:{name}" for name in layer_names)]
         if state.current_motif_id:
             allowed.append(f"motif:{state.current_motif_id}")
@@ -104,7 +105,7 @@ def decision_schema(state=None, plan_id=None, *, soundfont_programs=None, mrt2_s
             params = branch["properties"]["parameters"]["properties"]
             scopes = branch["properties"]["scope"]["enum"]
             if name == "INTRODUCE_LAYER":
-                scopes[:] = [item["name"] for item in available_instruments(state, soundfont_programs)]
+                scopes[:] = new_names
                 if not scopes:
                     continue
             elif name in {"PRESERVE", "BUILD", "SIMPLIFY", "ADJUST_FEEL", "ADD_LAYER", "REMOVE_LAYER"}:
@@ -117,10 +118,25 @@ def decision_schema(state=None, plan_id=None, *, soundfont_programs=None, mrt2_s
             elif name == "INTRODUCE_MOTIF":
                 params["motif_id"]["enum"] = [f"motif_{plan_id}"]
             elif name == "ADJUST_FEEL":
+                scopes.extend(new_names)
                 params["rhythm_event_id"]["enum"] = [None] + [r.event_id for r in state.rhythm_sources]
             branches.append(branch)
         schema["properties"]["actions"]["items"]["anyOf"] = branches
     return schema
+
+
+def _bind_new_bass_level(actions, state):
+    """Resolve a level adjustment on the sole bass introduced by this reply."""
+    if state.layer("bass").active:
+        return
+    bass = [action["scope"] for action in actions if action["action"] == "INTRODUCE_LAYER"
+            and gm_program(action["scope"]) in range(32, 40)]
+    if len(bass) != 1:
+        return
+    for action in actions:
+        if (action["action"] == "ADJUST_FEEL" and action["scope"] == "bass"
+                and set(action["parameters"]) == {"level_delta"} and action["parameters"]["level_delta"]):
+            action["scope"] = bass[0]
 
 
 def event_context(event):
@@ -366,6 +382,7 @@ class LLMAgent:
                     error = next(Draft202012Validator(branch).iter_errors(error.instance), error)
             raise PlanError(f"decision schema violation at {'.'.join(map(str, error.absolute_path))}: {error.message[:240]}")
         actions = [{**a, "parameters": {k: v for k, v in a["parameters"].items() if v is not None}} for a in decision["actions"]]
+        _bind_new_bass_level(actions, state)
         style = decision.get("style")
         if self.mrt2_style_enabled and decision["transport"].get("playing") is not False:
             clauses = [clause for event in events for clause in speech_clauses((event,))]
@@ -439,6 +456,9 @@ class LLMAgent:
             context_data = {"classifier_hints": intent_hints, **context_data}
         context = json.dumps(context_data, ensure_ascii=False, allow_nan=False)
         prompt = files(__package__).joinpath("llm_prompt.md").read_text(encoding="utf-8")
+        if context_data["available_instruments"]:
+            prompt += ("\n\nIf you set the level of a newly introduced instrument in the same turn, "
+                       "target its exact scope in ADJUST_FEEL and place that action after INTRODUCE_LAYER.")
         if self.mrt2_style_enabled:
             prompt += (
                 "\n\nThis session renders with MRT2. For a change of genre or overall sound, set style "

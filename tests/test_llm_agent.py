@@ -233,6 +233,34 @@ def test_exhausted_catalogue_exposes_no_addition_action():
     assert JamState.from_dict(state.to_dict()) == state
 
 
+@pytest.mark.parametrize("scope,existing_bass,expected", [
+    ("bass", False, "gm_34"),
+    ("gm_34", False, "gm_34"),
+    ("bass", True, "bass"),
+])
+def test_level_change_on_a_named_bass_hits_the_part_that_will_play(scope, existing_bass, expected):
+    state = JamState(session_id="picked-bass-level", tempo_bpm=96, beats_per_bar=2,
+                     layers=(Layer("drums"), Layer("bass", active=existing_bass),
+                             Layer("keys", active=False), Layer("lead", active=False)))
+    events = (from_text("给一段 E 大调车库摇滚的 bass riff，音色可以脏一点", session_id=state.session_id),)
+    reply = decision(preserve=["tempo", "groove", "layer:drums"], actions=[
+        action("SET_KEY", "band", tonic=4, mode="major"),
+        action("INTRODUCE_LAYER", "gm_34"),
+        action("ADJUST_FEEL", scope, rhythm_event_id=None, level_delta=.15),
+    ], style="garage rock", reason="加一段拨片贝斯，让贝斯突出一些。")
+    model = FakeProvider(reply)
+    agent = LLMAgent(LLMConfig(SECRET), provider=model, fallback="error",
+                     soundfont_programs={34:"Picked Bass"}, mrt2_style_enabled=True)
+    plan = agent.decide(events, state)
+    assert plan.actions[-1]["scope"] == expected and len(model.calls) == 1
+    score = prepare_plan(state,plan)
+    assert any(note.instrument == "gm_34" for note in score.notes)
+    target = project(state,plan)
+    assert target.layer(expected).level == pytest.approx(.65)
+    if not existing_bass:
+        assert not target.layer("bass").active and target.layer("bass").level == .5
+
+
 def test_soundfont_catalogue_is_read_from_bank_and_model_choice_keeps_the_midi_program():
     path = Path(pretty_midi.__file__).with_name("TimGM6mb.sf2")
     bank = bank_zero_programs(path)
