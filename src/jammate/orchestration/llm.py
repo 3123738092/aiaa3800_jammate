@@ -5,6 +5,7 @@ import json
 import re
 import time
 import uuid
+from contextlib import ExitStack
 from dataclasses import dataclass
 from importlib.resources import files
 
@@ -58,6 +59,13 @@ def _model_reply(content, model, usage):
     return ModelReply(content, model, {key: counts[key] for key in (
         "input_tokens", "output_tokens", "prompt_tokens", "completion_tokens", "total_tokens",
     ) if key in counts})
+
+
+def _route_to_address(origin, address, request):
+    if (request.url.scheme, request.url.host, request.url.port) == (origin.scheme, origin.host, origin.port):
+        request.headers["Host"] = origin.netloc.decode("ascii")
+        request.extensions["sni_hostname"] = origin.host
+        request.url = request.url.copy_with(host=address)
 
 
 def _load_decision_json(content):
@@ -238,7 +246,7 @@ class OpenAIProvider:
         return _model_reply("".join(content), model, usage)
 
     def complete(self, messages, schema, timeout_s):
-        from httpx import ConnectTimeout, Timeout, TimeoutException, TransportError
+        from httpx import Client, ConnectError, ConnectTimeout, Timeout, TimeoutException, TransportError, URL
         from openai import APIConnectionError, APIError, APIStatusError, APITimeoutError
 
         deadline = time.monotonic() + timeout_s
@@ -259,16 +267,24 @@ class OpenAIProvider:
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
                         raise ProviderFailure("connect_timeout")
-                    client = self.client.with_options(
-                        timeout=Timeout(remaining, connect=min(remaining, 5.)), max_retries=0)
                     try:
-                        return self._complete_compatible(client, messages, schema, deadline)
-                    except APITimeoutError as error:
-                        if not isinstance(error.__cause__, ConnectTimeout):
+                        with ExitStack() as transport:
+                            options = {}
+                            if not attempt and (address := self.config.connect_address):
+                                origin = URL(self.config.base_url)
+                                http = Client(event_hooks={"request": [lambda r: _route_to_address(origin, address, r)]},
+                                              follow_redirects=False, trust_env=False)
+                                options["http_client"] = transport.enter_context(http)
+                            client = self.client.with_options(timeout=Timeout(remaining, connect=min(remaining, 5.)),
+                                                              max_retries=0, **options)
+                            return self._complete_compatible(client, messages, schema, deadline)
+                    except APIConnectionError as error:
+                        cause = error.__cause__
+                        if isinstance(cause, ConnectTimeout):
+                            if attempt:
+                                raise ProviderFailure("connect_timeout") from None
+                        elif attempt or not self.config.connect_address or not isinstance(cause, ConnectError):
                             raise
-                        # A connect timeout happens before sending the request. Never retry a partial reply.
-                        if attempt:
-                            raise ProviderFailure("connect_timeout") from None
             else:
                 options = {"reasoning_effort": self.config.reasoning_effort} if self.config.reasoning_effort is not None else {}
                 response = client.chat.completions.create(model=self.config.model, messages=messages,

@@ -554,6 +554,40 @@ def test_provider_error_body_with_secret_is_not_logged_or_retried():
         client.close()
 
 
+def test_deployment_route_keeps_the_original_tls_name_and_falls_back_to_dns(monkeypatch, tmp_path):
+    openai = pytest.importorskip("openai")
+    httpx = pytest.importorskip("httpx")
+    from jammate.orchestration.llm_config import studio_providers
+
+    host, address = "dashscope.aliyuncs.com", "39.96.213.166"
+    (tmp_path / "llm-addresses.json").write_text(json.dumps({host: address}))
+    config = studio_providers(None, {"JAMMATE_LLM_CONFIG": str(tmp_path / "relay.json"),
+                                     "DASHSCOPE_API_KEY": SECRET})["bailian-qwen"][1]
+    assert config.connect_address == address and "connect_address" not in config.public_info()
+
+    seen = []
+    def pinned(request):
+        seen.append(request.url.host)
+        assert request.url.host == address
+        assert request.headers["Host"] == request.extensions["sni_hostname"] == host
+        assert request.headers["Authorization"] == f"Bearer {SECRET}"
+        raise httpx.ConnectTimeout("test unavailable address", request=request)
+
+    def dns(request):
+        seen.append(request.url.host)
+        assert request.url.host == host
+        assert "sni_hostname" not in request.extensions
+        return httpx.Response(429, json={"error": {"message": "test rate limit", "type": "rate_limit"}})
+
+    with openai.OpenAI(api_key=SECRET, base_url=config.base_url,
+                       http_client=httpx.Client(transport=httpx.MockTransport(dns))) as client:
+        monkeypatch.setattr(httpx.Client, "_init_transport", lambda self, **opts: httpx.MockTransport(pinned))
+        adapter = OpenAIProvider(config, client=client)
+        with pytest.raises(ProviderFailure, match="^rate_limit$"):
+            adapter.complete([{"role": "system", "content": "JSON music decision"}], decision_schema(), 3.)
+    assert seen == [address, host]
+
+
 def test_out_of_range_explicit_tempo_holds_without_model_call():
     m = StateManager(JamState(session_id="jam_demo", tempo_bpm=246))
     events = m.ingest([from_text("再快 10 BPM", session_id="jam_demo")])

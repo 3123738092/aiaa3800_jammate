@@ -4,7 +4,8 @@ from __future__ import annotations
 import json
 import math
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from ipaddress import ip_address
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -23,6 +24,7 @@ class LLMConfig:
     max_output_tokens: int = 2400
     reasoning_effort: str | None = None
     provider: str = "openai"
+    connect_address: str | None = None
 
     def __post_init__(self):
         if not isinstance(self.api_key, str) or not self.api_key.strip():
@@ -42,6 +44,12 @@ class LLMConfig:
             raise LLMConfigurationError("max_output_tokens must be an integer within 256..8192")
         if self.reasoning_effort not in {None, "none", "minimal", "low", "medium", "high", "xhigh"}:
             raise LLMConfigurationError("unsupported reasoning_effort; omit it for model defaults")
+        if self.connect_address is not None:
+            try:
+                if not isinstance(self.connect_address, str) or not ip_address(self.connect_address).is_global:
+                    raise ValueError()
+            except ValueError:
+                raise LLMConfigurationError("connect_address must be a public IP address") from None
 
     @classmethod
     def load(cls, path=None, *, environ=None):
@@ -82,19 +90,32 @@ def studio_providers(relay, environ=None):
     providers = {}
     secret = Path(env.get("JAMMATE_LLM_CONFIG", Path.home() / ".config/jammate/openai.json")).parent
     try:
+        routes = json.loads((secret / "llm-addresses.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError, UnicodeError):
+        routes = {}
+
+    def with_route(config):
+        address = routes.get(urlsplit(config.base_url).hostname) if isinstance(routes, dict) else None
+        try:
+            return replace(config, connect_address=address) if address is not None else config
+        except LLMConfigurationError:
+            return config
+
+    try:
         deepseek = LLMConfig.load(secret / "deepseek.secrets.json", environ={})
     except LLMConfigurationError:
         pass
     else:
-        providers["deepseek"] = ("DeepSeek 官方", deepseek)
+        providers["deepseek"] = ("DeepSeek 官方", with_route(deepseek))
     if key := env.get("DASHSCOPE_API_KEY", "").strip():
         base = env.get("JAMMATE_BAILIAN_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1")
         for identifier, label, model in (
             ("bailian-flash", "百炼 · DeepSeek Flash", "deepseek-v4.1-flash-1017"),
             ("bailian-qwen", "百炼 · Qwen4 Max", "qwen4-max"),
         ):
-            providers[identifier] = (label, LLMConfig(key, model=model, base_url=base, api="chat_completions",
-                timeout_s=25, max_output_tokens=4096, reasoning_effort="low", provider="dashscope"))
+            config = LLMConfig(key, model=model, base_url=base, api="chat_completions", timeout_s=25,
+                               max_output_tokens=4096, reasoning_effort="low", provider="dashscope")
+            providers[identifier] = (label, with_route(config))
     if relay is not None:
         providers["relay"] = ("GPT 中转", relay)
     return providers

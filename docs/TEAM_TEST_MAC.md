@@ -36,6 +36,8 @@ JAMMATE_MRT2_ENGINE=mlx .venv/bin/python -m jammate.render.mrt2 \
 
 Studio 的百炼模型使用同一个 `DASHSCOPE_API_KEY`。为官方 DeepSeek 准备同目录的 `deepseek.secrets.json`，使用 `https://api.deepseek.com`、`deepseek-flash`、`chat_completions` 和 `provider: "deepseek"`。设置 `JAMMATE_STUDIO_LLM_DEFAULT` 可覆盖部署默认选项。
 
+如果 Mac 解析到的某个模型地址持续无法握手，可在同目录的 `llm-addresses.json` 为该模型域名填写实测可达的公网 IP。新会话读取此配置，TLS 继续验证服务商域名。首选地址握手失败时，客户端以正常 DNS 再连一次。配置文件示例为 `{"dashscope.aliyuncs.com":"已验证的公网 IP"}`。
+
 ## HTTPS 入口
 
 1. 为团队生成单独的测试口令，用 `caddy hash-password` 取散列，设置 `JAMMATE_TEAM_PASSWORD_HASH`。登录名缺省为 `jamteam`。运行 `caddy run --config deploy/macos/Caddyfile --adapter caddyfile`。
