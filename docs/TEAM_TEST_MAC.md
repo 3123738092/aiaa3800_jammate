@@ -4,6 +4,7 @@
 
 ## 日常联调与发布
 
+- 团队统一从 Studio 进入，使用现有的 Tailscale 版团队邀请。未装 Tailscale 的浏览器走 Funnel。长时间或多人跑 MRT2 时，测试者可加入获准的 tailnet，再用同一个网址让 MagicDNS 走内网。两种访问方式都经过同一个 Caddy 和团队登录。[JamMate Studio](https://cx25mac-mini.tail413e5b.ts.net/jam.html)
 - 每个成员在自己的分支修改 `web/`，从仓库根目录运行 `python scripts/team_frontend.py`。在终端粘贴固定团队邀请链接，再打开 [本地 Studio](http://127.0.0.1:4188/jam.html)。修改前端文件后刷新页面。该程序只提供本机页面与转发 API，无需安装音频模型或保存供应商密钥。也可传 `--port 4190` 或 `--invite-file <团队邀请文本>`。
 - 本地页面的「设置」展示 Mac 当前后端提交号。团队共享 Mac 上的最新通过检查版本。需要联调尚未合入 `main` 的后端改动时，应在单独的服务环境测试。
 - 团队共用邀请链接里的 Studio。公开的旧工作台链接会转到 Studio，设置里的「高级测试工作台」仍可用于对照试听和 FluidSynth。用「LLM 后端」选择已配置的百炼模型、DeepSeek 官方或 GPT 中转。选择保存在当前浏览器，下次开演时使用，并固定在该会话内。
@@ -38,8 +39,7 @@ Studio 的百炼模型使用同一个 `DASHSCOPE_API_KEY`。为官方 DeepSeek �
 ## HTTPS 入口
 
 1. 为团队生成单独的测试口令，用 `caddy hash-password` 取散列，设置 `JAMMATE_TEAM_PASSWORD_HASH`。登录名缺省为 `jamteam`。运行 `caddy run --config deploy/macos/Caddyfile --adapter caddyfile`。
-2. 用已启用的 Tailscale Funnel 把 HTTPS 流量转给 `http://127.0.0.1:8420`，例如 `tailscale funnel --bg http://127.0.0.1:8420`。也可使用现有 HTTPS 反向代理或已配置域名的 Cloudflare Tunnel。[Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel) · [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/)
-   团队没有可管理的域名时，可用 ngrok 账号分配的固定开发地址。把 ngrok Agent 放在 Mac 上，转发同一个 Caddy 端口，启动时加 `--inspect=false`。固定地址填入下一步的 HTTPS 来源。ngrok 的本地请求查看功能和 Studio 自带的 Inspector 分开配置。[ngrok 固定开发地址](https://ngrok.com/docs/gateway/domains)
+2. 团队主入口用 Tailscale Funnel 转发到 `http://127.0.0.1:8420`，例如 `tailscale funnel --bg http://127.0.0.1:8420`。Funnel 有带宽限制。以后如果团队有可管理域名，可把固定公开地址迁到使用该域名的 Cloudflare Tunnel。[Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel) · [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/)
 3. 把实际 HTTPS 起源设置为 `JAMMATE_PUBLIC_ORIGIN`，例如 `https://jam.example.com`。有多个入口时用逗号分隔。代理应保留原始 Host 和 HTTPS 协议信息。在同一服务环境中设置 `JAMMATE_ASR_PRIMARY=qwen`、`JAMMATE_MRT2_ENGINE=mlx`、`JAMMATE_MRT2_MODEL=mrt2_small` 和之前的 `MAGENTA_HOME`，然后从仓库根目录启动服务。
 
    ```bash
@@ -47,6 +47,19 @@ Studio 的百炼模型使用同一个 `DASHSCOPE_API_KEY`。为官方 DeepSeek �
    ```
 
 4. 联调期间让 JamMate 和 Caddy 由部署账户的 LaunchAgent 托管，存好各自日志路径。如果走 Tailscale Funnel，用 `tailscale funnel status` 检查转发状态。如果走其他隧道，将隧道进程也交给 LaunchAgent。重启后检查实际 HTTPS 页面、API 和流式音频。
+
+### 入口超时或达到配额
+
+- Mac 本机执行 `curl -fsS http://127.0.0.1:4215/api/ready`，查看 `release`、`active_sessions` 和 `updating`。再从团队浏览器打开主入口，核对设置页的版本。发布任务由 Mac 主动拉取 GitHub `main`，即使某个网页入口超时也会继续运行。
+- ngrok 只供维护者按需恢复。免费计划每月有 1 GB 出站流量和 20,000 次 HTTP 请求。遇到 `ERR_NGROK_725` 时，切到主入口继续测试。当前 Mac 的 `com.jammate.team.ngrok` 已停用自动启动，保留原配置。确实要恢复时，在额度重置后使用下方命令。[ngrok 额度与限制](https://ngrok.com/docs/pricing-limits) · [ngrok 错误码](https://ngrok.com/docs/errors/reference)
+
+  ```bash
+  launchctl enable "gui/$(id -u)/com.jammate.team.ngrok"
+  launchctl bootstrap "gui/$(id -u)" \
+    "$HOME/Library/LaunchAgents/com.jammate.team.ngrok.plist"
+  ```
+
+- 日常播放和长测使用浏览器的 Opus 音频。定位音质问题时再为少量目标小节取无损响应。把模型条件、播放回执和总线录音留在测试报告里。
 
 ## 用同一测试入口验收
 
