@@ -212,7 +212,7 @@ def test_late_mrt2_score_uses_the_next_compatible_chord_without_another_model_ca
                              Layer("lead", active=False)))
     with ThreadPoolExecutor(1) as workers:
         jam = BrowserJam(90, AddBassDirector, workers, renderer="mrt2_stream", stream_lookahead=True,
-                         decision_timeout=12, arrangement_config=SimpleNamespace(timeout_s=14),
+                         decision_timeout=12, arrangement_config=SimpleNamespace(timeout_s=14, provider="openai"),
                          opening=(state, (), None))
         jam.reserve()
         jam.poll(0, 0, jam.last_reserved_bar())

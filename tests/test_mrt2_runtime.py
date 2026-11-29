@@ -296,6 +296,27 @@ def test_synth_llm_writes_concrete_notes_for_authorized_voices():
     assert any(n.instrument == "bass" for n in performance.notes)
 
 
+def test_compact_score_keeps_full_note_validation_and_inspector_fields():
+    from jammate.orchestration.backend_arrangement import LLMBackendArranger, prepare_scoped_score
+
+    manager, plan = staged()
+    events = manager.current_batch()
+    row = [56, .5, .125, 47]
+    provider = BackendProvider({"drums": [row]})
+    arranger = LLMBackendArranger(LLMConfig(api_key="fixture-key"), "synth", provider=provider, compact_score=True)
+    performance, _ = prepare_scoped_score(manager.state, plan, events, arranger)
+    drums = [note for note in performance.notes if note.instrument == "drums"]
+    assert [(n.pitch, n.start, n.duration) for n in drums] == [(56, .5, .125)]
+    assert arranger.last_trace["output"]["notes"] == [
+        {"instrument": "drums", "pitch": 56, "start": .5, "duration": .125, "velocity": 47}]
+
+    for invalid in ({"drums": []}, {"drums": [[56, 0, .5]]}, {"drums": [[56, 0, .5, 80.5]]},
+                    {"drums": [row], "keys": [[60, 0, .5, 80]]}, {"drums": [row, row]}):
+        provider.output = invalid
+        with pytest.raises(PlanError):
+            prepare_scoped_score(manager.state, plan, events, arranger)
+
+
 @pytest.mark.parametrize("backend", ["synth", "fluidsynth"])
 def test_arranger_accepts_a_borrowed_chord_tone_only_in_its_bar(backend):
     from jammate.orchestration.backend_arrangement import LLMBackendArranger

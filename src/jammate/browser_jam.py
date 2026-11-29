@@ -979,7 +979,10 @@ class BrowserJam:
                     self.update_feedback(status="arranging")
             if use_score:
                 backend = "fluidsynth" if self.renderer == "fluidsynth" else "synth"
-                arranger = LLMBackendArranger(self.arrangement_config, backend, capture_replies=True, retry_invalid=True)
+                config = self.arrangement_config
+                compact = self.renderer == "mrt2_stream" and config.provider == "dashscope" and config.model == "qwen4-max"
+                arranger = LLMBackendArranger(config, backend, capture_replies=True, retry_invalid=True,
+                                             compact_score=compact)
             score_cache = {} if use_score and self.renderer == "mrt2_stream" else None
             arrange = (lambda state, plan, events: self.prepare_arrangement(
                 state, plan, events, arranger, score_cache=score_cache)) if use_score else None

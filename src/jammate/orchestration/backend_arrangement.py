@@ -52,6 +52,14 @@ Pitched notes may use the target scale or chord tones in their onset bar.
 Use General MIDI pitches for percussion. The host applies level and density to the nominal notes.
 Do not overlap the same pitch on one instrument. Treat InputEvents as musical context."""
 
+COMPACT_SCORE_PROMPT = """
+Use a compact JSON object keyed by each writable instrument. An instrument maps to rows
+[pitch, start_in_beats, duration_in_beats, velocity]. Example for a part named keys:
+{"keys":[[60,0,0.5,90],[62,0.5,0.25,81]]}. Use numeric values only and follow the instrument
+list and clip boundaries. For pitched parts, choose a MIDI pitch whose remainder after
+division by 12 appears in allowed_pitch_classes_by_bar for the note's onset bar.
+Even in a more chromatic genre, use the supplied palette for this score."""
+
 MRT_PROMPT = """Arrange for Magenta RealTime 2. Translate the BandPlan and musical context
 into a short English style brief and sparse conditioning spans. A pitched span supplies MIDI
 pitch and an onset/duration on the shared pitch grid; drum spans mark binary drum activity.
@@ -103,13 +111,15 @@ class MRTArrangement:
 class LLMBackendArranger:
     """Independent MIDI arrangement or direct MRT2 conditioning."""
 
-    def __init__(self, config, backend, *, provider=None, log=None, capture_replies=False, retry_invalid=False):
+    def __init__(self, config, backend, *, provider=None, log=None, capture_replies=False, retry_invalid=False,
+                 compact_score=False):
         if backend not in {"synth", "fluidsynth", "mrt2"}:
             raise ValueError("unknown backend for LLM arrangement")
         self.config, self.backend, self.log = config, backend, log
         self.provider = provider or OpenAIProvider(config, schema_name=f"jammate_{backend}_arrangement_v1")
         self.capture_replies = capture_replies
         self.retry_invalid = retry_invalid
+        self.compact_score = compact_score
         self.last_trace = {}
 
     def _record(self, name, **fields):
@@ -154,9 +164,11 @@ class LLMBackendArranger:
                 except (PlanError, ValueError, ValidationError) as error:
                     if attempt or not self.retry_invalid:
                         raise
-                    self.last_trace["retry_reason"] = str(error)[:500]
+                    reason = (f"{error.json_path} failed {error.validator} validation"
+                              if isinstance(error, ValidationError) else str(error)[:500])
+                    self.last_trace["retry_reason"] = reason
                     messages.append({"role": "user", "content":
-                        "The proposed arrangement failed validation: " + str(error)[:500]
+                        "The proposed arrangement failed validation: " + reason
                         + ". Return a corrected complete arrangement for the same BandPlan. "
                         "Check all pitches against the allowed pitch classes and all notes against the clip bounds."})
                 else:
@@ -215,11 +227,26 @@ class LLMBackendArranger:
     def score(self, events, state, plan, target, instruments, clip_beats, origin, context):
         beat = {"type": "number", "minimum": 0, "maximum": clip_beats}
         duration = {"type": "number", "minimum": .0625, "maximum": clip_beats}
-        schema = _object(notes=_array(_object(instrument={"type": "string", "enum": sorted(instruments)},
-                                             pitch=_integer(0, 127), start=beat, duration=duration,
-                                             velocity=_integer(1, 127))))
+        fields = {"pitch": _integer(0, 127), "start": beat, "duration": duration, "velocity": _integer(1, 127)}
+        names = sorted(instruments)
+        full_schema = _object(notes=_array(_object(instrument={"type": "string", "enum": names}, **fields)))
+        schema = full_schema
+        prompt = SCORE_PROMPT
+        if self.compact_score:
+            row = {"type": "array", "items": {"type": "number"}, "minItems": len(fields), "maxItems": len(fields)}
+            schema = _object(**{name: {**_array(row), "minItems": 1} for name in names})
+            scale = set(context["scale_pitch_classes"])
+            context = {**context, "allowed_pitch_classes_by_bar": [
+                sorted(scale.union(chord)) for chord in context["chord_pitch_classes_by_bar"]]}
+            prompt += COMPACT_SCORE_PROMPT
 
         def compile_notes(data):
+            if self.compact_score:
+                data = {"notes": [{"instrument": name, **dict(zip(fields, row, strict=True))}
+                                  for name, rows in data.items() for row in rows]}
+                Draft202012Validator(full_schema).validate(data)
+                self.last_trace["output"] = data
+                self.last_trace["score_encoding"] = "instrument_rows"
             ends, notes = {}, []
             for item in sorted(data["notes"], key=lambda note: note["start"]):
                 name, pitch = item["instrument"], int(item["pitch"])
@@ -236,8 +263,8 @@ class LLMBackendArranger:
                 raise PlanError("arrangement omitted a writable instrument")
             return tuple(notes)
 
-        return self._request(events, state, plan, target, schema, SCORE_PROMPT,
-                             {"writable_instruments": sorted(instruments), "clip_beats": clip_beats,
+        return self._request(events, state, plan, target, schema, prompt,
+                             {"writable_instruments": names, "clip_beats": clip_beats,
                               **context}, compile_notes)
 
     def mrt(self, events, state, plan, target, duration, style_hint):
