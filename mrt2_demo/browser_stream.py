@@ -26,9 +26,12 @@ STREAM_LEAD_S = .85
 SCORE_STREAM_LEAD_S = 2.6
 ENCODED_REPLAY_BARS = 6
 BRIDGE_FRAMES = round(.006 * SAMPLE_RATE)
+AUDIO_REFERENCE_PREPARATION_S = 20.
 # MLX streams are thread-local. HTTP handlers can change between bars.
 _mlx_worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="jam-mrt2-mlx")
 _mlx_cache = local()
+_reference_worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="jam-mrt2-reference")
+_reference_cache = local()
 
 
 def _load_stream_model(size):
@@ -36,6 +39,17 @@ def _load_stream_model(size):
         _mlx_cache.model = create_mlxfn_model(size)
         _mlx_cache.size = size
     return _mlx_cache.model
+
+
+def _encode_audio_reference(audio, rate):
+    from magenta_rt.audio import Waveform
+    from magenta_rt.musiccoca import MusicCoCa
+
+    if not hasattr(_reference_cache, "model"):
+        _reference_cache.model = MusicCoCa()
+    model = _reference_cache.model
+    embedding = model.embed(Waveform(samples=audio[:, None], sample_rate=rate))
+    return [int(token) for token in model.tokenize(embedding)]
 
 
 def _bridge_start(block, previous_sample):
@@ -68,6 +82,7 @@ class BrowserMRT2Stream:
         self._closed = Event()
         self._rendering = Condition()
         self._report_lock = Lock()
+        self._reference_tokens = {}
         self._reports = deque(maxlen=12)
         self._generated_frames = 0
         self._late_frames = 0
@@ -75,12 +90,28 @@ class BrowserMRT2Stream:
 
     def close(self):
         self._closed.set()
+        with self._report_lock:
+            self._reference_tokens.clear()
         # A renderer that owns the lock also wakes its waiters when it exits.
         if self._rendering.acquire(blocking=False):
             try:
                 self._rendering.notify_all()
             finally:
                 self._rendering.release()
+
+    def prepare_reference(self, reference):
+        """Encode an authorized recording before giving it a playback slot."""
+        event_id, audio, rate = reference
+        task = _reference_worker.submit(_encode_audio_reference, audio, rate)
+        try:
+            tokens = task.result(timeout=AUDIO_REFERENCE_PREPARATION_S)
+        finally:
+            task.cancel()
+        with self._report_lock:
+            if not self._closed.is_set():
+                self._reference_tokens[event_id] = tokens
+                if len(self._reference_tokens) > 4:
+                    self._reference_tokens.pop(next(iter(self._reference_tokens)))
 
     def _continue_score(self, state, layers, prompt):
         previous = self._previous_score
@@ -224,8 +255,10 @@ class BrowserMRT2Stream:
         boundary_sample = self._tail[-SAMPLE_BYTES:] or self._last_sample
         source = ("audio", reference[0]) if reference else ("text", prompt)
         change = active and source != self._encoded_prompt
+        with self._report_lock:
+            reference_tokens = self._reference_tokens.get(reference[0]) if reference else None
         if change:
-            _mlx_worker.submit(self._prepare_model, source, reference).result()
+            _mlx_worker.submit(self._prepare_model, source, reference, reference_tokens).result()
         ready = monotonic()
         if not active:
             # Pauses and cold openings without material produce exact silence.
@@ -242,6 +275,7 @@ class BrowserMRT2Stream:
         report = {"bar": bar.timing.bar_index, "plan_id": bar.plan.plan_id if bar.plan else None,
                   "style_prompt": None if reference else prompt, "style_tokens": self._style if active else None,
                   "audio_ref_event": reference[0] if reference else None,
+                  "audio_reference_prepared": reference_tokens is not None,
                   "style_reencoded": change, "condition_ready_ms": round((ready - received) * 1000, 3),
                   "conditioning": ("audio_style" if reference else "silence" if not active
                                    else "text" if self.direct else "text_pitch_drum"),
@@ -295,17 +329,18 @@ class BrowserMRT2Stream:
             self._late_frames += late_frames
 
 
-    def _prepare_model(self, source, reference):
+    def _prepare_model(self, source, reference, reference_tokens):
         if self._engine is None:
             self._engine = _load_stream_model(self.model)
-        if reference:
+        if reference_tokens is not None:
+            self._style = reference_tokens
+        elif reference:
             from magenta_rt.audio import Waveform
 
             _, audio, rate = reference
-            value = Waveform(samples=audio[:, None], sample_rate=rate)
+            self._style = encode_style(self._engine, Waveform(samples=audio[:, None], sample_rate=rate))
         else:
-            value = source[1]
-        self._style = encode_style(self._engine, value)
+            self._style = encode_style(self._engine, source[1])
         self._encoded_prompt = source
 
     def _reset_model_state(self):

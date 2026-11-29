@@ -187,7 +187,7 @@ class BrowserJam:
         self.stream_lookahead = stream_lookahead and renderer in MRT2_STREAM_RENDERERS
         self.following_mrt2 = ()
         if renderer in MRT2_STREAM_RENDERERS:
-            from mrt2_demo.browser_stream import BrowserMRT2Stream
+            from mrt2_demo.browser_stream import AUDIO_REFERENCE_PREPARATION_S, BrowserMRT2Stream
             style = state.style or ("" if self.direct_mrt2 and selection else self.mrt2_style)
             settings = selection.get("settings", {}) if selection else {}
             self.mrt2_stream = BrowserMRT2Stream(style, os.environ.get("JAMMATE_MRT2_MODEL", "mrt2_small"),
@@ -195,6 +195,8 @@ class BrowserJam:
                                                 lead_voice=selection.get("solo_voice") if selection else None,
                                                 tempo=settings.get("tempo_source") in {"manual", "text", "claps", "drum_pads"},
                                                 key=settings.get("key_source") in {"manual", "text"})
+            if audio_references is not None:
+                decision_timeout = max(decision_timeout, AUDIO_REFERENCE_PREPARATION_S + 1.)
         budget = arrangement_config.timeout_s if arrangement_config and renderer != "mrt2_direct" else 0.
         self.decision_budget_samples = round((decision_timeout + budget) * SR)
         lookahead = max(3, ceil((decision_timeout + budget) * MAX_TEMPO_BPM / (60 * state.beats_per_bar)) + 3)
@@ -933,7 +935,20 @@ class BrowserJam:
             route = trace.get("source")
             direct = route in {"local_explicit", "explicit_music_request", "jev_direct", "cold_audio",
                                "mrt2_style", "mrt2_audio_reference", "studio_initiative", "studio_bossa", "score_timbre"}
-            allow_wait = not direct and can_wait(plan, request.state)
+            allow_wait = route == "mrt2_audio_reference" or (not direct and can_wait(plan, request.state))
+            if route == "mrt2_audio_reference":
+                reference_id = plan.to_dict()["audio_reference_event_id"]
+                with self.lock:
+                    self.refresh_wait()
+                    if not self.is_current(event_id):
+                        return
+                    if (reference := self.audio_references.get(reference_id)) is None:
+                        raise PlanError("这段录音已不在当前会话，请重新提交。")
+                    self.update_feedback(status="arranging", message="正在准备录音，当前伴奏继续。")
+                preparation = monotonic()
+                self.mrt2_stream.prepare_reference((reference_id, *reference))
+                with self.lock:
+                    self.record_turn(event_id, audio_reference_preparation_ms=round((monotonic() - preparation) * 1000, 2))
             with self.lock:
                 self.record_turn(event_id, proposed_plan=plan.to_dict(), decision=trace)
                 self.refresh_wait()
@@ -1015,6 +1030,8 @@ class BrowserJam:
                     return
         except (PlanError, ProviderFailure, LLMConfigurationError, ValueError, RuntimeError, OSError) as error:
             message = str(error) if self.direct_mrt2 and "风格" in str(error) else "这一轮没有可执行的计划。"
+            if route == "mrt2_audio_reference":
+                message = str(error) if isinstance(error, PlanError) else "录音准备未完成，当前伴奏继续。"
             if "deadline" in str(error):
                 message = "指令来不及在可用小节生效。"
             elif isinstance(error, PlanError) and "编排失败" in str(error):

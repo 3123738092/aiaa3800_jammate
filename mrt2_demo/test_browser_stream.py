@@ -1,6 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from dataclasses import replace
-from threading import get_ident
+from threading import Event, get_ident
 from types import SimpleNamespace
 
 import numpy as np
@@ -73,6 +73,36 @@ def test_preserves_model_state_and_fractional_frame_between_bars(model):
     assert model.frames[63][0][DRUM_KEY] == [1] and model.frames[63][1] == 63
     assert np.array_equal(pcm1[:960], np.tile(pcm0[-1], (960, 1)))
     assert len(model.prompts) == 1 and "warm band" in model.prompts[0] and len(model.threads) == 1
+
+
+def test_background_reference_encoding_does_not_block_the_current_mix(model, monkeypatch):
+    started, finish = Event(), Event()
+    tokens = [7] * 12
+
+    def encode(*_args):
+        started.set()
+        assert finish.wait(3)
+        return tokens
+
+    monkeypatch.setattr(stream, "_encode_audio_reference", encode, raising=False)
+    state, clock = JamState(tempo_bpm=96, style="drum groove"), BarClock(SR)
+    playback = stream.BrowserMRT2Stream("drum groove", "mrt2_small", direct=True)
+    reference = ("evt_recording", np.zeros(16000, dtype=np.float32), 16000)
+    with ThreadPoolExecutor(2) as browser:
+        try:
+            prepared = browser.submit(playback.prepare_reference, reference)
+            assert started.wait(2)
+            unrelated_bar = PlaybackBar(clock.reserve(96), (), state=state)
+            browser.submit(consume, playback.open_bar(unrelated_bar, SR)).result(timeout=2)
+            assert not prepared.done() and model.frames[-1][0][STYLE_KEY] != tokens
+        finally:
+            finish.set()
+        prepared.result(timeout=2)
+    referenced_bar = PlaybackBar(clock.reserve(96), (), state=state)
+    consume(playback.open_bar(referenced_bar, SR, reference=reference))
+    assert model.frames[-1][0][STYLE_KEY] == tokens
+    report = playback.diagnostics()["recent_bars"][-1]
+    assert report["audio_ref_event"] == reference[0] and report["audio_reference_prepared"]
 
 
 @pytest.mark.parametrize("removal_tempo", [96, 100])

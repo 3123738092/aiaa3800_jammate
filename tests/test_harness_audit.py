@@ -201,6 +201,8 @@ def test_direct_mrt2_uses_an_authorized_recording_with_initiative_disabled(monke
         assert first["following"]["bar"] == 1
         session.poll(0, first["start"], 1)
         assert not session.manager.state.interaction.allow_initiative
+        prepare = Mock()
+        monkeypatch.setattr(session.mrt2_stream, "prepare_reference", prepare)
 
         feedback = service.dispatch("studio-input", {"session": session.id, "input": {
             "text": "我现在明确授权使用这段 riff，给我一个相关回应。", "humming": clip}})["feedback"]
@@ -210,6 +212,9 @@ def test_direct_mrt2_uses_an_authorized_recording_with_initiative_disabled(monke
         plan = turn["bound_plan"]
         material = next(e for e in turn["input_events"] if e["source"] == "humming")
         assert plan["audio_reference_event_id"] == material["event_id"]
+        prepare.assert_called_once()
+        assert prepare.call_args.args[0][0] == material["event_id"]
+        assert turn["audio_reference_preparation_ms"] >= 0
         target = plan["effective_at"]["bar"]
         assert target == session.last_reserved_bar() + 1
         open_audio = Mock()
