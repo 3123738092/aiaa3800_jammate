@@ -21,6 +21,7 @@ from jammate.interaction import Motif
 from jammate.music import BEATS_PER_BAR, Note
 from jammate.render.synth import render, TAIL_S
 from jammate.state import JamState
+from .articulation import articulate
 from .manager import StateManager
 from .transitions import project
 
@@ -156,6 +157,9 @@ def prepare_plan(state: JamState, plan: BandPlan, *, seed=3800, opening_answer: 
         bar = start + offset
         bar_state = performance_state_for_bar(state, target, data["actions"], offset, bars)
         notes = prepare_bar(bar_state, bar, lead_bars.get(bar, ()))
+        for action in data["actions"]:
+            if mode := action["parameters"].get("articulation"):
+                notes = articulate(notes, mode, bar_state, bar)
         # A preserved layer must also keep actual notes/velocities, not just metadata.
         # Explicit start/stop governs audibility globally. Compare preserved
         # arrangements under that same transport control, including a restart.

@@ -14,6 +14,7 @@ from jammate.interaction import Layer
 from jammate.music import Key, Note
 from jammate.orchestration.addition_intent import guitar_command_plan
 from jammate.orchestration.agent import RuleAgent
+from jammate.orchestration.articulation import articulation_plan
 from jammate.orchestration.llm import LLMAgent, ModelReply
 from jammate.orchestration.llm_config import LLMConfig
 from jammate.orchestration.manager import StateManager
@@ -158,6 +159,57 @@ def test_authored_bass_and_guitar_continue_and_level_edits_keep_the_riff():
     assert not scoped(stopped.notes, "gm_27")
     assert scoped(stopped.notes, "bass") == (groove[0].shifted(4 * (stopped.timing.bar_index - bass.performance.start_bar)),)
     assert not scoped(runtime.preview_next_bar().notes, "gm_27")
+
+
+def test_articulation_edits_the_current_score_and_keeps_other_parts():
+    initial = JamState(session_id="live-test", auto_harmony=False,
+                       layers=(Layer("drums"), Layer("bass", active=False), Layer("keys"), Layer("lead")))
+    runtime = RealtimeSession(StateManager(initial), sample_rate=1000)
+    runtime.advance_to(0)
+    request = observe(runtime, "加一条贝斯线", "add")
+    plan = make_plan(request.state, request.events, "add", "FOLLOW",
+                     [{"action": "ADD_LAYER", "scope": "bass", "strength": .5, "parameters": {}}],
+                     ["tempo", "key", "progression", "playing", "groove"], {}, 4, "加贝斯", [])
+    change = prepare(runtime, request, plan)
+    notes = tuple(n for n in change.performance.notes if n.instrument != "bass")
+    bass = tuple(Note(pitch, 4. * bar + onset, .5, 85, "bass")
+                 for bar in range(change.performance.start_bar, change.performance.start_bar + 4)
+                 for pitch, onset in ((38, 1.25), (43, 2.75)))
+    assert runtime.schedule(replace(change, performance=replace(change.performance, notes=notes + bass)),
+                            repeat_layers=("bass",))
+    runtime.advance_to(change.decision.slot.start_sample)
+
+    for mode, text, scope in (
+        ("elastic", "Make the bass bouncier, keep the bass pitches unchanged.", "bass"),
+        ("driving", "鼓更激进一点，不要加快速度", "drums"),
+        ("push", "不是要更响，我说的是鼓点更有推进感", "drums"),
+    ):
+        request = observe(runtime, text, mode)
+        plan = articulation_plan(request.events, request.state, mode)
+        assert plan.actions[0]["parameters"]["articulation"] == mode
+        change = prepare(runtime, request, plan)
+        old = runtime.preview_next_bar()
+        assert change.decision.slot.bar == old.timing.bar_index
+        assert runtime.schedule(change)
+        new = runtime.preview_next_bar()
+        assert new.notes == runtime.advance_to(change.decision.slot.start_sample)[0].notes
+        assert new.state.layers == old.state.layers
+        assert new.timing.tempo_bpm == old.timing.tempo_bpm
+        assert tuple(n for n in new.notes if n.instrument != scope) == tuple(
+            n for n in old.notes if n.instrument != scope)
+        before, after = scoped(old.notes, scope), scoped(new.notes, scope)
+        if scope == "bass":
+            assert tuple(n.pitch for n in before) == (38, 43)
+            assert tuple(replace(n, duration=.5) for n in after) == before
+            assert all(a.duration < b.duration for a, b in zip(after, before, strict=True))
+        else:
+            assert set(before) < set(after)
+            assert all(n.pitch == 42 for n in set(after) - set(before))
+
+    loop = runtime.preview_bars(change.performance.bars)[-1]
+    for scope in ("bass", "drums"):
+        shift = 4 * change.performance.bars
+        assert scoped(loop.notes, scope) == tuple(n.shifted(shift) for n in scoped(new.notes, scope))
 
 
 def test_llm_arrangement_changes_multiple_parts_and_persists_past_the_plan():

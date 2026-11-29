@@ -43,6 +43,7 @@ from jammate.orchestration.jam_opening import cold_audio_plan, prepare_opening, 
 from jammate.orchestration.mrt2_intent import resolve_style, style_plan
 from jammate.orchestration.key_intent import explicit_key_plan
 from jammate.orchestration.progression_intent import asks_for_new_progression, explicit_progression_plan
+from jammate.orchestration.articulation import articulation_plan
 from jammate.orchestration.tempo_intent import compile_jev_tempo, explicit_tempo, speech_clauses, tempo_clause
 from jammate.orchestration.llm import LLMAgent, OpenAIProvider, ProviderFailure, validate_plan
 from jammate.orchestration.llm_config import LLMConfig, LLMConfigurationError, studio_providers
@@ -488,6 +489,7 @@ class BrowserJam:
                             }}
                             if self.renderer == "mrt2_stream" and not feedback.get("keeps_material"):
                                 fields["message"] = (feedback.get("partial_result")
+                                                     or feedback.get("score_change")
                                                      or "正在播放按本轮编排生成的 MRT2 伴奏。")
                             if self.feedback and self.feedback["id"] == event_id:
                                 self.update_feedback(**fields)
@@ -868,7 +870,8 @@ class BrowserJam:
             if plan is None and (bossa := bossa_melody_plan(request)) is not None:
                 plan, route = bossa, "studio_bossa"
             if plan is None and self.renderer == "mrt2_stream":
-                plan = accompaniment_plan(request, f"accompaniment_{uuid4().hex}")
+                plan = (articulation_plan(request.events, request.state, f"feel_{uuid4().hex}")
+                        or accompaniment_plan(request, f"accompaniment_{uuid4().hex}"))
                 if plan is not None:
                     route = "local_explicit"
                 else:
@@ -963,16 +966,18 @@ class BrowserJam:
                         continue
                     keeps_material = bound.keeps_playing_material()
                     partial_result = " ".join((data["reason"], *data["unresolved"])) if data["unresolved"] else None
+                    score_change = data["reason"] if any("articulation" in a["parameters"] for a in data["actions"]) else None
+                    pending = self.runtime.pending_performance or change.performance
                     self.record_turn(event_id, renderer_input={
                         "kind": "conditioning" if self.direct_mrt2 else "score",
                         "arrangement": "llm" if use_score else "rule" if not self.direct_mrt2 else None,
-                        "prepared_notes": len(change.performance.notes), "prepare_bars": change.performance.bars,
+                        "prepared_notes": len(pending.notes), "prepare_bars": pending.bars,
                         "keeps_material": keeps_material,
                     })
                     if self.renderer == "mrt2" and not keeps_material and project(bound.state, bound.plan).playing:
                         self.preview_job = (event_id, bound, change.performance if use_score else None)
                     self.update_feedback(status="scheduled", bar=bound.slot.bar, plan=plan.plan_id,
-                                         keeps_material=keeps_material, partial_result=partial_result,
+                                         keeps_material=keeps_material, partial_result=partial_result, score_change=score_change,
                                          message=("MRT2 将按这次编排生成混合伴奏，请以实际声音为准。"
                                                   if self.renderer == "mrt2_stream" and not keeps_material
                                                   else data["reason"]), decision_source=route,
@@ -983,6 +988,8 @@ class BrowserJam:
             if "deadline" in str(error):
                 message = "指令来不及在可用小节生效。"
             elif isinstance(error, PlanError) and "编排失败" in str(error):
+                message = str(error)
+            elif isinstance(error, PlanError) and "没有可调整的音符或空拍" in str(error):
                 message = str(error)
             elif self.renderer == "mrt2":
                 message = "MRT2 试听未完成。"

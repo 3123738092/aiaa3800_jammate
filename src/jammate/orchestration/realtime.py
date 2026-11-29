@@ -14,6 +14,7 @@ from jammate.interaction import TransportPosition
 from jammate.music import Note
 from jammate.render.clock import BarClock, BarTiming
 from jammate.state import JamState
+from .articulation import articulate
 from .decision_gate import should_execute
 from .llm import validate_plan
 from .manager import StateManager
@@ -62,9 +63,11 @@ class BoundDecision:
     plan: BandPlan
     state: JamState
 
-    def keeps_playing_material(self) -> bool:
+    def keeps_playing_material(self, *, ignoring_articulation=False) -> bool:
         data = self.plan.to_dict()
-        return (all(action["action"] == "PRESERVE" for action in data["actions"])
+        return (all(action["action"] == "PRESERVE"
+                    or (ignoring_articulation and "articulation" in action["parameters"])
+                    for action in data["actions"])
                 and data.get("style", self.state.style) == self.state.style
                 and all(getattr(self.state, field) == value for field, value in data["transport"].items()))
 
@@ -173,6 +176,10 @@ class RealtimeSession:
     def pending_change_bar(self) -> int | None:
         return self._queued.decision.slot.bar if self._queued else None
 
+    @property
+    def pending_performance(self) -> PlannedPerformance | None:
+        return self._queued.performance if self._queued else None
+
     def schedule_window(self) -> tuple[ScheduleSlot, ...]:
         """Upcoming writable boundaries in the same sample domain as advance_to."""
         clock = copy(self._clock)
@@ -244,11 +251,37 @@ class RealtimeSession:
             raise PlanError("a plan is already scheduled for this decision")
         if self.sample > decision.slot.enqueue_deadline_sample or decision.slot not in self.schedule_window():
             raise PlanError("enqueue deadline missed")
-        self._check_preserved_playback(change)
+        actions = [action for action in decision.plan.actions if action["action"] != "PRESERVE"]
+        if (actions and all("articulation" in action["parameters"] for action in actions)
+                and decision.keeps_playing_material(ignoring_articulation=True)):
+            change = self._edit_sounding_score(change, actions)
+        else:
+            self._check_preserved_playback(change)
         if not self.manager.stage(decision.plan):
             return False
         self._queued = change
         return True
+
+    def _edit_sounding_score(self, change, actions):
+        """Edit the upcoming score including any already looping model parts."""
+        performance = change.performance
+        first = performance.start_bar
+        through = first + performance.bars
+        score = self.preview_bars(through - self._clock.bar_index)
+        original, edited = [], []
+        for bar in score:
+            index = bar.timing.bar_index
+            if index < first:
+                continue
+            notes = bar.notes
+            original.extend(notes)
+            for action in actions:
+                notes = articulate(notes, action["parameters"]["articulation"], bar.state, index)
+            edited.extend(notes)
+        if edited == original:
+            raise PlanError("当前谱面没有可调整的音符或空拍。")
+        return replace(change, performance=replace(performance, notes=tuple(edited)),
+                       repeat_layers=tuple(action["scope"] for action in actions))
 
     def _reuse_local_score(self, change):
         """Preserve queued musical material for deterministic browser edits."""
