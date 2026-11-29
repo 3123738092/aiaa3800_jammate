@@ -88,8 +88,9 @@ def opening_focus(event, programs):
     matches = [voice for voice in _VOICES if re.search(voice[0], requested, re.I)]
     parts = {voice[1] for voice in matches}
     drum_request = re.fullmatch(
-        r"\s*(?:请)?(?:给我(?:来)?(?:个|一段)?|来(?:点|个))?\s*(?:4\s*/\s*4\s*拍?(?:的)?)?\s*(?:鼓点|鼓组|鼓)\s*[。.!]?"
-        r"|\s*(?:(?:please )?give me (?:a|some) )?(?:4/4 )?(?:drums?|drum groove|percussion)\s*[.!]?",
+        r"\s*(?:请)?(?:给我(?:来)?(?:一个|个|一段)?|来(?:一点|点|个|一段))?\s*"
+        r"(?:4\s*/\s*4\s*拍?(?:的)?)?\s*(?:(?:简单|简洁|清楚)的?)?(?:鼓点|鼓组|鼓)\s*[。.!]?"
+        r"|\s*(?:(?:please )?give me (?:a|some) )?(?:4/4 )?(?:simple )?(?:drums?|drum groove|percussion)\s*[.!]?",
         requested, re.I)
     meter_drum_request = parts == {"drums"} and requested_meter(requested) and not re.search(
         r"不要鼓|去掉鼓|别加鼓|保留鼓|旋律|伴奏", requested)

@@ -2,6 +2,8 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 from types import SimpleNamespace
 
+import pytest
+
 from jammate.browser_jam import BrowserJam, BrowserJamService, voice_command
 from jammate.contracts.adapters import from_text
 from jammate.interaction import Layer
@@ -286,6 +288,30 @@ def test_cold_mrt2_opening_sends_only_drum_frames_and_keeps_realtime_audio(monke
         assert preview["conditioning"]["pitch_spans"] == []
         assert {note["instrument"] for note in debug["queued"]["notes"]} == {"drums"}
         assert service.dispatch("preview", {**session, "id": f"opening_{jam.id}"})["wav"]
+    finally:
+        service.close()
+
+
+@pytest.mark.parametrize("meter,onsets", [("4/4", [0, 1, 2, 3]), ("6/8", [0, 1])])
+def test_mrt2_solo_drum_opening_uses_a_simple_backbeat_unless_the_user_supplies_a_groove(monkeypatch, meter, onsets):
+    from jammate.render.mrt2_style import SIMPLE_DRUM_GROOVE
+    from mrt2_demo.plan_conditioning import score_stream_style
+
+    monkeypatch.setattr(BrowserJamService, "mrt2_stream_available", staticmethod(lambda: True))
+    service = BrowserJamService()
+    try:
+        view = service.dispatch("start", {"opening_mode": "cold", "renderer": "mrt2_stream", "meter": meter,
+                                          "bpm": 96, "opening": {"text": "给我一个简单的鼓点"}})
+        jam = service.sessions[view["session"]]
+        state = jam.manager.state
+        assert jam.opening["settings"]["rhythm_source"] == "simple_drum_groove"
+        assert sorted({note["start"] for note in jam.debug()["queued"]["notes"]}) == onsets
+        assert score_stream_style(state.style, state) == SIMPLE_DRUM_GROOVE
+        explicit = service.dispatch("start", {"opening_mode": "cold", "renderer": "mrt2_stream", "meter": meter,
+                                              "bpm": 96, "opening": {"text": "每小节第 1、1.5、2 拍起音"}})
+        score = service.sessions[explicit["session"]].debug()
+        assert score["opening"]["settings"]["rhythm_source"] == "text"
+        assert sorted({note["start"] for note in score["queued"]["notes"]}) == [0, .5, 1]
     finally:
         service.close()
 

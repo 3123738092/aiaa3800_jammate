@@ -59,6 +59,7 @@ from jammate.orchestration.studio_suggestion import STUDIO_INTROS, accepted_plan
 from jammate.render.midi_out import midi_program
 from jammate.render.synth import SR, TAIL_S, render
 from jammate.render.mrt2 import FRAME_RATE, generate_isolated
+from jammate.render.mrt2_style import SIMPLE_DRUM_GROOVE
 from jammate.render.soundfont import SoundFontRenderer
 from jammate.render.runtime import create_runtime
 from jammate.rhythm import RhythmContext
@@ -1460,6 +1461,16 @@ class BrowserJamService:
                 state = state.with_updates(rhythm=context)
                 selection["settings"].update(rhythm_source="accepted_studio_idea",
                                              rhythm_beats_zero_based=list(context.onset_beats))
+            elif (renderer == "mrt2_stream" and selection["settings"].get("rhythm_source") == "requested_groove"
+                    and [part.name for part in state.layers if part.active] == ["drums"]
+                    and not re.search(r"(?:鼓手|鼓组|鼓)独奏|(?<!不要)(?<!不用)(?<!别)加花|\b(?:solo|fills?)\b",
+                                      opening.get("text", ""), re.I)):
+                onsets = tuple(float(beat) for beat in range(state.beats_per_bar))
+                accents = tuple(1. if beat % 2 == 0 else .72 for beat in range(state.beats_per_bar))
+                context = RhythmContext(state.tempo_bpm, onsets, accents, beats_per_bar=state.beats_per_bar)
+                state = state.with_updates(rhythm=context)
+                selection["settings"].update(rhythm_source="simple_drum_groove", rhythm_beats_zero_based=list(onsets))
+                selection["style_hint"] = SIMPLE_DRUM_GROOVE
             elif (meter == "6/8" and state.layer("drums").active and opening.get("rhythm") is None
                     and not text_settings(next((event for event in events if event.event_type == "speech"), None))[2]):
                 context = RhythmContext(state.tempo_bpm, tuple(step / 3 for step in range(6)),

@@ -4,7 +4,7 @@ import re
 
 from jammate.music import PITCH_CLASS_NAMES
 from jammate.instruments import gm_program
-from jammate.render.mrt2_style import DREAMY_SYNTH_SOLO, STYLE_LIMIT, english_style
+from jammate.render.mrt2_style import DREAMY_SYNTH_SOLO, SIMPLE_DRUM_GROOVE, STYLE_LIMIT, english_style
 from pretty_midi import program_to_instrument_name
 
 
@@ -58,6 +58,10 @@ def score_stream_style(style, state, *, lead_voice=None, guitar_riff=False, lead
     """Describe the current audible lineup before any background style cues."""
     active = [part for part in state.layers if part.active and part.level > 0 and part.density > 0
               and (part.name != "lead" or lead_present)]
+    if style == SIMPLE_DRUM_GROOVE:
+        if [part.name for part in active] == ["drums"]:
+            return style
+        style = None
     if (style or "").strip().casefold() in {"", "solo drum groove", "drum groove"}:
         players = {part.name: part for part in active}
         if guitar_riff:
