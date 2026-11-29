@@ -2,6 +2,7 @@ import argparse
 import io
 import json
 from contextlib import contextmanager
+from functools import partial
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 from threading import Lock, Thread
@@ -10,7 +11,7 @@ from types import SimpleNamespace
 import pytest
 import soundfile as sf
 
-from jammate.input_server import Handler, https_origin
+from jammate.input_server import ROOT, Handler, https_origin
 
 
 PUBLIC_ORIGIN = "https://studio.example.com"
@@ -23,8 +24,9 @@ def serve(public_origin=None, *, origin_file=None, drain_file=None):
         assert (session, index) == ("jam", 2)
         yield 4, (chunk for chunk in [b"ab", b"cd"])
 
-    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=ROOT)) as server:
         server.public_origins = {public_origin} if public_origin else set()
+        server.canonical_origin = public_origin
         server.public_origin_file = origin_file
         server.remote_backend_url = ""
         server.start_lock = Lock()
@@ -42,11 +44,13 @@ def serve(public_origin=None, *, origin_file=None, drain_file=None):
             thread.join()
 
 
-def request(port, method, path, origin=None, *, fetch_site="same-origin"):
+def request(port, method, path, origin=None, *, fetch_site="same-origin", host=None):
     headers = {"Sec-Fetch-Site": fetch_site, "Content-Type": "application/json",
                "X-Forwarded-Host": "untrusted.example.com"}
     if origin is not None:
         headers["Origin"] = origin
+    if host is not None:
+        headers["Host"] = host
     connection = HTTPConnection("127.0.0.1", port, timeout=3)
     try:
         connection.request(method, path, body="{}" if method == "POST" else None, headers=headers)
@@ -93,6 +97,20 @@ def test_rotating_origin_only_accepts_the_current_name(tmp_path):
         assert request(port, "POST", "/api/jam/status", first)[0] == 403
         assert request(port, "POST", "/api/jam/status", second)[0] == 200
         assert request(port, "POST", "/api/jam/status", PUBLIC_ORIGIN)[0] == 200
+
+
+def test_current_backup_keeps_the_studio_and_classic_on_its_own_host(tmp_path):
+    origin_file = tmp_path / "origin"
+    backup = "backup.example.com"
+    origin_file.write_text(f"https://{backup}")
+    with serve(PUBLIC_ORIGIN, origin_file=origin_file) as port:
+        status, page = request(port, "GET", "/jam.html", host=backup)
+        assert status == 200 and b"jam-v4.js" in page
+        assert request(port, "GET", "/jam-classic.html?view=classic", host=backup)[0] == 200
+        assert request(port, "GET", "/jam.html", host="untrusted.example.com")[0] == 302
+        origin_file.write_text("https://next.example.com")
+        assert request(port, "GET", "/jam.html", host=backup)[0] == 302
+        assert request(port, "GET", "/jam.html", host="next.example.com")[0] == 200
 
 
 def test_release_notice_and_drain_are_independent(tmp_path, monkeypatch):

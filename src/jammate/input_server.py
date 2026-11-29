@@ -46,6 +46,15 @@ def https_origin(value):
 
 
 class Handler(SimpleHTTPRequestHandler):
+    def backup_origin(self):
+        origin_file = getattr(self.server, "public_origin_file", None)
+        if origin_file is not None:
+            try:
+                return https_origin(origin_file.read_text(encoding="utf-8").strip())
+            except (OSError, ValueError, argparse.ArgumentTypeError):
+                pass
+        return None
+
     def same_workspace(self):
         if self.headers.get("Sec-Fetch-Site") == "cross-site":
             return False
@@ -53,15 +62,7 @@ class Handler(SimpleHTTPRequestHandler):
         origins = {None, f"http://127.0.0.1:{port}", f"http://localhost:{port}",
                    *getattr(self.server, "public_origins", ())}
         origin = self.headers.get("Origin")
-        if origin in origins:
-            return True
-        origin_file = getattr(self.server, "public_origin_file", None)
-        if origin_file is None:
-            return False
-        try:
-            return origin == https_origin(origin_file.read_text(encoding="utf-8").strip())
-        except (OSError, ValueError, argparse.ArgumentTypeError):
-            return False
+        return origin in origins or origin == self.backup_origin()
 
     def do_GET(self):
         path, _, query = self.path.partition("?")
@@ -71,10 +72,15 @@ class Handler(SimpleHTTPRequestHandler):
             bypass_local = host.split(":", 1)[0] in {"localhost", "127.0.0.1"}
             classic = path == "/jam-classic.html"
             explicit_classic = classic and "classic" in parse_qs(query).get("view", ())
-            if not bypass_local and (host != urlsplit(canonical).netloc or (classic and not explicit_classic)):
+            allowed_origin = canonical
+            if not bypass_local and host != urlsplit(canonical).netloc.lower():
+                backup = self.backup_origin()
+                if backup and host == urlsplit(backup).netloc.lower():
+                    allowed_origin = backup
+            if not bypass_local and (host != urlsplit(allowed_origin).netloc.lower() or (classic and not explicit_classic)):
                 destination = "/jam-classic.html" if explicit_classic else "/jam.html"
                 self.send_response(302)
-                self.send_header("Location", canonical + destination + ("?" + query if query else ""))
+                self.send_header("Location", allowed_origin + destination + ("?" + query if query else ""))
                 self.send_header("Cache-Control", "no-store")
                 self.send_header("Content-Length", "0")
                 self.end_headers()

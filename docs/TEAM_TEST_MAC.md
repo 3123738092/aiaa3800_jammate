@@ -51,6 +51,7 @@ Studio 的百炼模型使用同一个 `DASHSCOPE_API_KEY`。为官方 DeepSeek �
 ### 入口超时或达到配额
 
 - Mac 本机执行 `curl -fsS http://127.0.0.1:4215/api/ready`，查看 `release`、`active_sessions` 和 `updating`。再从团队浏览器打开主入口，核对设置页的版本。发布任务由 Mac 主动拉取 GitHub `main`，即使某个网页入口超时也会继续运行。
+- 主入口打不开时，维护者可从 Mac 的 `~/jammate-team/config/backup-origin` 读取当前备用 HTTPS 地址。发给团队成员时使用该域名的完整团队邀请。备用地址可能轮换，旧域名无法继续作为入口。
 - ngrok 只供维护者按需恢复。免费计划每月有 1 GB 出站流量和 20,000 次 HTTP 请求。遇到 `ERR_NGROK_725` 时，切到主入口继续测试。当前 Mac 的 `com.jammate.team.ngrok` 已停用自动启动，保留原配置。确实要恢复时，在额度重置后使用下方命令。[ngrok 额度与限制](https://ngrok.com/docs/pricing-limits) · [ngrok 错误码](https://ngrok.com/docs/errors/reference)
 
   ```bash
