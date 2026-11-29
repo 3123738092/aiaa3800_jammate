@@ -61,6 +61,7 @@ class BrowserMRT2Stream:
         self._previous_score = None
         self._backing = None
         self._guitar_riff = False
+        self._short_reply = False
         self._held_pitches = {}
         self._buffered_bars = {}
         self._next_bar = 0
@@ -192,8 +193,15 @@ class BrowserMRT2Stream:
             prompt = band_plan_style(self.prompt, bar.state, bar.plan, tempo=self.explicit_tempo,
                                      key=self.explicit_key)
         else:
+            lead_present = any(note.instrument == "lead" for note in bar.notes) or any(
+                instrument == "lead" for instrument, _ in self._held_pitches)
+            response_voice = bar.plan.to_dict().get("response_voice") if bar.plan and lead_present else None
+            if lead_present:
+                self._short_reply = response_voice is not None
+            include_lead = lead_present or not self._short_reply
             layers = tuple(layer for layer in bar.state.layers
-                           if bar.state.playing and layer.active and layer.level > 0 and layer.density > 0)
+                           if bar.state.playing and layer.active and layer.level > 0 and layer.density > 0
+                           and (layer.name != "lead" or include_lead))
             audible = {layer.name for layer in layers}
             self._held_pitches = {key: length for key, length in self._held_pitches.items() if key[0] in audible}
             if audible not in ({"drums", "bass", "gm_27"}, {"drums", "gm_27"}):
@@ -203,8 +211,8 @@ class BrowserMRT2Stream:
                 if len(guitar) >= 2:
                     self._guitar_riff = (len({note.pitch for note in guitar}) >= 2
                                          and all(left.end <= right.start + 1e-9 for left, right in zip(guitar, guitar[1:])))
-            prompt = (score_stream_style(bar.state.style or self.prompt, bar.state, lead_voice=self.lead_voice,
-                                         guitar_riff=self._guitar_riff)
+            prompt = (score_stream_style(bar.state.style or self.prompt, bar.state, lead_voice=response_voice or self.lead_voice,
+                                         guitar_riff=self._guitar_riff, lead_present=include_lead)
                       if bar.notes or self._held_pitches else None)
         active = prompt is not None or reference is not None
         restored = False

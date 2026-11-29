@@ -55,6 +55,14 @@ _BEATS = re.compile(rf"第\s*({_BEAT}(?:\s*拍?\s*[、,，和与]\s*第?\s*{_BEA
 _BPM = re.compile(r"(?<![\d.])([0-9]+(?:\.[0-9]+)?)\s*bpm\b", re.I)
 _FULL = re.compile(r"完整[^，。]{0,20}伴奏|全乐队|\b(?:full band|full accompaniment|full arrangement)\b", re.I)
 _SOLO = re.compile(r"只(?:要|给我|用)|独奏|\b(?:only|solo|unaccompanied)\b", re.I)
+_RHYTHM_SECTION = re.compile(
+    r"(?:先)?(?:(?:给我|来)(?:(?:一个|一段|个|段))?)?(?:只(?:要|用))?(?:简洁|简单|轻柔)?(?:的)?"
+    r"(?P<bossa>bossa\s*nova|波萨诺瓦|巴萨诺瓦)?(?:的)?(?:鼓|鼓点|鼓组)(?:和|与|加)(?:bass|贝斯)(?:groove|律动|伴奏)?"
+    r"|(?:(?:start with|give me|play) )?(?:a )?(?:simple |sparse )?(?P<en_bossa>bossa nova )?"
+    r"drums and bass(?: groove| only)?", re.I)
+_RHYTHM_SECTION_EXCLUSION = re.compile(
+    r"(?:(?:键盘|钢琴|吉他)和?)+(?:先)?(?:不要|不加)|(?:先)?(?:不要|不加)(?:(?:键盘|钢琴|吉他)和?)+"
+    r"|no (?:keys|keyboards|guitar)(?: or (?:keys|keyboards|guitar))?", re.I)
 _DEVELOP_PHRASE = re.compile(r"发展|接续|变奏|\b(?:develop|continue|vary)\b", re.I)
 _BACKING_REQUEST = re.compile(r"伴奏|和弦|配器|和声|\b(?:backing|accompaniment|chords?|harmony|ensemble)\b", re.I)
 _VOICES = (
@@ -94,6 +102,21 @@ def opening_focus(event, programs):
         for program, label in programs.items():
             if name.casefold() == label.casefold():
                 return None, "lead", label, f"solo {label}", program
+    return None
+
+
+def rhythm_section_style(event):
+    clauses = speech_clauses((event,))
+    details = []
+    for clause in clauses:
+        clause = _BPM.sub("", clause)
+        clause = re.sub(r"(?:4/4|3/4|6/8)\s*拍?", "", clause)
+        clause = _KEY.sub("", clause).strip("、 ")
+        if clause:
+            details.append(clause if clause.isascii() else re.sub(r"[\s、]+", "", clause))
+    if (details and (match := _RHYTHM_SECTION.fullmatch(details[0]))
+            and all(_RHYTHM_SECTION_EXCLUSION.fullmatch(clause) for clause in details[1:])):
+        return "bossa nova, light drums and bass" if match["bossa"] or match["en_bossa"] else "drums and bass groove"
     return None
 
 
@@ -310,6 +333,15 @@ def prepare_opening(events, config, programs, *, tempo_override=None, key_overri
     tempo_source = ("manual" if tempo_override is not None else "text" if text_bpm is not None else
                     input_rhythm or ("session" if tempo_hint is not None else "clock" if mode == "cold" else "model"))
     focus = opening_focus(text_event, {} if renderer == "mrt2_direct" else programs)
+    if (renderer == "mrt2_stream" and text_event and not humming_event and not rhythm_event and key_override is None
+            and mode != "humming" and (style := rhythm_section_style(text_event))):
+        state, selection = _cold_opening(events, by_source, locked_tempo, tempo_source if locked_tempo else "clock",
+                                         text_key or Key(0), "text" if text_key else "bass_root_default", text_beats, None)
+        state = state.with_updates(layers=tuple(replace(layer, active=layer.name in {"drums", "bass"})
+                                               for layer in state.layers), energy=1)
+        selection.update(mode=mode, instruments=[{"name": "drums", "label": "鼓组"}, {"name": "bass", "label": "贝斯"}],
+                         style_hint=style, reason="开场只演奏鼓和贝斯。")
+        return state, selection
     if renderer == "mrt2_stream" and humming_event and text_event and claps is None and mode == "warm":
         text = text_event.payload["text"]
         if (_DEVELOP_PHRASE.search(text) and not _BACKING_REQUEST.search(text)

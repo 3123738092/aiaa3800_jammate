@@ -30,9 +30,10 @@ def _described_part(part, name):
     return level + density + name
 
 
-def score_stream_style(style, state, *, lead_voice=None, guitar_riff=False):
+def score_stream_style(style, state, *, lead_voice=None, guitar_riff=False, lead_present=True):
     """Describe the current audible lineup before any background style cues."""
-    active = [part for part in state.layers if part.active and part.level > 0 and part.density > 0]
+    active = [part for part in state.layers if part.active and part.level > 0 and part.density > 0
+              and (part.name != "lead" or lead_present)]
     if (style or "").strip().casefold() in {"", "solo drum groove", "drum groove"}:
         players = {part.name: part for part in active}
         if guitar_riff:

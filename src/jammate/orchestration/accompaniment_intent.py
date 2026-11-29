@@ -38,8 +38,15 @@ _ANSWER_CONTEXT = re.compile(
     r"|(?:当成|作为)我(?:的)?(?:新|这次的)?(?:回答|回应)"
     r"|(?:use|take) (?:this|my new riff) as my (?:reply|answer)"
 )
-_USER_PHRASE = re.compile(r"(?:接下来|先)?我(?:来|自己)(?:弹|唱)(?:下(?:一)?句|这(?:一)?句|一段)?")
-_LEAVE_SPACE = re.compile(r"(?:(?:请|你|请你)?给我留(?:一点|点|些)?空间|先别接(?:我的)?(?:下一句|这句))")
+_USER_PHRASE = re.compile(r"(?:接下来|先)?我(?:(?:来|自己)(?:弹|唱)(?:下(?:一)?句|这(?:一)?句|一段)?|(?:弹|唱)给你听)"
+                          r"|i(?:'ll| will) (?:play|sing) (?:the lead|for you)")
+_LEAVE_SPACE = re.compile(r"(?:(?:请|你|请你)?给我留(?:一点|点|些)?空间|先别接(?:我的)?(?:下一句|这句)"
+                          r"|(?:先)?(?:别|不要)抢(?:我的)?(?:主)?旋律|give me (?:some )?space)")
+_SHORT_GUITAR_REPLY = re.compile(
+    r"(?:现在)?(?:你)?(?:可以)?(?:加|来|给我)(?:一个|一段|一句)?(?:很)?短(?:的)?(?:木)?吉他(?:回答|回应|接句)"
+    r"|(?:now )?(?:you can )?(?:play|give me|add) a (?:very )?short (?:acoustic )?guitar (?:reply|answer)"
+)
+_RESTORE_RHYTHM_SECTION = re.compile(r"(?:回到|恢复)(?:原来|刚才)的鼓\s*(?:和|与)\s*(?:bass|贝斯)")
 _DEVELOP_CURRENT = re.compile(
     r"(?:(?:请)?(?:接着|顺着|根据)我(?:的|刚才(?:弹|唱|哼)的)?(?:这|那)(?:一)?(?:句|段)(?:旋律|riff)?"
     r"(?:往下|继续)?(?:发展|变奏)|develop (?:the |my )?(?:last |previous )?(?:phrase|melody|riff))"
@@ -54,30 +61,47 @@ _PRESERVE = ["tempo", "key", "progression", "playing"]
 def accompaniment_plan(request, plan_id):
     if not request.state.playing:
         return None
+    speech = tuple(event for event in request.events if event.event_type == "speech")
+    clauses = speech_clauses(speech)
+    if (len(clauses) == 2 and all(event.provenance.get("target") in {None, "band", "keys", "lead", "motif"}
+                                  for event in request.events)
+            and any(_USER_PHRASE.fullmatch(a) and _LEAVE_SPACE.fullmatch(b)
+                    for a, b in (clauses, clauses[::-1]))):
+        return _leave_space(request, plan_id)
     if len(request.events) == 2:
         return _uploaded_phrase(request, plan_id)
-    clauses = speech_clauses(request.events)
     if len(clauses) == 2 and request.events[0].provenance.get("target") in {None, "band", "lead", "motif"}:
         keep = _opening_request(clauses, _DEVELOP_CURRENT)
         if keep:
             phrase = next((m for m in reversed(request.state.motifs) if m.owner == "user"), None)
             return _develop_with_opening(request, plan_id, phrase, keep)
-    if (len(clauses) == 2 and request.events[0].provenance.get("target") in {None, "band", "lead", "motif"}
-            and any(_USER_PHRASE.fullmatch(a) and _LEAVE_SPACE.fullmatch(b)
-                    for a, b in (clauses, clauses[::-1]))):
-        state = request.state
-        actions = []
-        if state.layer("lead").active:
-            actions.append({"action": "REMOVE_LAYER", "scope": "lead", "strength": .5, "parameters": {}})
-        preserve = [*_PRESERVE, "groove", *(f"layer:{p.name}" for p in state.layers if p.name != "lead")]
-        return make_plan(state, request.events, plan_id, "LISTEN", actions, preserve, {}, 1,
-                         "主旋律给你，伴奏照旧。", [])
     text = " ".join(clauses)
+    if _SHORT_GUITAR_REPLY.fullmatch(text) and request.events[0].provenance.get("target") in {None, "band", "lead", "motif"}:
+        phrase = next((m for m in reversed(request.state.motifs) if m.owner == "user"), None)
+        if phrase is None:
+            return request_hold(request.events, request.state, plan_id, "先弹或上传一句旋律，吉他就能接一句。")
+        preserve = [*_PRESERVE, "groove", *(f"layer:{p.name}" for p in request.state.layers if p.name != "lead")]
+        return _play_phrase(request, plan_id, phrase, "VARY_MOTIF", [], preserve,
+                            "吉他接一小节，当前伴奏继续。", response_voice="guitar")
+    if _RESTORE_RHYTHM_SECTION.fullmatch(text) and all(request.state.layer(p).active for p in ("drums", "bass")):
+        active = {part.name for part in request.state.layers if part.active}
+        if active <= {"drums", "bass", "lead"}:
+            return _leave_space(request, plan_id)
     if _KEEP_AND_THIN.fullmatch(text):
         return _thin_with_phrase(request, plan_id)
     if _RESTORE.fullmatch(text):
         return _restore(request, plan_id)
     return None
+
+
+def _leave_space(request, plan_id):
+    state = request.state
+    actions = []
+    if state.layer("lead").active:
+        actions.append({"action": "REMOVE_LAYER", "scope": "lead", "strength": .5, "parameters": {}})
+    preserve = [*_PRESERVE, "groove", *(f"layer:{p.name}" for p in state.layers if p.name != "lead")]
+    return make_plan(state, request.events, plan_id, "LISTEN", actions, preserve, {}, 1,
+                     "主旋律给你，伴奏照旧。", [], allow_initiative=False)
 
 
 def _thin_with_phrase(request, plan_id):
@@ -95,7 +119,8 @@ def _uploaded_phrase(request, plan_id):
     state, events = request.state, request.events
     speech = tuple(e for e in events if e.event_type == "speech")
     material = next((e for e in events if e.event_type == "musical_phrase"), None)
-    if not speech or material is None or any(e.provenance.get("target") not in {None, "band", "lead", "motif"} for e in events):
+    if (not speech or material is None or speech[0].provenance.get("target") not in {None, "band", "lead", "motif"}
+            or material.provenance.get("target") not in {None, "band", "keys", "lead", "motif"}):
         return None
     clauses = speech_clauses(speech)
     phrase = next((m for m in state.motifs if m.motif_id == f"motif_{material.event_id}"), None)
@@ -151,11 +176,12 @@ def _develop_with_opening(request, plan_id, phrase, keep):
                         f"保留开头 {count} 个起音和时值，再发展后续旋律。", keep_prefix_onsets=count)
 
 
-def _play_phrase(request, plan_id, phrase, action, actions, preserve, reason, *, keep_prefix_onsets=None):
+def _play_phrase(request, plan_id, phrase, action, actions, preserve, reason, *, keep_prefix_onsets=None,
+                 response_voice=None):
     state, events = request.state, request.events
     if state.interaction.user_active:
         return request_hold(events, state, plan_id, "等你弹完这句，就能接着演奏这段素材。")
-    if action == "VARY_MOTIF" and state.key is None and keep_prefix_onsets is None:
+    if action == "VARY_MOTIF" and state.key is None and keep_prefix_onsets is None and not response_voice:
         reason = "用这段素材的原音高做节奏变奏，继续当前伴奏。"
     end = max(n.end for n in phrase.notes)
     parameters = {"motif_id": phrase.motif_id}
@@ -164,7 +190,7 @@ def _play_phrase(request, plan_id, phrase, action, actions, preserve, reason, *,
         if max(n.end for n in prefix) >= end:
             end += state.beats_per_bar
         parameters["keep_prefix_onsets"] = keep_prefix_onsets
-    bars = ceil(end / state.beats_per_bar)
+    bars = 1 if response_voice else ceil(end / state.beats_per_bar)
     if bars > MAX_PLAN_BARS:
         return request_hold(events, state, plan_id, "这段旋律太长，请指定要演奏的片段。")
     lead = state.layer("lead")
@@ -174,7 +200,8 @@ def _play_phrase(request, plan_id, phrase, action, actions, preserve, reason, *,
         actions.append({"action": "ADD_LAYER", "scope": "lead", "strength": .5, "parameters": {}})
     actions.append({"action": action, "scope": "lead", "strength": .5,
                     "parameters": parameters})
-    return make_plan(state, events, plan_id, "RESPOND", actions, preserve, {}, bars, reason, [])
+    intent = {"response_voice": response_voice} if response_voice else {}
+    return make_plan(state, events, plan_id, "RESPOND", actions, preserve, {}, bars, reason, [], **intent)
 
 
 def _restore(request, plan_id):

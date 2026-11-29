@@ -140,6 +140,11 @@ def prepare_plan(state: JamState, plan: BandPlan, *, seed=3800, opening_answer: 
             lead = (bossa_motif(target.key, target.beats_per_bar) if target.style == "bossa nova"
                     and bars >= 2 else initiate_motif(target.key, rng))
             generated = Motif(params["motif_id"], "ai", tuple(data["trigger_event_ids"]), lead)
+    if lead and "response_voice" in data:
+        first = min(note.start for note in lead)
+        limit = first + target.beats_per_bar
+        lead = tuple(replace(note.shifted(-first), duration=min(note.duration, limit - note.start))
+                     for note in lead if note.start < limit)
     if lead and (not target.playing or not target.layer("lead").active or target.layer("lead").level == 0):
         raise PlanError("motif response requires an audible lead layer")
     if any(n.end > bars * target.beats_per_bar + 1e-9 for n in lead):

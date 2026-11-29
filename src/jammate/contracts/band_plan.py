@@ -69,6 +69,9 @@ class BandPlan:
         motifs = [a for a in data["actions"] if a["action"] in {"ECHO_MOTIF", "VARY_MOTIF", "INTRODUCE_MOTIF"}]
         if len(motifs) > 1 or any(a["scope"] not in {"lead", "motif"} for a in motifs):
             raise PlanError("baseline supports one lead/motif response per plan")
+        if "response_voice" in data and (not motifs or data["valid_for_bars"] != 1
+                                         or "keep_prefix_onsets" in motifs[0]["parameters"]):
+            raise PlanError("a scoped response voice needs a single-bar phrase without an exact prefix")
         for action in ("SET_KEY", "SET_PROGRESSION", "SET_TEXTURE"):
             if sum(a["action"] == action for a in data["actions"]) > 1:
                 raise PlanError(f"a plan can specify {action} only once")

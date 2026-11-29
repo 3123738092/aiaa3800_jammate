@@ -244,6 +244,49 @@ def test_change_solo_timbre_reuses_looped_notes_and_rejects_exact_mixed_gain():
     assert plan.to_dict()["unresolved"] and not should_execute(request.state, plan)
 
 
+def test_reference_only_performance_then_explicit_one_bar_guitar_reply():
+    from mrt2_demo.plan_conditioning import score_stream_style
+    from jammate.orchestration.accompaniment_intent import accompaniment_plan
+    from jammate.orchestration.studio_suggestion import candidate
+    from jammate.studio_input import midi_phrase
+
+    initial = JamState(session_id="live-test", layers=(Layer("drums"), Layer("bass"),
+                       Layer("keys", active=False), Layer("lead")))
+    runtime = RealtimeSession(StateManager(initial, follow_humming=False), sample_rate=1000)
+    runtime.advance_to(0)
+    samples = [{"kind": kind, "note": pitch, "velocity": velocity, "timestampMs": start}
+               for i, pitch in enumerate((60, 64, 67, 65, 67, 64, 60, 64))
+               for start, kind, velocity in ((i*500, "note_on", 92), (i*500+400, "note_off", 0))]
+    midi = midi_phrase({"events": samples}, session_id=initial.session_id)
+    speech = from_text("我弹给你听，别抢我的旋律。", session_id=initial.session_id, event_id="hand-off")
+    request = runtime.observe((speech, midi))
+    plan = accompaniment_plan(request, "hand-off")
+    assert plan.to_dict()["allow_initiative"] is False
+    change = prepare(runtime, request, plan)
+    assert runtime.schedule(change)
+    silence, = runtime.advance_to(change.decision.slot.start_sample)
+    assert {n.instrument for n in silence.notes} == {"drums", "bass"}
+    assert candidate(silence.state) is None
+    assert silence.state.motif(f"motif_{midi.event_id}").notes
+
+    request = observe(runtime, "现在你可以加一个很短的吉他回答。", "reply")
+    plan = accompaniment_plan(request, "reply")
+    assert plan.to_dict()["response_voice"] == "guitar"
+    change = prepare(runtime, request, plan)
+    backing = runtime.preview_next_bar().notes
+    assert runtime.schedule(change)
+    answer, = runtime.advance_to(change.decision.slot.start_sample)
+    lead = scoped(answer.notes, "lead")
+    assert lead and max(n.end for n in lead) <= 4 * (answer.timing.bar_index + 1)
+    assert scoped(answer.notes, "bass") == scoped(backing, "bass")
+    assert scoped(answer.notes, "drums") == scoped(backing, "drums")
+    assert "acoustic guitar" in score_stream_style("", answer.state, lead_voice="guitar")
+    following, = runtime.advance_to(answer.timing.end_sample)
+    assert {n.instrument for n in following.notes} == {"drums", "bass"}
+    assert "lead" not in score_stream_style("", following.state, lead_present=False)
+    assert candidate(following.state) is None
+
+
 def test_llm_arrangement_changes_multiple_parts_and_persists_past_the_plan():
     class TextureDirector:
         def complete(self, messages, schema, timeout_s):

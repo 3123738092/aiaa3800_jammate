@@ -77,6 +77,20 @@ def test_mrt2_score_opening_uses_timbre_without_soundfont(text, expected_style, 
     assert {part.name for part in state.layers if part.active} == {"lead"}
 
 
+@pytest.mark.parametrize("text, style", [
+    ("先给我一个简洁的 4/4、90 BPM 的鼓和 bass groove，键盘和吉他先不要。", "drums and bass groove"),
+    ("Start with a sparse bossa nova drums and bass groove, 90 BPM, no keyboards or guitar.",
+     "bossa nova, light drums and bass"),
+])
+def test_explicit_mrt2_rhythm_section_opens_with_real_bass_notes(text, style):
+    event = from_text(text, session_id="audit")
+    jam, selection = prepare_opening((event,), None, {}, mode="warm", renderer="mrt2_stream")
+    assert jam.tempo_bpm == 90 and jam.chord_cycle == () and not jam.auto_harmony
+    assert selection["style_hint"] == style
+    assert selection["settings"]["key_source"] == "bass_root_default"
+    assert {note.instrument for note in prepare_bar(jam, 0)} == {"drums", "bass"}
+
+
 @pytest.mark.parametrize("text, expected", [
     ("来点失真电吉他", "distorted electric guitar riffs"),
     ("加入一点迷幻合成器音色", "psychedelic synthesizer"),

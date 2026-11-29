@@ -9,6 +9,7 @@
     "plan_id": {"type": "string", "minLength": 1},
     "style": {"type": "string", "minLength": 1, "maxLength": 240},
     "audio_reference_event_id": {"type": "string", "minLength": 1},
+    "response_voice": {"enum": ["guitar"]},
     "allow_initiative": {"type": "boolean"},
     "based_on_state_version": {"type": "integer", "minimum": 0},
     "trigger_event_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},

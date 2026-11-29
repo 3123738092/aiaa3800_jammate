@@ -317,7 +317,8 @@ class BrowserJam:
         else:
             beat_count = bar.state.beats_per_bar if bar.state else BEATS_PER_BAR
             local_notes = tuple(note.shifted(-timing.bar_index * beat_count) for note in bar.notes)
-            solo = self.opening.get("solo_voice") if self.opening else None
+            solo = bar.plan.to_dict().get("response_voice") if bar.plan else None
+            solo = solo or (self.opening.get("solo_voice") if self.opening else None)
             if solo:
                 local_notes = tuple(replace(note, instrument=solo) if note.instrument == "lead" else note
                                     for note in local_notes)
@@ -981,7 +982,7 @@ class BrowserJam:
                         continue
                     keeps_material = bound.keeps_playing_material()
                     partial_result = " ".join((data["reason"], *data["unresolved"])) if data["unresolved"] else None
-                    score_change = data["reason"] if (route == "score_timbre" or any(
+                    score_change = data["reason"] if (route == "score_timbre" or "response_voice" in data or any(
                         "articulation" in a["parameters"] for a in data["actions"])) else None
                     pending = self.runtime.pending_performance or change.performance
                     self.record_turn(event_id, renderer_input={
