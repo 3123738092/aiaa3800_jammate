@@ -218,3 +218,9 @@ def test_wake_dictation_routes_only_addressed_speech(monkeypatch):
         assert mic.recognize(body) == {}
         with pytest.raises(ValueError, match="唤醒目标"):
             mic.recognize({**body, "wake_target": "anything"})
+
+
+def test_wake_accepts_the_observed_iflytek_gem_mate_spelling():
+    assert opening_mic.wake_command("Hey gem mate.") == {"target": "band", "instruction": ""}
+    assert opening_mic.wake_command("Hey gem material") == {}
+    assert opening_mic.wake_command("Hey Jamie.") == {}
