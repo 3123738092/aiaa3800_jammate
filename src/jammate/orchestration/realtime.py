@@ -217,7 +217,7 @@ class RealtimeSession:
         return state
 
     def bind(self, request: DecisionRequest, plan: BandPlan, *, preparation_budget_ms=None,
-             after_bar=-1, through_bar=None) -> BoundDecision:
+             after_bar=-1, through_bar=None, candidate_bars: range | None = None) -> BoundDecision:
         """Choose the earliest slot with sufficient time left for preparation."""
         state = self._require_current(request)
         data = plan.to_dict()
@@ -230,6 +230,7 @@ class RealtimeSession:
         last_bar = request.last_candidate_bar if through_bar is None else min(through_bar, request.last_candidate_bar)
         slot = next((s for s in self.schedule_window()
                      if after_bar < s.bar <= last_bar
+                     and (candidate_bars is None or s.bar in candidate_bars)
                      and self.sample <= s.enqueue_deadline_sample - samples), None)
         if slot is None:
             raise PlanError("decision deadline missed")

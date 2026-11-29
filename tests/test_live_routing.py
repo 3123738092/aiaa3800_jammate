@@ -1,11 +1,15 @@
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event
+from types import SimpleNamespace
 
 import pytest
 
 from jammate.browser_jam import BrowserJam
 from jammate.contracts import PlanError
 from jammate.contracts.adapters import from_text
+from jammate.generate.arranger import chord_for_bar
+from jammate.interaction import Layer
+from jammate.music import Key, Note
 from jammate.orchestration.live_text import LiveTextAgent
 from jammate.orchestration.llm import validate_plan
 from jammate.orchestration.manager import StateManager
@@ -172,3 +176,63 @@ def test_new_feedback_cancels_an_older_waiting_plan():
         assert new["text"] == "静音鼓" and new["status"] == "scheduled"
         advance(jam, new["bar"] * 2.5)
         assert jam.manager.state.texture.scale == "default" and not jam.manager.state.layer("drums").active
+
+
+def test_late_mrt2_score_uses_the_next_compatible_chord_without_another_model_call(monkeypatch):
+    preparing = Event()
+    release = Event()
+    calls = []
+
+    class AddBassDirector:
+        last_trace = {"source": "llm"}
+
+        def decide(self, events, state, *, history=()):
+            action = {"action": "ADD_LAYER", "scope": "bass", "strength": .5, "parameters": {}}
+            return make_plan(state, events, "bass", "FOLLOW", [action],
+                             ["groove", "tempo", "key", "progression", "playing", "layer:drums"],
+                             {}, 4, "add bass", [])
+
+    class DelayedArranger:
+        last_trace = {"status": "accepted"}
+
+        def __init__(self, *_args, **_kwargs):
+            pass
+
+        def score(self, events, state, plan, target, writable, length, origin, context):
+            calls.append(plan.to_dict()["effective_at"]["bar"])
+            assert writable == {"bass"} and len(context["chords_by_bar"]) == 4
+            preparing.set()
+            assert release.wait(4)
+            return tuple(Note(36 + pcs[0], origin + 4 * i, .5, 80, "bass")
+                         for i, pcs in enumerate(context["chord_pitch_classes_by_bar"]))
+
+    monkeypatch.setattr("jammate.browser_jam.LLMBackendArranger", DelayedArranger)
+    state = JamState(session_id="delayed-score", tempo_bpm=90, key=Key(0), auto_harmony=True,
+                     layers=(Layer("drums"), Layer("bass", active=False), Layer("keys", active=False),
+                             Layer("lead", active=False)))
+    with ThreadPoolExecutor(1) as workers:
+        jam = BrowserJam(90, AddBassDirector, workers, renderer="mrt2_stream", stream_lookahead=True,
+                         decision_timeout=12, arrangement_config=SimpleNamespace(timeout_s=14),
+                         opening=(state, (), None))
+        jam.reserve()
+        jam.poll(0, 0, jam.last_reserved_bar())
+        jam.submit("加一些有弹性的低音")
+        try:
+            assert preparing.wait(4)
+            initial = calls[0]
+            while jam.last_reserved_bar() < initial:
+                packet = jam.packet
+                jam.poll(packet["bar"], packet["start"], jam.last_reserved_bar())
+        finally:
+            release.set()
+        jam.future.result(timeout=4)
+        feedback = jam.feedback
+        assert calls == [initial]
+        assert feedback["status"] == "scheduled" and feedback["bar"] == initial + 4
+        assert chord_for_bar(state, initial) == chord_for_bar(state, feedback["bar"])
+        while jam.playing.timing.bar_index < feedback["bar"]:
+            packet = jam.packet
+            jam.poll(packet["bar"], packet["start"], jam.last_reserved_bar())
+        assert jam.feedback["status"] == "applied"
+        assert jam.playing.started.bar == feedback["bar"]
+        assert any(note.instrument == "bass" for note in jam.playing.notes)

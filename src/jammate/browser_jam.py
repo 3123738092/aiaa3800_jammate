@@ -654,7 +654,7 @@ class BrowserJam:
         elif timing.target_bar is None and self.runtime.sample > timing.soft_sample:
             self.update_feedback(status="waiting_ready")
 
-    def bind_turn(self, request, plan, *, use_score, allow_wait, preparation_budget_ms=None):
+    def bind_turn(self, request, plan, *, use_score, allow_wait, preparation_budget_ms=None, candidate_bars=None):
         timing = self.turn_timing
         sent_bar = self.last_reserved_bar()
         through = timing.target_bar
@@ -666,7 +666,24 @@ class BrowserJam:
                 # A larger buffer can cover the entire normal decision window.
                 through = max(through, sent_bar + 1)
         return self.runtime.bind(request, plan, preparation_budget_ms=preparation_budget_ms if use_score else 350,
-                                 after_bar=sent_bar, through_bar=through)
+                                 after_bar=sent_bar, through_bar=through, candidate_bars=candidate_bars)
+
+    def rebind_turn(self, request, plan, bound, *, use_score, score_cache):
+        if score_cache:
+            target = project(bound.state, bound.plan)
+            resets_phase = any(action["action"] == "SET_PROGRESSION" for action in bound.plan.actions)
+            period = 1 if resets_phase else len(harmony_cycle(target)) or 1
+            # The arranger cache is keyed by the chord sequence. Reuse its
+            # completed score at the next compatible, unbuffered position.
+            bars = range(bound.slot.bar + period, request.last_candidate_bar + 1, period)
+            try:
+                return self.bind_turn(request, plan, use_score=use_score, allow_wait=True,
+                                      preparation_budget_ms=350, candidate_bars=bars)
+            except PlanError as error:
+                if str(error) != "decision deadline missed":
+                    raise
+        return self.bind_turn(request, plan, use_score=use_score, allow_wait=True,
+                              preparation_budget_ms=8000 if score_cache else None)
 
     def prepare_arrangement(self, state, plan, events, arranger, *, score_cache=None):
         if self.renderer in {"synth", "mrt2", "mrt2_stream"}:
@@ -973,11 +990,7 @@ class BrowserJam:
                         if (str(error) != "enqueue deadline missed" or attempt or not allow_wait
                                 or self.turn_timing.target_bar is not None):
                             raise
-                        retry_ms = None
-                        if score_cache:
-                            retry_ms = 350 if not harmony_cycle(project(bound.state, bound.plan)) else 8000
-                        bound = self.bind_turn(request, plan, use_score=use_score, allow_wait=True,
-                                               preparation_budget_ms=retry_ms)
+                        bound = self.rebind_turn(request, plan, bound, use_score=use_score, score_cache=score_cache)
                         self.record_turn(event_id, bound_plan=bound.plan.to_dict(), slot=asdict(bound.slot))
                         continue
                     keeps_material = bound.keeps_playing_material()
