@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from copy import copy
 from dataclasses import dataclass, replace
+from math import ceil
 
 from jammate.contracts import BandPlan, InputEvent, PlanError
 from jammate.generate.harmony import harmony_cycle
@@ -165,6 +166,10 @@ class RealtimeSession:
             decision = BoundDecision(request, ScheduleSlot(0, 0, 0, 0), opening_plan, initial)
             performance = (prepare_conditioning(initial, opening_plan, request.events) if conditioning_only
                            else prepare_plan(initial, opening_plan, opening_answer=opening_answer))
+            if opening_repeat_layers == ("lead",) and performance.lead_notes:
+                # A plan can reserve two bars for odd meters even when the phrase only fills one.
+                occupied_bars = ceil(max(note.end for note in performance.lead_notes) / performance.beats_per_bar)
+                performance = replace(performance, bars=occupied_bars)
             if not manager.stage(opening_plan):
                 raise PlanError("opening plan has already been staged")
             self._queued = PreparedChange(decision, performance, repeat_layers=opening_repeat_layers)

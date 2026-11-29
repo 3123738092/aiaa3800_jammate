@@ -228,7 +228,7 @@ def test_change_solo_timbre_reuses_looped_notes_and_rejects_exact_mixed_gain():
     runtime = RealtimeSession(manager, sample_rate=1000, opening_plan=opening, opening_repeat_layers=("lead",))
     first, = runtime.advance_to(0)
     step = first.timing.end_sample
-    runtime.advance_to(3 * step)
+    assert all(bar.notes for bar in runtime.advance_to(3 * step))
     before = runtime.preview_next_bar()
     assert before.notes == tuple(note.shifted(16) for note in first.notes)
     request = observe(runtime, "换成梦幻合成器音色，音高不变", "synth")
