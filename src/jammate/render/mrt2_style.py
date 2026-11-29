@@ -3,6 +3,7 @@ import re
 from unicodedata import normalize
 
 STYLE_LIMIT = 240
+DREAMY_SYNTH_SOLO = "solo dreamy synthesizer"
 
 _TERMS = (
     (r"完整(?:的)?乡村(?:音乐)?伴奏", "full country accompaniment"),

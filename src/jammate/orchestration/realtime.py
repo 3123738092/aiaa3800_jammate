@@ -139,7 +139,8 @@ class RealtimeSession:
 
     def __init__(self, manager: StateManager, *, sample_rate: int = 22050,
                  timing: TimingPolicy = TimingPolicy(), opening_plan: BandPlan | None = None,
-                 opening_answer: tuple[Note, ...] = (), conditioning_only: bool = False):
+                 opening_answer: tuple[Note, ...] = (), opening_repeat_layers: tuple[str, ...] = (),
+                 conditioning_only: bool = False):
         if type(sample_rate) is not int or sample_rate <= 0:
             raise ValueError("sample_rate must be a positive integer")
         initial = manager.state
@@ -166,7 +167,7 @@ class RealtimeSession:
                            else prepare_plan(initial, opening_plan, opening_answer=opening_answer))
             if not manager.stage(opening_plan):
                 raise PlanError("opening plan has already been staged")
-            self._queued = PreparedChange(decision, performance)
+            self._queued = PreparedChange(decision, performance, repeat_layers=opening_repeat_layers)
 
     @property
     def sample(self) -> int:
@@ -343,12 +344,16 @@ class RealtimeSession:
             return
         incoming = change.performance
         end = min(active.start_bar + active.bars, incoming.start_bar + incoming.bars)
+        next_state = project(change.decision.state, change.decision.plan)
+        repeated = {part.name for part in self._repeat_after_change(self._repeating_parts, change, next_state)}
+        retained = repeated - set(change.repeat_layers)
         for bar in range(incoming.start_bar, end):
             old, new = _notes_in_bar(active, bar), _notes_in_bar(incoming, bar)
             for preserve in data["preserve"]:
                 if preserve.startswith("layer:"):
                     layer = preserve[6:]
-                    if tuple(n for n in old if n.instrument == layer) != tuple(n for n in new if n.instrument == layer):
+                    if layer not in retained and tuple(n for n in old if n.instrument == layer) != tuple(
+                            n for n in new if n.instrument == layer):
                         raise PlanError(f"new plan would change queued {preserve}")
                 elif preserve == "groove":
                     old_groove = tuple((n.pitch, n.start, n.duration) for n in old if n.instrument == "drums")
@@ -397,11 +402,13 @@ class RealtimeSession:
             source = part.state
             if (part.name in change.repeat_layers or not state.layer(part.name).active
                     or source.beats_per_bar != state.beats_per_bar or source.key != state.key
-                    or source.style != state.style or source.progression_start_bar != state.progression_start_bar
+                    or (source.style != state.style and f"layer:{part.name}" not in data["preserve"])
+                    or source.progression_start_bar != state.progression_start_bar
                     or harmony_cycle(source) != chords):
                 continue
             if f"layer:{part.name}" in data["preserve"] or not rewritten & {part.name, "band"}:
-                retained.append(part)
+                retained.append(replace(part, state=source.with_updates(style=state.style))
+                                if source.style != state.style else part)
         # Loop only whole harmonic cycles so subsequent bars keep their chord alignment.
         if change.performance.bars % (len(chords) or 1) == 0:
             retained.extend(_RepeatingPart(name, change.performance, state) for name in change.repeat_layers)

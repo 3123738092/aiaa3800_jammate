@@ -4,7 +4,7 @@ import re
 
 from jammate.music import PITCH_CLASS_NAMES
 from jammate.instruments import gm_program
-from jammate.render.mrt2_style import STYLE_LIMIT, english_style
+from jammate.render.mrt2_style import DREAMY_SYNTH_SOLO, STYLE_LIMIT, english_style
 from pretty_midi import program_to_instrument_name
 
 
@@ -48,7 +48,8 @@ def score_stream_style(style, state, *, lead_voice=None, guitar_riff=False):
                 lead = _described_part(players["lead"], "acoustic piano playing a clear single-note lead melody")
                 drums = _described_part(players["drums"], "steady acoustic drum kit")
                 return english_style(f"{lead}, {drums}, instrumental")
-    names = [part_name(lead_voice if part.name == "lead" and lead_voice else part.name) for part in active]
+    lead_name = DREAMY_SYNTH_SOLO.removeprefix("solo ") if style == DREAMY_SYNTH_SOLO else part_name(lead_voice or "lead")
+    names = [lead_name if part.name == "lead" else part_name(part.name) for part in active]
     joined = ", ".join(names)
     families = {part.name for part in active}
     for family, pattern in _PART_WORDS.items():
@@ -56,7 +57,7 @@ def score_stream_style(style, state, *, lead_voice=None, guitar_riff=False):
             families.add(family)
     pieces = [("solo " if len(active) == 1 else "") + _described_part(part, name)
               for part, name in zip(active, names)]
-    for cue in re.split(r"[,;]", style or ""):
+    for cue in re.split(r"[,;]", style if style and style != DREAMY_SYNTH_SOLO else ""):
         cue = cue.strip()
         if not cue:
             continue

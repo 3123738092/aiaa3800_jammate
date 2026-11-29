@@ -64,6 +64,18 @@ def test_claps_alone_do_not_invent_harmony(mode):
     assert {note.instrument for note in prepare_bar(state, 0)} == {"drums"}
 
 
+@pytest.mark.parametrize("text, expected_style, voice", [
+    ("失真电吉他独奏，90 BPM，C 大调", "solo distorted electric guitar riff", "gm_30"),
+    ("萨克斯独奏，90 BPM，C 大调", "solo saxophone", "gm_65"),
+])
+def test_mrt2_score_opening_uses_timbre_without_soundfont(text, expected_style, voice):
+    event = from_text(text, session_id="audit")
+    state, selection = prepare_opening((event,), None, {}, mode="warm", renderer="mrt2_stream")
+    assert selection["style_hint"] == expected_style
+    assert selection["solo_voice"] == voice
+    assert {part.name for part in state.layers if part.active} == {"lead"}
+
+
 @pytest.mark.parametrize("text, expected", [
     ("来点失真电吉他", "distorted electric guitar riffs"),
     ("加入一点迷幻合成器音色", "psychedelic synthesizer"),

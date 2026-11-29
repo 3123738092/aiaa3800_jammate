@@ -60,6 +60,7 @@ _BACKING_REQUEST = re.compile(r"伴奏|和弦|配器|和声|\b(?:backing|accompa
 _VOICES = (
     (r"鼓点|鼓组|鼓|\b(?:drums?|percussion)\b", "drums", "鼓组", "solo drum groove", None),
     (r"钢琴|键盘|\b(?:piano|keyboard)\b", "keys", "钢琴", "solo piano melody", None),
+    (r"失真(?:的)?电吉他|\bdistort(?:ed|ion) (?:electric )?guitar\b", "guitar", "失真电吉他", "solo distorted electric guitar riff", 30),
     (r"电吉他|\belectric guitar\b", "guitar", "电吉他", "solo electric guitar riff", 27),
     (r"尼龙弦吉他|\bnylon(?:-string)? guitar\b", "guitar", "尼龙弦吉他", "solo nylon guitar", 24),
     (r"吉他|\bguitar\b", "guitar", "木吉他", "solo acoustic guitar", None),
@@ -341,9 +342,10 @@ def prepare_opening(events, config, programs, *, tempo_override=None, key_overri
             selection["settings"].update(key=state.key.name, key_source="manual")
         if focus:
             _, layer, label, style, program = focus
-            if renderer != "mrt2_direct" and program is not None and program not in programs:
+            generative_timbre = renderer in {"mrt2_stream", "mrt2_direct"}
+            if not generative_timbre and program is not None and program not in programs:
                 raise ValueError(f"当前音源没有配置{label}。可选择有相应音色的 FluidSynth 或 MRT2 独立生成。")
-            if renderer != "mrt2_direct" and program is not None:
+            if not generative_timbre and program is not None:
                 label = programs[program]
             voice = "drums" if layer == "drums" else "lead"
             rhythm = state.rhythm if voice == "drums" else None
@@ -365,8 +367,9 @@ def prepare_opening(events, config, programs, *, tempo_override=None, key_overri
                 interaction=replace(state.interaction, allow_initiative=False))
             selection.update(instruments=[{"name": voice, "label": label}], style_hint=style,
                              solo_voice=(f"gm_{program}" if program is not None else layer) if voice == "lead" else None,
+                             solo_loop=voice == "lead" and bool(re.search(r"独奏|\bsolo\b", text_event.payload["text"], re.I)),
                              reason=(f"已请求 MRT2 生成{label}独奏，实际声部以生成结果为准。"
-                                     if renderer == "mrt2_direct" else f"开场仅演奏{label}。"))
+                                     if generative_timbre else f"开场仅演奏{label}。"))
             selection["settings"]["key"] = key.name if key else None
             if key is None:
                 selection["settings"]["key_source"] = None

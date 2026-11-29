@@ -40,7 +40,7 @@ from jammate.orchestration.bossa_intent import bossa_melody_plan
 from jammate.orchestration.decision_gate import should_execute
 from jammate.orchestration.explicit_request import explicit_mix_plan, explicit_request
 from jammate.orchestration.jam_opening import cold_audio_plan, prepare_opening, text_beats_per_bar, text_settings
-from jammate.orchestration.mrt2_intent import resolve_style, style_plan
+from jammate.orchestration.mrt2_intent import resolve_style, score_timbre_plan, style_plan
 from jammate.orchestration.key_intent import explicit_key_plan
 from jammate.orchestration.progression_intent import asks_for_new_progression, explicit_progression_plan
 from jammate.orchestration.articulation import articulation_plan
@@ -201,8 +201,11 @@ class BrowserJam:
         prepare_ms = max(350, round(budget * 1000))
         if renderer == "mrt2_stream":
             prepare_ms = min(5000, prepare_ms)
+        loop_solo = (renderer == "mrt2_stream" and self.opening and self.opening.get("solo_loop")
+                     and self.opening.get("solo_plan"))
         self.runtime = RealtimeSession(self.manager, sample_rate=SR, opening_plan=opening_plan,
                                        opening_answer=self.opening_answer, conditioning_only=self.direct_mrt2,
+                                       opening_repeat_layers=("lead",) if loop_solo else (),
                                        timing=TimingPolicy(
             enqueue_guard_ms=350 if self.mrt2_stream is not None else 750,
             preparation_budget_ms=prepare_ms,
@@ -870,6 +873,12 @@ class BrowserJam:
             if plan is None and (bossa := bossa_melody_plan(request)) is not None:
                 plan, route = bossa, "studio_bossa"
             if plan is None and self.renderer == "mrt2_stream":
+                solo_voice = (self.opening.get("solo_voice") if self.opening and self.opening.get("solo_loop")
+                              and self.opening.get("solo_plan") else None)
+                plan = score_timbre_plan(request.events, request.state, f"timbre_{uuid4().hex}", solo_voice=solo_voice)
+                if plan is not None:
+                    route = "score_timbre"
+            if plan is None and self.renderer == "mrt2_stream":
                 plan = (articulation_plan(request.events, request.state, f"feel_{uuid4().hex}")
                         or accompaniment_plan(request, f"accompaniment_{uuid4().hex}"))
                 if plan is not None:
@@ -899,7 +908,7 @@ class BrowserJam:
                 plan = BandPlan.from_dict(data)
             route = trace.get("source")
             direct = route in {"local_explicit", "explicit_music_request", "jev_direct", "cold_audio",
-                               "mrt2_style", "mrt2_audio_reference", "studio_initiative", "studio_bossa"}
+                               "mrt2_style", "mrt2_audio_reference", "studio_initiative", "studio_bossa", "score_timbre"}
             allow_wait = not direct and can_wait(plan, request.state)
             with self.lock:
                 self.record_turn(event_id, proposed_plan=plan.to_dict(), decision=trace)
@@ -966,7 +975,8 @@ class BrowserJam:
                         continue
                     keeps_material = bound.keeps_playing_material()
                     partial_result = " ".join((data["reason"], *data["unresolved"])) if data["unresolved"] else None
-                    score_change = data["reason"] if any("articulation" in a["parameters"] for a in data["actions"]) else None
+                    score_change = data["reason"] if (route == "score_timbre" or any(
+                        "articulation" in a["parameters"] for a in data["actions"])) else None
                     pending = self.runtime.pending_performance or change.performance
                     self.record_turn(event_id, renderer_input={
                         "kind": "conditioning" if self.direct_mrt2 else "score",

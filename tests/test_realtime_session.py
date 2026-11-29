@@ -212,6 +212,38 @@ def test_articulation_edits_the_current_score_and_keeps_other_parts():
         assert scoped(loop.notes, scope) == tuple(n.shifted(shift) for n in scoped(new.notes, scope))
 
 
+def test_change_solo_timbre_reuses_looped_notes_and_rejects_exact_mixed_gain():
+    from mrt2_demo.plan_conditioning import score_stream_style
+    from jammate.orchestration.decision_gate import should_execute
+    from jammate.orchestration.mrt2_intent import score_timbre_plan
+
+    initial = JamState(session_id="live-test", auto_harmony=False, style="solo distorted electric guitar riff",
+                       layers=tuple(Layer(name, active=name == "lead") for name in ("drums", "bass", "keys", "lead")))
+    event = from_text("用失真电吉他独奏", session_id=initial.session_id)
+    manager = StateManager(initial)
+    manager.ingest((event,))
+    opening = make_plan(manager.state, (event,), "opening", "INITIATE", [{
+        "action": "INTRODUCE_MOTIF", "scope": "lead", "strength": .5, "parameters": {"motif_id": "test"
+        }}], [], {}, 2, "独奏。", [])
+    runtime = RealtimeSession(manager, sample_rate=1000, opening_plan=opening, opening_repeat_layers=("lead",))
+    first, = runtime.advance_to(0)
+    step = first.timing.end_sample
+    runtime.advance_to(3 * step)
+    before = runtime.preview_next_bar()
+    assert before.notes == tuple(note.shifted(16) for note in first.notes)
+    request = observe(runtime, "换成梦幻合成器音色，音高不变", "synth")
+    plan = score_timbre_plan(request.events, request.state, "synth", solo_voice="gm_30")
+    change = prepare(runtime, request, plan)
+    assert runtime.schedule(change)
+    changed, = runtime.advance_to(change.decision.slot.start_sample)
+    assert changed.notes == before.notes
+    assert score_stream_style(changed.state.style, changed.state, lead_voice="gm_30") == "solo dreamy synthesizer"
+
+    request = observe(runtime, "把吉他独立音量设到 35%。", "gain")
+    plan = score_timbre_plan(request.events, request.state, "gain", solo_voice="gm_30")
+    assert plan.to_dict()["unresolved"] and not should_execute(request.state, plan)
+
+
 def test_llm_arrangement_changes_multiple_parts_and_persists_past_the_plan():
     class TextureDirector:
         def complete(self, messages, schema, timeout_s):
