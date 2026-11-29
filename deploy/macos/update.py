@@ -126,13 +126,19 @@ def download_release(base, sha, client):
         working = Path(temp)
         source = working / "source.tar"
         checkout = working / "source"
+        if client is not None:
+            from dulwich.errors import GitProtocolError
+
+            try:
+                archive_revision(base, sha, client, source)
+            except GitProtocolError:
+                report(f"Git 下载中断，尝试从 GitHub 下载同一提交 {sha[:7]} 的归档。")
+                client = None
         if client is None:
             url = f"https://codeload.github.com/{REPO}/tar.gz/{sha}"
             with fetch(url, timeout=90) as response, source.open("wb") as output:
                 shutil.copyfileobj(response, output)
             checkout = working / f"{REPO.split('/')[1]}-{sha}"
-        else:
-            archive_revision(base, sha, client, source)
         with tarfile.open(source, "r:*") as bundle:
             bundle.extractall(working if client is None else checkout, filter="data")
         if not (checkout / "web/jam.html").is_file() or not (checkout / "src/jammate/input_server.py").is_file():

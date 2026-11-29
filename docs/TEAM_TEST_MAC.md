@@ -12,7 +12,7 @@
 
 Mac 管理者在已有 `~/jammate-team` 安装上，从仓库运行 `~/jammate-team/python/bin/python3.12 deploy/macos/install-updater.py` 注册发布任务。发布与候选检查日志位于 `~/jammate-team/logs/com.jammate.team.update.{out,err}.log` 及 `candidate.log`。手动回退运行 `~/jammate-team/python/bin/python3.12 ~/jammate-team/bin/update.py --rollback`。回退会暂停自动发布。解决问题后删除 `~/jammate-team/config/deploy-paused` 即可恢复。
 
-安装发布用的 Git 客户端后重新运行注册脚本。`~/jammate-team/bin/uv pip install --target ~/jammate-team/bin/release-deps dulwich==1.2.17`。第一次拉取会创建 `deploy-source.git`，已有的浅克隆缓存也可以直接使用。如果 Mac 默认解析到的 GitHub 节点不可达，可在 `config/github-addresses` 按顺序填写实测可用的 GitHub IPv4，每行一个。连接继续校验 github.com 的 TLS 证书。没有安装 Git 客户端的环境沿用每 90 秒查询及整包下载。
+安装发布用的 Git 客户端后重新运行注册脚本。`~/jammate-team/bin/uv pip install --target ~/jammate-team/bin/release-deps dulwich==1.2.17`。第一次拉取会创建 `deploy-source.git`，已有的浅克隆缓存也可以直接使用。如果 Mac 默认解析到的 GitHub 节点不可达，可在 `config/github-addresses` 按顺序填写实测可用的 GitHub IPv4，每行一个。连接继续校验 github.com 的 TLS 证书。查到提交号后若 Git 下载中断，发布脚本会从 GitHub 归档下载同一提交，再执行候选检查。没有安装 Git 客户端的环境沿用每 90 秒查询及整包下载。
 
 ## Mac 运行环境
 
