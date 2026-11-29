@@ -266,7 +266,7 @@ def test_named_guitar_riff_and_followups_keep_the_same_part():
 
     state = JamState(layers=(Layer("drums"), Layer("bass"), Layer("keys", active=False),
                             Layer("lead", active=False)))
-    bank = {27: "Clean Guitar", 30: "Distortion Guitar"}
+    bank = {27: "Clean Guitar", 29: "Overdrive Guitar", 30: "Distortion Guitar"}
 
     def plan(text, current):
         events = (from_text(text, session_id=current.session_id),)
@@ -278,6 +278,15 @@ def test_named_guitar_riff_and_followups_keep_the_same_part():
                                         "strength": .5, "parameters": {}}]
     assert set(writable_layers(projected, riff)) == {"gm_27"}
     assert projected.layers[:-1] == state.layers
+
+    overdrive_request = "把刚才的过载吉他再突出一点，保持贝斯和鼓。"
+    held, compose = plan(overdrive_request, projected)
+    assert not compose and not held.actions
+    assert "过载吉他" in held.to_dict()["unresolved"][0]
+    two_guitars = projected.with_updates(layers=(*projected.layers, Layer("gm_29")))
+    overdrive, compose = plan(overdrive_request, two_guitars)
+    assert not compose and overdrive.actions[0]["scope"] == "gm_29"
+    assert project(two_guitars, overdrive).layer("gm_27") == projected.layer("gm_27")
 
     louder, compose = plan("吉他再突出一点，bass 不要变，鼓也保持。", projected)
     assert not compose and louder.actions[0]["scope"] == "gm_27"

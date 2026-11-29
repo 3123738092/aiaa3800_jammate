@@ -17,7 +17,10 @@ _NAMES = {"drums": "鼓", "bass": "贝斯", "keys": "键盘", "lead": "主旋律
 _ADD_GUITAR_RIFF = re.compile(
     r"(?:请\s*)?(?:再\s*)?(?:加上?|加入|来|给我来)\s*(?:一?[段条个句])?\s*"
     r"(?:清楚的|清晰的|清音的?|干净的)?\s*电吉他\s*(?:riff|乐句)")
-_HIGHLIGHT_GUITAR = re.compile(r"(?:把)?(?:电吉他|吉他)(?:再)?(?:突出|大声|响)(?:一点|一些)?")
+_GUITAR_TIMBRES = {"清音": 27, "过载": 29, "失真": 30}
+_HIGHLIGHT_GUITAR = re.compile(
+    r"(?:把)?(?:刚才的|当前的|现在的)?(?P<timbre>清音|过载|失真)?(?:电吉他|吉他)"
+    r"(?:再)?(?:突出|大声|响)(?:一点|一些)?")
 _MUTE_GUITAR = re.compile(r"(?:去掉|移除|停掉|关掉|静音)(?:电吉他|吉他)")
 _BACKING = r"(?:鼓组?|鼓点|bass|贝斯)(?:\s*(?:和|与|及|and)\s*(?:鼓组?|鼓点|bass|贝斯))*"
 _KEEP_BACKING = re.compile(rf"(?:(?:保留|保持)\s*{_BACKING}|{_BACKING}\s*(?:也|都)?(?:保持|保持不变|不要变|不变|照旧))")
@@ -48,13 +51,17 @@ def guitar_command_plan(events, state, plan_id, soundfont_programs):
         scope = existing.name if existing else scope
         action, params = ("ADD_LAYER" if existing else "INTRODUCE_LAYER"), {}
         reason = "保留现有声部，为清音电吉他写一段 riff。"
-    elif _HIGHLIGHT_GUITAR.fullmatch(text) or _MUTE_GUITAR.fullmatch(text):
+    elif (highlight := _HIGHLIGHT_GUITAR.fullmatch(text)) or _MUTE_GUITAR.fullmatch(text):
         first_program = 26 if "电吉他" in text else 24
+        timbre = highlight["timbre"] if highlight else None
+        program = _GUITAR_TIMBRES.get(timbre)
         matches = [layer.name for layer in state.layers if layer.active
                    and first_program <= (added_program(layer.name) or 0) <= 31
+                   and (program is None or added_program(layer.name) == program)
                    and (target in (None, "band", "guitar") or target == layer.name)]
         if not matches:
-            return request_hold(events, state, plan_id, "当前没有在演奏的吉他声部。"), False
+            voice = f"{timbre}吉他" if timbre else "吉他"
+            return request_hold(events, state, plan_id, f"当前没有在演奏的{voice}声部。"), False
         if len(matches) != 1:
             return request_hold(events, state, plan_id, "当前有多把吉他，请指明要调整哪一把。"), False
         scope = matches[0]
