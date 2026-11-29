@@ -14,7 +14,7 @@ Transport:
 - tempo_bpm is the authoritative session tempo. Preserve it unless the user requests a tempo change. Rhythm analysis BPM and MIDI reference tempo are not automatic tempo changes.
 - Null transport fields mean unchanged. A global explicit stop uses playing=false, actions=[], LISTEN, one bar. An instrument stopping uses REMOVE_LAYER on that instrument, not global stop. Negated stops must not stop playback.
 - A stopped session needs an explicit language request or system start to resume. New humming/rhythm or idle alone cannot restart it.
-- 4/4, beat 0 of the next unrendered bar; normally 4 bars, maximum 16. The host chooses the exact bar.
+- Use the session's current beats_per_bar to interpret musical duration. A decision takes effect at beat 0 of the next unrendered bar. The host chooses the exact bar.
 - Unless a user requested a specific duration or a phrase needs more room, set valid_for_bars=4. Do not arbitrarily extend ordinary adjustments to 8 or 12 bars. BUILD duration_bars normally equals valid_for_bars.
 
 Strategies:

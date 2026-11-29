@@ -51,6 +51,15 @@ class ModelReply:
     usage: dict
 
 
+def _model_reply(content, model, usage):
+    if not isinstance(content, str) or not content.strip():
+        raise ProviderFailure("empty_output")
+    counts = usage.model_dump() if usage is not None else {}
+    return ModelReply(content, model, {key: counts[key] for key in (
+        "input_tokens", "output_tokens", "prompt_tokens", "completion_tokens", "total_tokens",
+    ) if key in counts})
+
+
 def _load_decision_json(content):
     """Parse a model reply, recovering one outer markdown-fence wrap.
 
@@ -192,9 +201,47 @@ class OpenAIProvider:
                             timeout=config.timeout_s, max_retries=0)
         self.client = client
 
-    def complete(self, messages, schema, timeout_s):
-        from openai import APIConnectionError, APIStatusError, APITimeoutError
+    def _complete_compatible(self, client, messages, schema, deadline):
+        instruction = "Return exactly one JSON object matching this JSON Schema. " + json.dumps(
+            schema, ensure_ascii=False, separators=(",", ":"))
+        prompt = [{**messages[0], "content": messages[0]["content"] + "\n" + instruction}, *messages[1:]]
+        if self.config.provider == "dashscope":
+            enable_thinking = self.config.model == "qwen4-max"
+            extras = {"enable_thinking": enable_thinking}
+            if enable_thinking:
+                extras["reasoning_effort"] = self.config.reasoning_effort or "low"
+        else:
+            extras = {"thinking": {"type": "disabled"}}
 
+        content, finish_reason, usage = [], None, None
+        model = self.config.model
+        with client.chat.completions.create(model=model, messages=prompt, response_format={"type": "json_object"},
+                max_tokens=self.config.max_output_tokens, extra_body=extras, stream=True,
+                stream_options={"include_usage": True}) as stream:
+            for chunk in stream:
+                if time.monotonic() >= deadline:
+                    raise ProviderFailure("timeout")
+                model = chunk.model or model
+                if chunk.usage is not None:
+                    usage = chunk.usage
+                for choice in chunk.choices or ():
+                    if choice.delta.refusal or choice.finish_reason == "content_filter":
+                        raise ProviderFailure("refusal")
+                    if choice.delta.content:
+                        content.append(choice.delta.content)
+                    if choice.finish_reason is not None:
+                        finish_reason = choice.finish_reason
+        if time.monotonic() >= deadline:
+            raise ProviderFailure("timeout")
+        if finish_reason != "stop":
+            raise ProviderFailure("incomplete_output")
+        return _model_reply("".join(content), model, usage)
+
+    def complete(self, messages, schema, timeout_s):
+        from httpx import ConnectTimeout, Timeout, TimeoutException, TransportError
+        from openai import APIConnectionError, APIError, APIStatusError, APITimeoutError
+
+        deadline = time.monotonic() + timeout_s
         format_spec = {"type": "json_schema", "name": self.schema_name, "strict": True, "schema": schema}
         try:
             client = self.client.with_options(timeout=timeout_s, max_retries=0)
@@ -208,25 +255,20 @@ class OpenAIProvider:
                     raise ProviderFailure("incomplete_output")
                 content = response.output_text
             elif self.config.provider in {"dashscope", "deepseek"}:
-                instruction = "Return exactly one JSON object matching this JSON Schema. " + json.dumps(
-                    schema, ensure_ascii=False, separators=(",", ":"))
-                prompt = [{**messages[0], "content": messages[0]["content"] + "\n" + instruction}, *messages[1:]]
-                enable_thinking = self.config.model == "qwen4-max"
-                if self.config.provider == "dashscope":
-                    extras = {"enable_thinking": enable_thinking}
-                    if enable_thinking:
-                        extras["reasoning_effort"] = self.config.reasoning_effort or "low"
-                else:
-                    extras = {"thinking": {"type": "disabled"}}
-                response = client.chat.completions.create(model=self.config.model, messages=prompt,
-                    response_format={"type": "json_object"}, max_tokens=self.config.max_output_tokens,
-                    extra_body=extras)
-                if not response.choices:
-                    raise ProviderFailure("empty_output")
-                choice = response.choices[0]
-                if choice.finish_reason != "stop":
-                    raise ProviderFailure("incomplete_output")
-                content = choice.message.content
+                for attempt in range(2):
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise ProviderFailure("connect_timeout")
+                    client = self.client.with_options(
+                        timeout=Timeout(remaining, connect=min(remaining, 5.)), max_retries=0)
+                    try:
+                        return self._complete_compatible(client, messages, schema, deadline)
+                    except APITimeoutError as error:
+                        if not isinstance(error.__cause__, ConnectTimeout):
+                            raise
+                        # A connect timeout happens before sending the request. Never retry a partial reply.
+                        if attempt:
+                            raise ProviderFailure("connect_timeout") from None
             else:
                 options = {"reasoning_effort": self.config.reasoning_effort} if self.config.reasoning_effort is not None else {}
                 response = client.chat.completions.create(model=self.config.model, messages=messages,
@@ -240,18 +282,18 @@ class OpenAIProvider:
                 if choice.finish_reason != "stop":
                     raise ProviderFailure("incomplete_output")
                 content = choice.message.content
-        except APITimeoutError:
+        except (APITimeoutError, TimeoutException):
             raise ProviderFailure("timeout") from None
         except APIStatusError as exc:
             kind = {401: "authentication", 403: "permission", 429: "rate_limit"}.get(exc.status_code, "http_error")
             raise ProviderFailure(kind, exc.status_code) from None
-        except APIConnectionError:
+        except (APIConnectionError, TransportError):
             raise ProviderFailure("connection") from None
-        if not isinstance(content, str) or not content.strip():
-            raise ProviderFailure("empty_output")
-        usage = response.usage.model_dump() if response.usage is not None else {}
-        usage = {k: v for k, v in usage.items() if k in {"input_tokens", "output_tokens", "prompt_tokens", "completion_tokens", "total_tokens"}}
-        return ModelReply(content, response.model, usage)
+        except APIError:
+            raise ProviderFailure("provider_error") from None
+        except json.JSONDecodeError:
+            raise ProviderFailure("incomplete_output") from None
+        return _model_reply(content, response.model, response.usage)
 
 
 def validate_plan(plan, events, state):

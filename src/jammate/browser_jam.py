@@ -1036,6 +1036,8 @@ class BrowserJam:
                 message = "指令来不及在可用小节生效。"
             elif isinstance(error, ProviderFailure) and error.kind == "timeout":
                 message = "模型响应超时，这一轮保持原样。"
+            elif isinstance(error, ProviderFailure) and error.kind == "connect_timeout":
+                message = "暂时连不上所选模型，伴奏继续。"
             elif isinstance(error, PlanError) and "编排失败" in str(error):
                 message = str(error)
             elif isinstance(error, PlanError) and "没有可调整的音符或空拍" in str(error):

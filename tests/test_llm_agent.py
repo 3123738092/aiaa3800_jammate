@@ -483,6 +483,59 @@ def test_provider_sends_strict_schema_store_false_and_key_only_in_header(api):
         client.close()
 
 
+@pytest.mark.parametrize("provider, model, finish, failure", [
+    ("dashscope", "qwen4-max", "stop", None),
+    ("deepseek", "deepseek-flash", "length", "incomplete_output"),
+    ("deepseek", "deepseek-flash", None, "incomplete_output"),
+    ("dashscope", "qwen4-max", "content_filter", "refusal"),
+])
+def test_compatible_provider_validates_the_end_of_the_stream(provider, model, finish, failure):
+    openai = pytest.importorskip("openai")
+    httpx = pytest.importorskip("httpx")
+    calls = []
+
+    def chunk(choices, usage=None):
+        data = {"id": "test", "object": "chat.completion.chunk", "created": 0,
+                "model": "served-model", "choices": choices, "usage": usage}
+        return "data: " + json.dumps(data) + "\n\n"
+
+    def row(delta, finish_reason=None):
+        return {"index": 0, "delta": delta, "finish_reason": finish_reason}
+
+    def handler(request):
+        body = json.loads(request.content)
+        calls.append(body)
+        assert body["stream"] is True and body["stream_options"]["include_usage"] is True
+        assert body["response_format"] == {"type": "json_object"}
+        assert "JSON Schema" in body["messages"][0]["content"]
+        assert request.headers["Authorization"] == f"Bearer {SECRET}"
+        if not failure and len(calls) == 1:
+            raise httpx.ConnectTimeout("first connection failed", request=request)
+        stream = chunk([row({"reasoning_content": "ignore analysis"})])
+        stream += chunk([row({"content": '{"strategy":'})])
+        stream += chunk([row({"content": '"FOLLOW"}'})])
+        if finish:
+            stream += chunk([row({}, finish)])
+        stream += chunk([], {"prompt_tokens": 7, "completion_tokens": 6, "total_tokens": 13})
+        return httpx.Response(200, headers={"Content-Type": "text/event-stream"},
+                              text=stream + "data: [DONE]\n\n")
+
+    config = LLMConfig(SECRET, model=model, provider=provider, api="chat_completions")
+    with openai.OpenAI(api_key=SECRET, base_url="https://example.invalid/v1",
+                       http_client=httpx.Client(transport=httpx.MockTransport(handler))) as client:
+        adapter = OpenAIProvider(config, client=client)
+        args = ([{"role": "system", "content": "JSON music decision"}], decision_schema(), 3.)
+        if failure:
+            with pytest.raises(ProviderFailure, match=f"^{failure}$"):
+                adapter.complete(*args)
+        else:
+            reply = adapter.complete(*args)
+            assert json.loads(reply.text) == {"strategy": "FOLLOW"}
+            assert reply.model == "served-model" and reply.usage["total_tokens"] == 13
+    assert len(calls) == (1 if failure else 2)
+    assert calls[0] == calls[-1]
+
+
 def test_provider_error_body_with_secret_is_not_logged_or_retried():
     openai = pytest.importorskip("openai")
     httpx = pytest.importorskip("httpx")
