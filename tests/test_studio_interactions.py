@@ -368,6 +368,29 @@ def test_groove_preservation_keeps_drum_texture_while_compiling_requested_bass()
     assert [n for n in before if n.instrument == "bass"] != [n for n in after if n.instrument == "bass"]
 
 
+def test_unsupported_effect_does_not_schedule_texture_for_muted_keys():
+    from jammate.contracts.adapters import from_text
+    from jammate.interaction import Layer
+    from jammate.orchestration.decision_gate import should_execute
+    from jammate.orchestration.plans import make_plan, preserve_part_textures
+    from jammate.state import JamState
+
+    state = JamState(layers=(Layer("drums"), Layer("bass"), Layer("keys", active=False), Layer("lead")))
+    event = from_text("给吉他加点混响", session_id=state.session_id)
+    effect = "当前混音无法独立给吉他加混响。"
+    params = {"drums": "default", "bass": "default", "keys": "arpeggio", "scale": "default"}
+    actions = [{"action": "SET_TEXTURE", "scope": "band", "strength": .5, "parameters": params}]
+    proposed = make_plan(state, (event,), "effect", "FOLLOW", actions, [], {}, 4, "改键盘织体。", [effect])
+    plan = preserve_part_textures(proposed, state)
+    assert not plan.actions
+    assert plan.to_dict()["unresolved"] == [effect]
+    assert not should_execute(state, plan)
+
+    actions.append({"action": "ADD_LAYER", "scope": "keys", "strength": .5, "parameters": {}})
+    proposed = make_plan(state, (event,), "join", "FOLLOW", actions, [], {}, 4, "恢复键盘。", [])
+    assert preserve_part_textures(proposed, state).actions[0]["parameters"]["keys"] == "arpeggio"
+
+
 def test_playing_drum_only_jam_accepts_bossa_melody_without_requesting_a_key():
     with closing(BrowserJamService()) as service:
         opening = service.dispatch("start", {

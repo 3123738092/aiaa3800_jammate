@@ -1,4 +1,6 @@
 """Bind trusted runtime metadata to a planner's musical decision."""
+from dataclasses import asdict
+
 from jammate.contracts import BandPlan
 
 
@@ -12,16 +14,28 @@ def make_plan(state, events, plan_id, strategy, actions, preserve, transport, ba
 
 
 def preserve_part_textures(plan, state):
-    """Apply the independent texture settings only to the parts open for editing."""
+    """Apply texture edits only to sounding parts or parts joining this turn."""
+    if not any(action["action"] == "SET_TEXTURE" for action in plan.actions):
+        return plan
     data = plan.to_dict()
     preserve = set(data["preserve"])
-    protected = {name: getattr(state.texture, name)
-                 for name in ("drums", "bass", "keys") if f"layer:{name}" in preserve}
+    joining = {action["scope"] for action in data["actions"] if action["action"] == "ADD_LAYER"}
+    texture = asdict(state.texture)
+    protected = {layer.name: texture[layer.name] for layer in state.layers
+                 if layer.name in texture and (f"layer:{layer.name}" in preserve
+                                               or (not layer.active and layer.name not in joining))}
     if "groove" in preserve:
         protected["drums"] = state.texture.drums
-    changed = False
+    actions = []
     for action in data["actions"]:
         if action["action"] == "SET_TEXTURE":
-            changed |= any(action["parameters"].get(part) != value for part, value in protected.items())
             action["parameters"].update(protected)
-    return BandPlan.from_dict(data) if changed else plan
+            if action["parameters"] == texture:
+                continue
+        actions.append(action)
+    data["actions"] = actions
+    if (not any(action["action"] != "PRESERVE" for action in actions)
+            and len(actions) < len(plan.actions) and not data["unresolved"] and not data["transport"]
+            and "allow_initiative" not in data and "style" not in data):
+        data["unresolved"] = ["这次织体调整没有作用到正在演奏的声部，当前演奏保持不变。"]
+    return BandPlan.from_dict(data)
