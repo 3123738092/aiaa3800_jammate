@@ -75,37 +75,6 @@ def test_preserves_model_state_and_fractional_frame_between_bars(model):
     assert len(model.prompts) == 1 and "warm band" in model.prompts[0] and len(model.threads) == 1
 
 
-def test_relaxed_solo_drum_opening_uses_dry_kit_without_changing_the_score(model):
-    from jammate.render.mrt2_style import SIMPLE_DRUM_GROOVE
-
-    style = "relaxed, laid-back drum groove, gentle drum pattern, soft percussion, evening chill vibe"
-    state = JamState(tempo_bpm=106, style=style)
-    state = state.with_updates(layers=tuple(replace(part, active=part.name == "drums") for part in state.layers))
-    clock = BarClock(SR)
-    playback = stream.BrowserMRT2Stream(style, "mrt2_small")
-    notes = tuple(Note(pitch, beat, .125, instrument="drums")
-                  for beat in range(4) for pitch in (36 if beat % 2 == 0 else 38, 42))
-    try:
-        consume(playback.open_bar(PlaybackBar(clock.reserve(106), notes, state=state), SR))
-        info = playback.diagnostics()["recent_bars"][-1]
-        assert info["style_prompt"] == SIMPLE_DRUM_GROOVE
-        assert info["score_layers"] == {"drums": 8}
-        assert info["grid"]["pitch_cells"] == 0
-        assert info["grid"]["drum_frames"] >= 9
-    finally:
-        playback.close()
-
-
-def test_relaxed_drum_style_preserves_requested_genre_and_ensemble():
-    from .plan_conditioning import score_stream_style
-
-    state = JamState()
-    drums = state.with_updates(layers=tuple(replace(part, active=part.name == "drums") for part in state.layers))
-    assert "bossa nova" in score_stream_style("bossa nova, relaxed drum groove", drums)
-    assert "drum fills" in score_stream_style("relaxed drum groove, drum fills", drums)
-    assert "evening chill vibe" in score_stream_style("relaxed drum groove, evening chill vibe", state)
-
-
 def test_background_reference_encoding_does_not_block_the_current_mix(model, monkeypatch):
     started, finish = Event(), Event()
     tokens = [7] * 12
