@@ -19,6 +19,12 @@ _PART_WORDS = {
     "lead": r"\b(?:lead|melody|melodic|harmony)\b",
 }
 _DRUM_OPENING_STYLES = {"", "solo drum groove", "drum groove", "clean drum beat, clear percussion, tight production"}
+_RELAXED_DRUM_CUE = re.compile(
+    r"(?:(?:relaxed|laid[- ]back|gentle|soft|simple|sparse|steady|light)"
+    r"(?: drum(?:s| (?:groove|beat|pattern|kit))?| percussion)?"
+    r"|(?:evening |late[- ]night )?chill (?:mood|vibe))",
+    re.I,
+)
 
 def part_name(scope):
     program = gm_program(scope)
@@ -64,6 +70,10 @@ def score_stream_style(style, state, *, lead_voice=None, guitar_riff=False, lead
         if [part.name for part in active] == ["drums"]:
             return style
         style = None
+    if style and [part.name for part in active] == ["drums"] and all(
+        _RELAXED_DRUM_CUE.fullmatch(cue.strip()) for cue in re.split(r"[,;]", style)
+    ):
+        return SIMPLE_DRUM_GROOVE
     if (style or "").strip().casefold() in {"", "solo drum groove", "drum groove"}:
         players = {part.name: part for part in active}
         if guitar_riff:
