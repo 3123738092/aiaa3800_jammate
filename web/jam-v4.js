@@ -122,7 +122,8 @@ function renderConnection() {
   $('backend-agent').textContent = !ready ? '未连接' : profile.agent === 'llm' ? '大模型 Agent' : '本地规则';
   $('backend-arranger').textContent = !ready ? '未连接' : profile.arranger === 'llm_all' ? '大模型编排' : '本地规则';
   $('backend-renderer').textContent = !ready ? '未连接' : profile.renderer === 'mrt2_stream'
-    ? 'MRT2 流式伴奏' : profile.renderer === null ? 'MRT2 流式不可用' : '本地合成器';
+    ? (service?.sampled_drum_kit ? '纯鼓 MIDI · 乐队 MRT2' : 'MRT2 流式伴奏')
+    : profile.renderer === null ? 'MRT2 流式不可用' : '本地合成器';
   $('backend-stop').disabled = !live?.id;
   const choices = service?.llm_backends ?? [];
   const selector = $('llm-backend');

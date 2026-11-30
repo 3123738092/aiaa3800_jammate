@@ -197,6 +197,7 @@ class BrowserJam:
             settings = selection.get("settings", {}) if selection else {}
             self.mrt2_stream = BrowserMRT2Stream(style, os.environ.get("JAMMATE_MRT2_MODEL", "mrt2_small"),
                                                 direct=self.direct_mrt2,
+                                                drum_kit=soundfont,
                                                 lead_voice=selection.get("solo_voice") if selection else None,
                                                 tempo=settings.get("tempo_source") in {"manual", "text", "claps", "drum_pads"},
                                                 key=settings.get("key_source") in {"manual", "text"})
@@ -320,7 +321,11 @@ class BrowserJam:
             from mrt2_demo.inference import SAMPLE_RATE
 
             output = {"renderer": self.renderer, "format": "PCM16", "sample_rate": SAMPLE_RATE, "channels": 2,
-                      "sample_frames": packet["pcm_frames"], "model": self.mrt2_stream.model}
+                      "sample_frames": packet["pcm_frames"]}
+            if self.mrt2_stream.uses_sampled_drums(bar):
+                output["audio_engine"] = "fluidsynth"
+            else:
+                output["model"] = self.mrt2_stream.model
         else:
             beat_count = bar.state.beats_per_bar if bar.state else BEATS_PER_BAR
             local_notes = tuple(note.shifted(-timing.bar_index * beat_count) for note in bar.notes)
@@ -1365,6 +1370,7 @@ class BrowserJamService:
                     "mrt2_flac": stream_ready and sf.check_format("FLAC", "PCM_16"),
                     "mrt2_opus": stream_ready and sf.check_format("OGG", "OPUS"),
                     "mrt2_parallel": stream_ready,
+                    "sampled_drum_kit": stream_ready and self.soundfont is not None,
                     "mrt2_stream": stream_ready, "mrt2_direct": stream_ready}
         if operation == "studio-classify":
             bpm = body.get("bpm", 100)

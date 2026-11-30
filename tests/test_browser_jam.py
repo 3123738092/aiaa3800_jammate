@@ -317,7 +317,9 @@ def test_mrt2_solo_drum_opening_uses_a_simple_backbeat_unless_the_user_supplies_
 
 
 def test_mrt2_disco_opening_schedules_four_on_the_floor(monkeypatch):
+    from dataclasses import replace
     from jammate.generate.patterns import CLOSED_HAT, KICK, SNARE
+    from jammate.orchestration.offline import prepare_bar
     from mrt2_demo.plan_conditioning import score_stream_style
 
     monkeypatch.setattr(BrowserJamService, "mrt2_stream_available", staticmethod(lambda: True))
@@ -335,6 +337,12 @@ def test_mrt2_disco_opening_schedules_four_on_the_floor(monkeypatch):
         assert [note["start"] for note in score if note["pitch"] == CLOSED_HAT] == [.5, 1.5, 2.5, 3.5]
         state = jam.manager.state
         assert "disco" in score_stream_style(state.style, state)
+        band = state.with_updates(layers=tuple(replace(part, active=True) if part.name == "bass" else part
+                                               for part in state.layers))
+        assert band.key is None
+        notes = prepare_bar(band, 0)
+        assert [note for note in notes if note.instrument == "drums"] == list(prepare_bar(state, 0))
+        assert [note.start for note in notes if note.instrument == "bass"] == [0, 1]
     finally:
         service.close()
 

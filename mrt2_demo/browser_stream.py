@@ -63,11 +63,13 @@ def _bridge_start(block, previous_sample):
 class BrowserMRT2Stream:
     """Own the model context and fractional frame tail for one listening session."""
 
-    def __init__(self, prompt, model, *, direct=False, tempo=False, key=False, lead_voice=None):
+    def __init__(self, prompt, model, *, direct=False, tempo=False, key=False, lead_voice=None, drum_kit=None):
         self.prompt, self.model = english_style(prompt) if prompt else "", model
         self.direct = direct
         self.explicit_tempo, self.explicit_key = tempo, key
         self.lead_voice = lead_voice
+        self.drum_kit = drum_kit
+        self._sampled_drums_active = False
         self._encoded_prompt = None
         self._engine = self._style = self._state = None
         self._tail = b""
@@ -204,7 +206,41 @@ class BrowserMRT2Stream:
             self._rendering.notify_all()
             self._rendering.release()
 
+    def uses_sampled_drums(self, bar):
+        return (self.drum_kit is not None and not self.direct and bar.state is not None and bar.state.playing
+                and {layer.name for layer in bar.state.layers if layer.active and layer.level > 0
+                     and layer.density > 0} == {"drums"}
+                and {note.instrument for note in bar.notes} == {"drums"})
+
+    def _sampled_drum_bar(self, bar, samples):
+        started = monotonic()
+        timing = bar.timing
+        origin = timing.bar_index * bar.state.beats_per_bar
+        notes = tuple(note.shifted(-origin) for note in bar.notes)
+        audio = self.drum_kit.render_drums(notes, timing.tempo_bpm, SAMPLE_RATE, frames=samples)
+        mono = (np.clip(audio, -1., 32767 / 32768) * 32768).astype("<i2")
+        raw = np.repeat(mono, CHANNELS).tobytes()
+        if not self._sampled_drums_active and self._last_sample is not None:
+            raw = _bridge_start(raw, self._last_sample)
+        self._sampled_drums_active = True
+        self._last_sample = raw[-SAMPLE_BYTES:]
+        self._tail = b""
+        self._held_pitches.clear()
+        self._previous_score = self._backing = None
+        self._guitar_riff = self._short_reply = False
+        if self._state is not None:
+            _mlx_worker.submit(self._reset_model_state).result()
+        with self._report_lock:
+            self._reports.append({"bar": timing.bar_index, "plan_id": bar.plan.plan_id if bar.plan else None,
+                                  "conditioning": "sampled_drum_kit", "audio_engine": "fluidsynth",
+                                  "score_layers": {"drums": len(notes)}, "sample_frames": samples,
+                                  "generation_wall_ms": round((monotonic() - started) * 1000, 3)})
+        return raw
+
     def _audio_chunks(self, bar, samples, reference):
+        if reference is None and self.uses_sampled_drums(bar):
+            yield self._sampled_drum_bar(bar, samples)
+            return
         focus = guitar_focus(bar) if not self.direct and reference is None else None
         with closing(self._chunks(bar, samples, reference)) as chunks:
             if focus is None:
@@ -217,6 +253,7 @@ class BrowserMRT2Stream:
 
     def _chunks(self, bar, samples, reference):
         received = monotonic()
+        leaving_sampled_drums, self._sampled_drums_active = self._sampled_drums_active, False
         if self.direct:
             if bar.plan is not None:
                 self.explicit_tempo |= "tempo_bpm" in bar.plan.to_dict()["transport"]
@@ -308,7 +345,7 @@ class BrowserMRT2Stream:
                 block = _mlx_worker.submit(self._render, conditioning).result()
                 if block is None:
                     return
-                if restored and frame == 0 and boundary_sample is not None:
+                if (restored or leaving_sampled_drums) and frame == 0 and boundary_sample is not None:
                     block = _bridge_start(block, boundary_sample)
                 elapsed_frames.append(monotonic() - frame_start)
                 if report["first_model_pcm_ms"] is None:

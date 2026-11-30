@@ -57,6 +57,39 @@ def consume(context):
     return np.frombuffer(pcm, dtype="<i2").reshape(-1, 2)
 
 
+def test_sampled_drums_keep_the_score_and_mrt2_returns_for_an_ensemble(model):
+    received = []
+
+    def render_drums(notes, bpm, sr, *, frames):
+        received.append((notes, bpm, sr, frames))
+        return np.full(frames, .125, dtype=np.float32)
+
+    state = JamState(tempo_bpm=96)
+    drums = state.with_updates(layers=tuple(replace(layer, active=layer.name == "drums") for layer in state.layers))
+    band = drums.with_updates(layers=tuple(replace(layer, active=layer.name in {"drums", "bass"}) for layer in state.layers))
+    clock = BarClock(SR)
+    playback = stream.BrowserMRT2Stream("drum groove", "mrt2_small",
+                                       drum_kit=SimpleNamespace(render_drums=render_drums))
+    score = (Note(36, 0, .125, 90, "drums"), Note(42, .5, .125, 55, "drums"),
+             Note(38, 1, .125, 80, "drums"))
+    try:
+        for index in range(2):
+            solo = PlaybackBar(clock.reserve(96), tuple(note.shifted(index * 4) for note in score), state=drums)
+            pcm = consume(playback.open_bar(solo, SR, replayable=True))
+            assert np.all(pcm == 4096) and not model.frames
+        np.testing.assert_array_equal(consume(playback.open_bar(solo, SR, replayable=True)), pcm)
+        assert received == [(score, 96, SAMPLE_RATE, 120000)] * 2
+        ensemble = PlaybackBar(clock.reserve(96), (Note(36, 8, .125, instrument="drums"),
+                                                   Note(48, 8, .5, instrument="bass")), state=band)
+        consume(playback.open_bar(ensemble, SR, replayable=True))
+        reports = playback.diagnostics()["recent_bars"]
+        assert [row["conditioning"] for row in reports] == ["sampled_drum_kit", "sampled_drum_kit", "text_pitch_drum"]
+        assert model.frames[0][0][PITCH_KEY][48] == 2
+        assert model.frames[0][0][DRUM_KEY] == [1] and model.frames[0][1] is None
+    finally:
+        playback.close()
+
+
 def test_preserves_model_state_and_fractional_frame_between_bars(model):
     clock = BarClock(SR)
     state = JamState(tempo_bpm=96)

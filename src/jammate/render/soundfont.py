@@ -107,6 +107,10 @@ class SoundFontRenderer:
             raise ValueError("请选择当前 SoundFont 里可用的键盘和贝斯音色。")
         return dict(programs)
 
+    def render_drums(self, notes, bpm, sample_rate, *, frames):
+        audio = self._stem(notes, bpm, sample_rate, frames)
+        return np.pad(audio, (0, frames - len(audio))) if len(audio) < frames else audio
+
     def render_all(self, notes, bpm, sample_rate, *, total_s, profile="electric", timbres=None):
         frames = round(total_s * sample_rate)
         if not notes:

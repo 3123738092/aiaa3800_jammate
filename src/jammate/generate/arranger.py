@@ -7,7 +7,7 @@ from dataclasses import replace
 
 from jammate.generate.harmony import harmony_cycle, triad
 from jammate.generate.motif_backing import follow_motif
-from jammate.generate.patterns import added_instrument_bar, bass_bar, comp_bar, drum_bar
+from jammate.generate.patterns import BASS_LOW, KICK, added_instrument_bar, bass_bar, comp_bar, drum_bar
 from jammate.generate.performance import perform_backing
 from jammate.generate.rhythm import rhythm_parts, rhythmic_hits
 from jammate.generate.texture import apply_texture
@@ -50,6 +50,16 @@ def arrange_bar(state: JamState, bar_index: int, lead: tuple[Note, ...] = ()) ->
     phrase_pos = bar_index % PHRASE_BARS
     if state.rhythm is not None:
         backing = rhythm_parts(chord, state.rhythm, state.rhythm_mode, state.energy, bar_index)
+        if chord is None and state.key is None and state.layer("drums").active and state.layer("bass").active:
+            kicks = [note.start for note in backing if note.pitch == KICK and note.instrument == "drums"]
+            if kicks:
+                # Give an explicitly enabled bass a pulse without assigning a key to the drum groove.
+                start = kicks[0]
+                bass_beats = [start]
+                if (second := next((beat for beat in kicks if beat - start >= 1.), None)) is not None:
+                    bass_beats.append(second)
+                backing += tuple(Note(BASS_LOW, beat, min(.75, state.beats_per_bar - beat), 85, "bass")
+                                 for beat in bass_beats)
     else:
         backing = drum_bar(state.energy, phrase_pos)
         if chord is not None:
