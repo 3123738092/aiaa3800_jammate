@@ -28,6 +28,7 @@ from jammate.contracts import BandPlan, InputEvent, PlanError
 from jammate.contracts.adapters import from_humming, from_rhythm, from_system, from_text
 from jammate.generate.arranger import chord_for_bar
 from jammate.generate.harmony import harmony_cycle
+from jammate.generate.patterns import CLOSED_HAT, KICK, SNARE
 from jammate.instruments import gm_program
 from jammate.music import BEATS_PER_BAR
 from jammate.orchestration.agent import SCOPES, RuleAgent, _clauses
@@ -1468,12 +1469,25 @@ class BrowserJamService:
                     and [part.name for part in state.layers if part.active] == ["drums"]
                     and not re.search(r"(?:鼓手|鼓组|鼓)独奏|(?<!不要)(?<!不用)(?<!别)加花|\b(?:solo|fills?)\b",
                                       opening.get("text", ""), re.I)):
-                onsets = tuple(float(beat) for beat in range(state.beats_per_bar))
-                accents = tuple(1. if beat % 2 == 0 else .72 for beat in range(state.beats_per_bar))
-                context = RhythmContext(state.tempo_bpm, onsets, accents, beats_per_bar=state.beats_per_bar)
+                text = opening.get("text", "")
+                disco = (state.beats_per_bar == 4 and re.search(r"动次打次|四踩|four[- ]on[- ]the[- ]floor", text, re.I)
+                         and re.search(r"(?<![a-z])disco(?![a-z])|迪斯科", text, re.I))
+                if disco:
+                    kicks = ((KICK,), (KICK, SNARE)) * 2
+                    drum_hits = tuple(hit for kick in kicks for hit in (kick, (CLOSED_HAT,)))
+                    onsets = tuple(step / 2 for step in range(8))
+                    context = RhythmContext(state.tempo_bpm, onsets, (1., .58) * 4, drum_pitches=drum_hits)
+                    source = "requested_disco_groove"
+                    selection["style_hint"] = ("disco drum kit, four-on-the-floor kick, snare backbeat, "
+                                               "closed hi-hat on offbeats, steady repeating groove")
+                else:
+                    onsets = tuple(float(beat) for beat in range(state.beats_per_bar))
+                    accents = tuple(1. if beat % 2 == 0 else .72 for beat in range(state.beats_per_bar))
+                    context = RhythmContext(state.tempo_bpm, onsets, accents, beats_per_bar=state.beats_per_bar)
+                    source = "simple_drum_groove"
+                    selection["style_hint"] = SIMPLE_DRUM_GROOVE
                 state = state.with_updates(rhythm=context)
-                selection["settings"].update(rhythm_source="simple_drum_groove", rhythm_beats_zero_based=list(onsets))
-                selection["style_hint"] = SIMPLE_DRUM_GROOVE
+                selection["settings"].update(rhythm_source=source, rhythm_beats_zero_based=list(onsets))
             elif (meter == "6/8" and state.layer("drums").active and opening.get("rhythm") is None
                     and not text_settings(next((event for event in events if event.event_type == "speech"), None))[2]):
                 context = RhythmContext(state.tempo_bpm, tuple(step / 3 for step in range(6)),

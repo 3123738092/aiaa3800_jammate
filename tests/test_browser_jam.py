@@ -316,6 +316,29 @@ def test_mrt2_solo_drum_opening_uses_a_simple_backbeat_unless_the_user_supplies_
         service.close()
 
 
+def test_mrt2_disco_opening_schedules_four_on_the_floor(monkeypatch):
+    from jammate.generate.patterns import CLOSED_HAT, KICK, SNARE
+    from mrt2_demo.plan_conditioning import score_stream_style
+
+    monkeypatch.setattr(BrowserJamService, "mrt2_stream_available", staticmethod(lambda: True))
+    service = BrowserJamService()
+    try:
+        view = service.dispatch("start", {
+            "opening_mode": "warm", "renderer": "mrt2_stream", "bpm": 96,
+            "opening": {"text": "先来一个4/4拍的鼓点 动次打次 disco的感觉"},
+        })
+        jam = service.sessions[view["session"]]
+        score = jam.debug()["queued"]["notes"]
+        assert {note["instrument"] for note in score} == {"drums"}
+        assert [note["start"] for note in score if note["pitch"] == KICK] == [0, 1, 2, 3]
+        assert [note["start"] for note in score if note["pitch"] == SNARE] == [1, 3]
+        assert [note["start"] for note in score if note["pitch"] == CLOSED_HAT] == [.5, 1.5, 2.5, 3.5]
+        state = jam.manager.state
+        assert "disco" in score_stream_style(state.style, state)
+    finally:
+        service.close()
+
+
 def test_mrt2_live_turns_commit_key_and_publish_only_the_current_audio(monkeypatch):
     from jammate.contracts.adapters import from_text
     from jammate.music import Key
