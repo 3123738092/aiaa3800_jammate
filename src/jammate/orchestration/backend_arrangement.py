@@ -261,6 +261,10 @@ class LLMBackendArranger:
                 notes.append(Note(pitch, origin + start, length, int(item["velocity"]), name))
             if {n.instrument for n in notes} != instruments:
                 raise PlanError("arrangement omitted a writable instrument")
+            if entries := context.get("first_bar_instruments"):
+                first_bar = {note.instrument for note in notes if note.start < origin + context["beats_per_bar"]}
+                if missing := set(entries) - first_bar:
+                    raise PlanError(f"New layers must enter in the first bar: {', '.join(sorted(missing))}")
             return tuple(notes)
 
         return self._request(events, state, plan, target, schema, prompt,
@@ -333,7 +337,7 @@ def writable_layers(target, plan):
 
 
 def prepare_scoped_score(state, plan, events, arranger, *, seed=3800, request_notes=None, reference=None,
-                         score_cache=None, allow_unkeyed=False):
+                         score_cache=None, allow_unkeyed=False, immediate_entrance=False):
     """Compile model-written parts alongside protected host material."""
     from .offline import apply_layer_settings, performance_state_for_bar, prepare_plan
 
@@ -357,6 +361,11 @@ def prepare_scoped_score(state, plan, events, arranger, *, seed=3800, request_no
                "scale_pitch_classes": list(target.key.scale_pcs) if target.key else list(range(12))}
     if target.key is None:
         context["harmony_policy"] = "Choose pitches for the writable phrase without assigning a session key."
+    if immediate_entrance:
+        added = {action["scope"] for action in actions if action["action"] in {"ADD_LAYER", "INTRODUCE_LAYER"}}
+        if added & mutable:
+            context["first_bar_instruments"] = sorted(added & mutable)
+            context["entry_policy"] = "Each listed new layer must start in the first bar (relative beat 0 up to beats_per_bar). Later bars can leave space."
     if request_notes is None:
         signature = (context, frozenset(mutable), length)
         if score_cache is not None and score_cache.get("signature") == signature:

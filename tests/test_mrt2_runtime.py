@@ -330,18 +330,24 @@ def test_scoped_arrangement_can_add_a_pitched_part_to_unkeyed_drums():
     events = (from_text("加入手指拨弦贝斯", session_id=state.session_id),)
     plan = make_plan(state, events, "entrance", "FOLLOW", [
         {"action": "INTRODUCE_LAYER", "scope": "gm_33", "strength": .5, "parameters": {}}
-    ], ["key", "layer:drums"], {}, 1, "加入贝斯。", [])
+    ], ["key", "layer:drums"], {}, 2, "加入贝斯。", [])
     provider = BackendProvider({"notes": [{"instrument": "gm_33", "pitch": 36, "start": 0,
                                            "duration": .5, "velocity": 85}]},
                                plan_id="entrance", text="加入手指拨弦贝斯")
     arranger = LLMBackendArranger(LLMConfig(api_key="fixture-key"), "fluidsynth", provider=provider)
     with pytest.raises(PlanError, match="configured key"):
         prepare_scoped_score(state, plan, events, arranger)
-    result, _ = prepare_scoped_score(state, plan, events, arranger, allow_unkeyed=True)
+    result, _ = prepare_scoped_score(state, plan, events, arranger, allow_unkeyed=True, immediate_entrance=True)
     assert provider.context["target_key"] is None
     assert provider.context["writable_instruments"] == ["gm_33"]
-    assert tuple(note for note in result.notes if note.instrument == "drums") == prepare_bar(state, 0)
+    assert provider.context["first_bar_instruments"] == ["gm_33"]
+    assert tuple(note for note in result.notes if note.instrument == "drums") == (
+        prepare_bar(state, 0) + prepare_bar(state, 1)
+    )
     assert [note.pitch for note in result.notes if note.instrument == "gm_33"] == [36]
+    provider.output["notes"][0]["start"] = 4
+    with pytest.raises(PlanError, match="New layers must enter in the first bar: gm_33"):
+        prepare_scoped_score(state, plan, events, arranger, allow_unkeyed=True, immediate_entrance=True)
 
 
 @pytest.mark.parametrize("backend", ["synth", "fluidsynth"])

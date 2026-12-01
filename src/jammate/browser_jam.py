@@ -718,7 +718,8 @@ class BrowserJam:
     def prepare_arrangement(self, state, plan, events, arranger, *, score_cache=None):
         if self.renderer in {"synth", "mrt2", *SCOPED_SCORE_RENDERERS}:
             performance, _ = prepare_scoped_score(state, plan, events, arranger, score_cache=score_cache,
-                                                  allow_unkeyed=self.component_renderer is not None)
+                                                  allow_unkeyed=self.component_renderer is not None,
+                                                  immediate_entrance=self.component_renderer is not None)
             return performance
         runtime = create_runtime(".", backend="fluidsynth", fluidsynth=self.soundfont.executable,
                                  soundfont=self.soundfont.soundfont, profile=self.profile,
@@ -1026,8 +1027,9 @@ class BrowserJam:
                 change = bound.prepare(arrange)
                 if self.component_renderer is not None:
                     added = {a["scope"] for a in plan.actions if a["action"] in {"ADD_LAYER", "INTRODUCE_LAYER"}}
-                    if added - {note.instrument for note in change.performance.notes}:
-                        raise PlanError("没有生成新增声部的音符，继续播放当前伴奏。")
+                    first_bar_end = (bound.slot.bar + 1) * change.performance.beats_per_bar
+                    if added - {note.instrument for note in change.performance.notes if note.start < first_bar_end}:
+                        raise PlanError("没有生成新增声部的起拍音符，继续播放当前伴奏。")
                 with self.lock:
                     self.refresh_wait()
                     if not self.is_current(event_id):
