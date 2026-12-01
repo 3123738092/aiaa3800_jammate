@@ -48,6 +48,12 @@ class BandPlan:
                        "SET_TEXTURE": {"scale", "drums", "bass", "keys"}, "FILL": set()}
             if not set(params) <= allowed[action["action"]]:
                 raise PlanError("parameters do not belong to this action")
+            if action["action"] == "FILL" and (
+                action["scope"] != "drums" or data["valid_for_bars"] != 1 or len(data["actions"]) != 1
+                or data["transport"] or "style" in data or reference
+                or {"groove", "layer:drums"}.intersection(data["preserve"])
+            ):
+                raise PlanError("FILL requires one authorized drum bar without other edits")
             if "density" in params and (set(params) != {"density"} or action["scope"] in {"band", "lead", "motif"}):
                 raise PlanError("a density target applies to one accompaniment layer")
             if "articulation" in params:

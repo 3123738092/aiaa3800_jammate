@@ -23,6 +23,9 @@ _DRIVE = re.compile(r"(?:让|把|make )?(?:(?:the )?(?:drums|鼓组?|鼓点)\s*)
                     r"(?:更激进|more aggressive|more driving)(?:一点)?")
 _PUSH = re.compile(r"(?:我说的是|让|把|make )?(?:(?:the )?(?:drums|鼓组?|鼓点)\s*)?"
                    r"(?:更有推进感|有推进感|push the groove forward|more forward momentum)(?:一点)?")
+_FILL_PHRASE = r"(?:再)?(?:稍微)?(?:来|加|打|给)(?:一个|一段|个|点|一点)?(?:短|小)?(?:的)?(?:过门|加花)(?:吧|一下)?"
+_FILL = re.compile(rf"(?:让)?(?:鼓手|鼓组|鼓点|鼓)\s*{_FILL_PHRASE}|(?:add|play) (?:a )?(?:short |quick )?drum fill", re.I)
+_SCOPED_FILL = re.compile(_FILL_PHRASE)
 _REASON = {
     "elastic": "交替缩短贝斯音符的时值，保留原来的音高、起音和声部音量设定。",
     "driving": "在重拍后补上十六分踩镲，保留原有鼓点和速度。",
@@ -57,6 +60,30 @@ def articulation_plan(events, state, plan_id):
                "parameters": {"articulation": mode}}
     return make_plan(state, events, plan_id, "FOLLOW", [command], preserve, {},
                      len(harmony_cycle(state)) or 4, _REASON[mode], [])
+
+
+def wants_drum_fill(events):
+    clauses = speech_clauses(events)
+    if len(clauses) != 1:
+        return False
+    text = clauses[0].strip()
+    return bool(_FILL.fullmatch(text) or
+                (events[0].provenance.get("target") == "drums" and _SCOPED_FILL.fullmatch(text)))
+
+
+def drum_fill_plan(events, state, plan_id):
+    if not wants_drum_fill(events):
+        return None
+    layer = state.layer("drums")
+    if not state.playing or not layer.active or not layer.level or not layer.density:
+        return request_hold(events, state, plan_id, "鼓组需要正在演奏才能加过门。")
+    preserve = ["tempo", "key", "progression", "playing",
+                *(f"layer:{part.name}" for part in state.layers if part.name != "drums")]
+    if state.current_motif_id:
+        preserve.append(f"motif:{state.current_motif_id}")
+    action = {"action": "FILL", "scope": "drums", "strength": .5, "parameters": {}}
+    return make_plan(state, events, plan_id, "FOLLOW", [action], preserve, {}, 1,
+                     "鼓组在这个小节收尾时加一个短过门。", [])
 
 
 def articulate(notes, mode, state, bar):

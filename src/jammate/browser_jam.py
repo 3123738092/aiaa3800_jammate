@@ -44,7 +44,7 @@ from jammate.orchestration.jam_opening import cold_audio_plan, prepare_opening, 
 from jammate.orchestration.mrt2_intent import resolve_style, score_timbre_plan, style_plan
 from jammate.orchestration.key_intent import explicit_key_plan
 from jammate.orchestration.progression_intent import asks_for_new_progression, explicit_progression_plan
-from jammate.orchestration.articulation import articulation_plan
+from jammate.orchestration.articulation import articulation_plan, drum_fill_plan, wants_drum_fill
 from jammate.orchestration.tempo_intent import compile_jev_tempo, explicit_tempo, speech_clauses, tempo_clause
 from jammate.orchestration.llm import LLMAgent, OpenAIProvider, ProviderFailure, validate_plan
 from jammate.orchestration.llm_config import LLMConfig, LLMConfigurationError, studio_providers
@@ -93,7 +93,7 @@ VOICE_SCOPED_REQUEST = re.compile(
 )
 
 
-def voice_command(text, state, *, accept_short=False):
+def voice_command(text, state, *, accept_short=False, accept_fill=False):
     """Dispatch addressed speech and narrowly scoped unaddressed commands."""
     address = VOICE_ADDRESS.match(text)
     # Unpunctuated "乐队鼓少一点" needs the same request evidence as unnamed speech.
@@ -103,7 +103,8 @@ def voice_command(text, state, *, accept_short=False):
         return None
     event = from_text(normalized, session_id=state.session_id, source="speech")
     events = (event,)
-    if (explicit_request(events, state=state) or explicit_tempo(events) or asks_for_instruments(events)
+    if ((accept_fill and wants_drum_fill(events)) or explicit_request(events, state=state)
+            or explicit_tempo(events) or asks_for_instruments(events)
             or explicit_key_plan(events, state, "voice_gate") or asks_for_new_progression(events)
             or explicit_progression_plan(events, state, "voice_gate")):
         return normalized
@@ -513,8 +514,16 @@ class BrowserJam:
                             feedback = row["feedback"]
                             fields = {"status": "applied", "playback": {
                                 "bar": started, "sample": bar.started.start_sample,
-                                "mode": "mrt2_conditioning" if self.mrt2_stream else "rendered_score",
+                                "mode": ("rendered_components" if self.component_renderer is not None else
+                                         "mrt2_conditioning" if self.mrt2_stream else "rendered_score"),
                             }}
+                            if self.component_renderer is not None:
+                                additions = {action["scope"] for action in row["bound_plan"]["actions"]
+                                             if action["action"] in {"ADD_LAYER", "INTRODUCE_LAYER"}}
+                                sounded = [track["timbre"] or track["instrument"] for track in self.playing_output["tracks"]
+                                           if track["score_part"] in additions]
+                                if sounded:
+                                    fields["message"] = f"已听到新增声部「{'、'.join(sounded)}」。"
                             if self.renderer == "mrt2_stream" and not feedback.get("keeps_material"):
                                 fields["message"] = (feedback.get("partial_result")
                                                      or feedback.get("score_change")
@@ -707,8 +716,9 @@ class BrowserJam:
                               preparation_budget_ms=8000 if score_cache else None)
 
     def prepare_arrangement(self, state, plan, events, arranger, *, score_cache=None):
-        if self.renderer in {"synth", "mrt2", "mrt2_stream"}:
-            performance, _ = prepare_scoped_score(state, plan, events, arranger, score_cache=score_cache)
+        if self.renderer in {"synth", "mrt2", *SCOPED_SCORE_RENDERERS}:
+            performance, _ = prepare_scoped_score(state, plan, events, arranger, score_cache=score_cache,
+                                                  allow_unkeyed=self.component_renderer is not None)
             return performance
         runtime = create_runtime(".", backend="fluidsynth", fluidsynth=self.soundfont.executable,
                                  soundfont=self.soundfont.soundfont, profile=self.profile,
@@ -917,6 +927,10 @@ class BrowserJam:
                 route = "local_explicit"
             if plan is None and (bossa := bossa_melody_plan(request)) is not None:
                 plan, route = bossa, "studio_bossa"
+            if plan is None and self.component_renderer is not None:
+                plan = drum_fill_plan(request.events, request.state, f"fill_{uuid4().hex}")
+                if plan is not None:
+                    route = "local_explicit"
             if plan is None and self.renderer == "mrt2_stream":
                 solo_voice = (self.opening.get("solo_voice") if self.opening and self.opening.get("solo_loop")
                               and self.opening.get("solo_plan") else None)
@@ -981,7 +995,8 @@ class BrowserJam:
                     return
                 use_score = (self.arrangement_config is not None and not self.direct_mrt2
                              and not direct
-                             and (target := project(self.manager.state, plan)).key is not None
+                             and ((target := project(self.manager.state, plan)).key is not None
+                                  or self.component_renderer is not None)
                              and (self.renderer in SCOPED_SCORE_RENDERERS or bool(harmony_cycle(target)))
                              and bool(writable_layers(target, plan)))
                 allow_wait = allow_wait or use_score
@@ -1009,6 +1024,10 @@ class BrowserJam:
                 arrange = prepare_conditioning
             for attempt in range(2):
                 change = bound.prepare(arrange)
+                if self.component_renderer is not None:
+                    added = {a["scope"] for a in plan.actions if a["action"] in {"ADD_LAYER", "INTRODUCE_LAYER"}}
+                    if added - {note.instrument for note in change.performance.notes}:
+                        raise PlanError("没有生成新增声部的音符，继续播放当前伴奏。")
                 with self.lock:
                     self.refresh_wait()
                     if not self.is_current(event_id):
@@ -1051,7 +1070,9 @@ class BrowserJam:
                                          timing="when_ready" if bound.slot.bar > self.turn_timing.soft_bar else "prompt")
                     return
         except (PlanError, ProviderFailure, LLMConfigurationError, ValueError, RuntimeError, OSError) as error:
-            message = str(error) if self.direct_mrt2 and "风格" in str(error) else "这一轮没有可执行的计划。"
+            message = (str(error) if (self.direct_mrt2 and "风格" in str(error)) or
+                       (isinstance(error, PlanError) and str(error).startswith("没有生成新增声部"))
+                       else "这一轮没有可执行的计划。")
             if route == "mrt2_audio_reference":
                 message = str(error) if isinstance(error, PlanError) else "录音准备未完成，当前伴奏继续。"
             if "deadline" in str(error):
@@ -1271,7 +1292,8 @@ class BrowserJamService:
         text = text.strip()
         with session.lock:
             session.check_open()
-            command = voice_command(text, session.manager.state, accept_short=mode == "speech") if len(text) <= 500 else None
+            command = voice_command(text, session.manager.state, accept_short=mode == "speech",
+                                    accept_fill=session.component_renderer is not None) if len(text) <= 500 else None
         output = {"command": command, "transcript": text, "recognition": "transcribed"}
         session.record_capture({"stage": "transcribe", "engine": engine, "mode": mode, **output})
         return output

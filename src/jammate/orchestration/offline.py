@@ -14,6 +14,7 @@ import numpy as np
 
 from jammate.contracts.band_plan import BandPlan, PlanError
 from jammate.generate.arranger import arrange_bar, chord_for_bar, place_lead
+from jammate.generate.fills import add_drum_fill
 from jammate.generate.response import (
     answer_motif, bossa_motif, continue_motif, develop_motif_opening, initiate_motif, rephrase_motif, reply_on_grid,
 )
@@ -170,6 +171,8 @@ def prepare_plan(state: JamState, plan: BandPlan, *, seed=3800, opening_answer: 
         for action in data["actions"]:
             if mode := action["parameters"].get("articulation"):
                 notes = articulate(notes, mode, bar_state, bar)
+            if action["action"] == "FILL":
+                notes = add_drum_fill(notes, bar_state, bar, action["strength"])
         # A preserved layer must also keep actual notes/velocities, not just metadata.
         # Explicit start/stop governs audibility globally. Compare preserved
         # arrangements under that same transport control, including a restart.

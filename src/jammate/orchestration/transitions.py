@@ -37,7 +37,10 @@ def project(state: JamState, plan: BandPlan) -> JamState:
     for action in data["actions"]:
         name, scope, strength, params = (action[k] for k in ("action", "scope", "strength", "parameters"))
         if name == "FILL":
-            raise PlanError("offline renderer does not implement FILL")
+            drums = target.layer("drums")
+            if not target.playing or not drums.active or not drums.level or not drums.density:
+                raise PlanError("鼓组需要正在演奏才能加过门。")
+            continue
         if name == "SET_KEY":
             target = target.with_updates(key=Key(int(params["tonic"]), params["mode"]))
             continue

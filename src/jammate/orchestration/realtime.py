@@ -11,6 +11,7 @@ from math import ceil
 
 from jammate.contracts import BandPlan, InputEvent, PlanError
 from jammate.generate.harmony import harmony_cycle
+from jammate.generate.fills import add_drum_fill
 from jammate.interaction import TransportPosition
 from jammate.music import Note
 from jammate.render.clock import BarClock, BarTiming
@@ -66,7 +67,7 @@ class BoundDecision:
 
     def keeps_playing_material(self, *, ignoring_articulation=False) -> bool:
         data = self.plan.to_dict()
-        return (all(action["action"] == "PRESERVE"
+        return (all(action["action"] in {"PRESERVE", "FILL"}
                     or (ignoring_articulation and "articulation" in action["parameters"])
                     for action in data["actions"])
                 and data.get("style", self.state.style) == self.state.style
@@ -74,6 +75,9 @@ class BoundDecision:
 
     def updates_conditioning(self) -> bool:
         return not self.keeps_playing_material() or "audio_reference_event_id" in self.plan.to_dict()
+
+    def fill(self) -> BandPlan | None:
+        return self.plan if any(action["action"] == "FILL" for action in self.plan.actions) else None
 
     def prepare(self, arrange=None) -> PreparedChange:
         """Worker-side note preparation using a frozen snapshot."""
@@ -255,6 +259,10 @@ class RealtimeSession:
             raise PlanError("a plan is already scheduled for this decision")
         if self.sample > decision.slot.enqueue_deadline_sample or decision.slot not in self.schedule_window():
             raise PlanError("enqueue deadline missed")
+        if (fill := decision.fill()) is not None:
+            target = self.preview_bars(decision.slot.bar - self._clock.bar_index + 1)[-1]
+            if add_drum_fill(target.notes, target.state, decision.slot.bar, fill.actions[0]["strength"]) == target.notes:
+                raise PlanError("当前鼓谱已经包含相同的过门。")
         actions = [action for action in decision.plan.actions if action["action"] != "PRESERVE"]
         if (actions and all("articulation" in action["parameters"] for action in actions)
                 and decision.keeps_playing_material(ignoring_articulation=True)):
@@ -376,6 +384,7 @@ class RealtimeSession:
         queued = self._queued
         bars = []
         for _ in range(count):
+            fill = None
             if (queued is not None and queued.decision.slot.bar == clock.bar_index
                     and queued.decision.slot.start_sample == clock.next_sample
                     and self.manager.plan_status(queued.decision.plan.plan_id) == "pending"):
@@ -383,11 +392,12 @@ class RealtimeSession:
                 if not queued.decision.keeps_playing_material():
                     performance = queued.performance
                 parts = self._repeat_after_change(parts, queued, state)
-                if plan is None or queued.decision.updates_conditioning():
+                fill = queued.decision.fill()
+                if fill is None and (plan is None or queued.decision.updates_conditioning()):
                     plan = queued.decision.plan
             clock.beats_per_bar = state.beats_per_bar
             timing = clock.reserve(state.tempo_bpm)
-            bars.append(self._make_bar(timing, state, performance, plan, parts=parts))
+            bars.append(self._make_bar(timing, state, performance, fill or plan, parts=parts))
         return tuple(bars)
 
     @staticmethod
@@ -397,7 +407,7 @@ class RealtimeSession:
         chords = harmony_cycle(state)
         data = change.decision.plan.to_dict()
         rewritten = {action["scope"] for action in data["actions"]
-                     if action["action"] not in {"PRESERVE", "SIMPLIFY"} and not (
+                     if action["action"] not in {"PRESERVE", "SIMPLIFY", "FILL"} and not (
                          action["action"] == "ADJUST_FEEL" and set(action["parameters"]) in ({"level_delta"}, {"density"})
                      )}
         retained = []
@@ -442,6 +452,10 @@ class RealtimeSession:
                              for n in apply_layer_settings(line, relative_state, bar=bar) if gain)
             backing = tuple(n for n in notes if n.instrument != part.name)
             notes = tuple(sorted(backing + line, key=lambda n: (n.start, n.instrument, n.pitch)))
+        if plan is not None and not self.conditioning_only:
+            for action in plan.actions:
+                if action["action"] == "FILL":
+                    notes = add_drum_fill(notes, state, timing.bar_index, action["strength"])
         return PlaybackBar(timing, notes, receipt, plan=plan, state=state)
 
     @staticmethod
@@ -455,6 +469,7 @@ class RealtimeSession:
         self.manager.update_transport(bar=bar, beat=0., next_bar=bar,
                                       completed_previous_bar=self._playing_bar is not None)
         receipt = None
+        fill = None
         queued = self._queued
         if queued is not None and queued.decision.slot.bar == bar:
             self._queued = None
@@ -469,7 +484,8 @@ class RealtimeSession:
                     if not queued.decision.keeps_playing_material():
                         self._active = performance
                     self._repeating_parts = self._repeat_after_change(self._repeating_parts, queued, self.manager.state)
-                    if self._active_plan is None or queued.decision.updates_conditioning():
+                    fill = queued.decision.fill()
+                    if fill is None and (self._active_plan is None or queued.decision.updates_conditioning()):
                         self._active_plan = plan
         state = self.manager.state
         self._clock.beats_per_bar = state.beats_per_bar
@@ -479,7 +495,7 @@ class RealtimeSession:
             self.manager.update_transport(bar=bar, beat=0., next_bar=bar + 1)
         if self._active is not None and bar >= self._active.start_bar + self._active.bars:
             self._active = None
-        return self._make_bar(timing, state, self._active, self._active_plan, receipt, parts=self._repeating_parts)
+        return self._make_bar(timing, state, self._active, fill or self._active_plan, receipt, parts=self._repeating_parts)
 
     def advance_to(self, sample: int) -> tuple[PlaybackBar, ...]:
         """Stand in for the playback driver, reporting bars as they start."""

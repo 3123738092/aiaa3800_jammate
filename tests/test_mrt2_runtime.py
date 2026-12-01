@@ -204,14 +204,16 @@ def test_missing_official_dependency_is_a_recoverable_error(tmp_path, monkeypatc
 
 
 class BackendProvider:
-    def __init__(self, output):
+    def __init__(self, output, *, plan_id="paired_plan", text="鼓更猛一点"):
         self.output = output
+        self.plan_id = plan_id
+        self.text = text
         self.context = None
 
     def complete(self, messages, schema, timeout_s):
         self.context = json.loads(messages[-1]["content"])
-        assert self.context["band_plan"]["plan_id"] == "paired_plan"
-        assert self.context["input_events"][0]["payload"]["text"] == "鼓更猛一点"
+        assert self.context["band_plan"]["plan_id"] == self.plan_id
+        assert self.context["input_events"][0]["payload"]["text"] == self.text
         assert "groups" not in self.context and "performance" not in self.context
         return ModelReply(json.dumps(self.output), "native-arranger-test", {})
 
@@ -315,6 +317,31 @@ def test_compact_score_keeps_full_note_validation_and_inspector_fields():
         provider.output = invalid
         with pytest.raises(PlanError):
             prepare_scoped_score(manager.state, plan, events, arranger)
+
+
+def test_scoped_arrangement_can_add_a_pitched_part_to_unkeyed_drums():
+    from jammate.interaction import Layer
+    from jammate.orchestration.backend_arrangement import LLMBackendArranger, prepare_scoped_score
+    from jammate.orchestration.offline import prepare_bar
+    from jammate.orchestration.plans import make_plan
+
+    state = JamState(session_id="unkeyed", key=None, auto_harmony=False,
+                     layers=tuple(Layer(name, active=name == "drums") for name in ("drums", "bass", "keys", "lead")))
+    events = (from_text("加入手指拨弦贝斯", session_id=state.session_id),)
+    plan = make_plan(state, events, "entrance", "FOLLOW", [
+        {"action": "INTRODUCE_LAYER", "scope": "gm_33", "strength": .5, "parameters": {}}
+    ], ["key", "layer:drums"], {}, 1, "加入贝斯。", [])
+    provider = BackendProvider({"notes": [{"instrument": "gm_33", "pitch": 36, "start": 0,
+                                           "duration": .5, "velocity": 85}]},
+                               plan_id="entrance", text="加入手指拨弦贝斯")
+    arranger = LLMBackendArranger(LLMConfig(api_key="fixture-key"), "fluidsynth", provider=provider)
+    with pytest.raises(PlanError, match="configured key"):
+        prepare_scoped_score(state, plan, events, arranger)
+    result, _ = prepare_scoped_score(state, plan, events, arranger, allow_unkeyed=True)
+    assert provider.context["target_key"] is None
+    assert provider.context["writable_instruments"] == ["gm_33"]
+    assert tuple(note for note in result.notes if note.instrument == "drums") == prepare_bar(state, 0)
+    assert [note.pitch for note in result.notes if note.instrument == "gm_33"] == [36]
 
 
 @pytest.mark.parametrize("backend", ["synth", "fluidsynth"])

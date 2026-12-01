@@ -14,7 +14,7 @@ from jammate.interaction import Layer
 from jammate.music import Key, Note
 from jammate.orchestration.addition_intent import guitar_command_plan
 from jammate.orchestration.agent import RuleAgent
-from jammate.orchestration.articulation import articulation_plan
+from jammate.orchestration.articulation import articulation_plan, drum_fill_plan
 from jammate.orchestration.llm import LLMAgent, ModelReply
 from jammate.orchestration.llm_config import LLMConfig
 from jammate.orchestration.manager import StateManager
@@ -242,6 +242,42 @@ def test_change_solo_timbre_reuses_looped_notes_and_rejects_exact_mixed_gain():
     request = observe(runtime, "把吉他独立音量设到 35%。", "gain")
     plan = score_timbre_plan(request.events, request.state, "gain", solo_voice="gm_30")
     assert plan.to_dict()["unresolved"] and not should_execute(request.state, plan)
+
+
+@pytest.mark.parametrize("meter,count", [(4, 3), (3, 3), (2, 2)])
+def test_drum_fill_only_touches_one_bar_and_keeps_looped_bass(meter, count):
+    initial = JamState(session_id="live-test", beats_per_bar=meter, auto_harmony=False,
+                       layers=(Layer("drums"), Layer("bass", active=False), Layer("keys", active=False),
+                               Layer("lead", active=False)))
+    runtime = RealtimeSession(StateManager(initial), sample_rate=1000)
+    runtime.advance_to(0)
+    request = observe(runtime, "加一条贝斯", "add")
+    plan = make_plan(request.state, request.events, "add", "FOLLOW",
+                     [{"action": "ADD_LAYER", "scope": "bass", "strength": .5, "parameters": {}}],
+                     ["layer:drums", "tempo"], {}, 4, "加贝斯", [])
+    change = prepare(runtime, request, plan)
+    occurrences = tuple(Note(38, meter * bar + .5, .5, 85, "bass")
+                        for bar in range(change.performance.start_bar, change.performance.start_bar + 4))
+    live_notes = tuple(n for n in change.performance.notes if n.instrument != "bass") + occurrences
+    assert runtime.schedule(replace(change, performance=replace(change.performance, notes=live_notes)),
+                            repeat_layers=("bass",))
+    runtime.advance_to(change.decision.slot.start_sample)
+
+    request = observe(runtime, "鼓来个短过门。", "fill")
+    plan = drum_fill_plan(request.events, request.state, "fill")
+    change = prepare(runtime, request, plan)
+    previous = runtime.preview_bars(2)
+    assert runtime.schedule(change)
+    filled, next_bar = runtime.preview_bars(2)
+    assert set(previous[0].notes).issubset(filled.notes)
+    extra = set(filled.notes) - set(previous[0].notes)
+    assert len(extra) == count
+    end = (filled.timing.bar_index + 1) * meter
+    assert all(n.instrument == "drums" and end - 1 < n.start < n.end <= end for n in extra)
+    assert scoped(filled.notes, "bass") == scoped(previous[0].notes, "bass")
+    assert next_bar.notes == previous[1].notes
+    assert runtime.advance_to(filled.timing.start_sample)[0].notes == filled.notes
+    assert runtime.preview_next_bar().notes == previous[1].notes
 
 
 def test_reference_only_performance_then_explicit_one_bar_guitar_reply():

@@ -332,7 +332,8 @@ def writable_layers(target, plan):
     }
 
 
-def prepare_scoped_score(state, plan, events, arranger, *, seed=3800, request_notes=None, reference=None, score_cache=None):
+def prepare_scoped_score(state, plan, events, arranger, *, seed=3800, request_notes=None, reference=None,
+                         score_cache=None, allow_unkeyed=False):
     """Compile model-written parts alongside protected host material."""
     from .offline import apply_layer_settings, performance_state_for_bar, prepare_plan
 
@@ -340,7 +341,7 @@ def prepare_scoped_score(state, plan, events, arranger, *, seed=3800, request_no
     data = plan.to_dict()
     start, bars = data["effective_at"]["bar"], data["valid_for_bars"]
     target = project(state, plan)
-    if start != state.position.next_bar or (target.playing and target.key is None):
+    if start != state.position.next_bar or (target.playing and target.key is None and not allow_unkeyed):
         raise PlanError("arrangement requires the next available bar and a configured key")
     actions = data["actions"]
     mutable = writable_layers(target, plan)
@@ -352,7 +353,10 @@ def prepare_scoped_score(state, plan, events, arranger, *, seed=3800, request_no
     chords = [chord_for_bar(target, start + i) for i in range(bars)]
     context = {"beats_per_bar": bar_length, "chords_by_bar": [chord.name if chord else None for chord in chords],
                "chord_pitch_classes_by_bar": [list(chord.pcs) if chord else [] for chord in chords],
-               "target_key": target.key.name, "scale_pitch_classes": list(target.key.scale_pcs)}
+               "target_key": target.key.name if target.key else None,
+               "scale_pitch_classes": list(target.key.scale_pcs) if target.key else list(range(12))}
+    if target.key is None:
+        context["harmony_policy"] = "Choose pitches for the writable phrase without assigning a session key."
     if request_notes is None:
         signature = (context, frozenset(mutable), length)
         if score_cache is not None and score_cache.get("signature") == signature:
