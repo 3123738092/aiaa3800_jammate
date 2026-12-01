@@ -15,8 +15,11 @@ const traces = new Map();
 let live, preparing, timer, publish, service, previewUrl, previewShown, previewPending, savedTake;
 let loadedRelease, releaseStatus;
 let checkingRelease = false;
-let backendPreference;
-try { backendPreference = localStorage.getItem('jammate-llm-backend'); } catch {}
+const backendPreferences = {};
+for (const name of ['studio', 'components']) {
+  try { backendPreferences[name] = localStorage.getItem(name === 'studio' ? 'jammate-llm-backend'
+    : 'jammate-component-llm-backend'); } catch {}
+}
 let pendingTempo, pendingMeter;
 let lastActivity = performance.now();
 let offer, offeredThisLull = false, requestingOffer = false;
@@ -107,10 +110,17 @@ function saveRequest(id, requestId) {
   if (requests.size > 72) requests.delete(requests.keys().next().value);
 }
 
+function isComponentPlayback() {
+  return new URLSearchParams(location.search).get('arrangement') === 'components';
+}
+
 function studioProfile() {
-  const provider = service?.llm_backends?.find(item => item.id === backendPreference)
-    ?? service?.llm_backends?.find(item => item.id === service.llm_backend_default);
-  const components = new URLSearchParams(location.search).get('arrangement') === 'components';
+  const components = isComponentPlayback();
+  const preference = backendPreferences[components ? 'components' : 'studio'];
+  const defaultBackend = components ? service?.component_llm_default ?? service?.llm_backend_default
+    : service?.llm_backend_default;
+  const provider = service?.llm_backends?.find(item => item.id === preference)
+    ?? service?.llm_backends?.find(item => item.id === defaultBackend);
   return {agent: service?.llm_ready ? 'llm' : 'rule',
     arranger: service?.llm_ready ? 'llm_all' : 'rule',
     llm_backend: provider?.id,
@@ -753,8 +763,10 @@ $('arrangement-mode').onchange = event => {
 
 $('llm-backend').onchange = event => {
   if (live || preparing) return;
-  backendPreference = event.target.value;
-  try { localStorage.setItem('jammate-llm-backend', backendPreference); } catch {}
+  const components = isComponentPlayback();
+  const backend = event.target.value;
+  backendPreferences[components ? 'components' : 'studio'] = backend;
+  try { localStorage.setItem(components ? 'jammate-component-llm-backend' : 'jammate-llm-backend', backend); } catch {}
   renderConnection();
 };
 wavPlayer.volume = volume.band;

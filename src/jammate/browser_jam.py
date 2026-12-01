@@ -1378,6 +1378,7 @@ class BrowserJamService:
             providers = self.studio_providers()
             preferred = os.getenv("JAMMATE_STUDIO_LLM_DEFAULT")
             default_id = preferred if preferred in providers else next(iter(providers), None)
+            component_default = os.getenv("JAMMATE_COMPONENT_LLM_DEFAULT")
             llm_ready = llm is not None or bool(providers)
             catalog = None
             if self.soundfont and self.soundfont.programs:
@@ -1392,6 +1393,7 @@ class BrowserJamService:
                     "studio_requires_stream": bool(os.getenv("JAMMATE_PUBLIC_ORIGIN")),
                     "llm_ready": llm_ready, "llm_model": llm.model if llm else None,
                     "llm_backend_default": default_id,
+                    "component_llm_default": component_default if component_default in providers else default_id,
                     "llm_backends": [{"id": identifier, "label": label, "model": config.model}
                                      for identifier, (label, config) in providers.items()],
                     "local_scoped_opening": True, "voice_wake": speech_ready,

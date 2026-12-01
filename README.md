@@ -26,6 +26,8 @@ python -m venv .venv
 
 可用 `JAMMATE_COMPONENT_BANKS` 指定由实验导出的已听评采样库，多个路径以系统路径分隔符连接。当前实验提供 GM 33 拨弦贝斯库，保存的是纯文字 MRT2 原声中提取的拨弦样本。该库按实时谱面播放，覆盖范围外的单音交给 SoundFont。未配置采样库时，同一个独立渲染器使用 FluidSynth。经典伴奏仍可在会话结束后从设置选回。
 
+可用 `JAMMATE_COMPONENT_LLM_DEFAULT` 为独立声部指定已配置的模型后端。Studio 会记住两种播放模式各自的模型选择。
+
 鼓组演奏时可以说「鼓来个短过门」。Studio 在下个可用小节末尾叠加几下通鼓，保留原鼓点和其他声部，Inspector 记录那一个小节的 `FILL` 生效回执。
 
 ## 试一轮 Jam
