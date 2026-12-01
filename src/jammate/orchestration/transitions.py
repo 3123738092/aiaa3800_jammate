@@ -38,7 +38,9 @@ def project(state: JamState, plan: BandPlan) -> JamState:
         name, scope, strength, params = (action[k] for k in ("action", "scope", "strength", "parameters"))
         if name == "FILL":
             drums = target.layer("drums")
-            if not target.playing or not drums.active or not drums.level or not drums.density:
+            if params.get("fill_every_bars") != 0 and (
+                not target.playing or not drums.active or not drums.level or not drums.density
+            ):
                 raise PlanError("鼓组需要正在演奏才能加过门。")
             continue
         if name == "SET_KEY":

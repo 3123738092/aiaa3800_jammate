@@ -171,7 +171,7 @@ def prepare_plan(state: JamState, plan: BandPlan, *, seed=3800, opening_answer: 
         for action in data["actions"]:
             if mode := action["parameters"].get("articulation"):
                 notes = articulate(notes, mode, bar_state, bar)
-            if action["action"] == "FILL":
+            if action["action"] == "FILL" and not action["parameters"]:
                 notes = add_drum_fill(notes, bar_state, bar, action["strength"])
         # A preserved layer must also keep actual notes/velocities, not just metadata.
         # Explicit start/stop governs audibility globally. Compare preserved

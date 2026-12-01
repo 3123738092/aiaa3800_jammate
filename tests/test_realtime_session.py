@@ -60,6 +60,35 @@ def test_timing_policy_uses_playback_samples():
     assert runtime.schedule_window()[0].bar == 2
 
 
+def test_drum_fill_cadence_waits_for_phrase_boundaries_and_can_be_stopped():
+    runtime = session()
+    baseline = session()
+    runtime.advance_to(0)
+    baseline.advance_to(0)
+
+    def set_cadence(text, event_id):
+        request = observe(runtime, text, event_id)
+        plan = drum_fill_plan(request.events, request.state, event_id)
+        assert runtime.schedule(prepare(runtime, request, plan))
+
+    def check(through, filled):
+        preview = runtime.preview_bars(through - runtime.manager.state.position.bar - 1)
+        bars = runtime.advance_to((through - 1) * 2500)
+        originals = baseline.advance_to((through - 1) * 2500)
+        assert [bar.notes for bar in bars] == [bar.notes for bar in preview]
+        assert {bar.timing.bar_index + 1: bar.drum_fill.every_bars for bar in bars if bar.drum_fill} == filled
+        for bar, original in zip(bars, originals, strict=True):
+            assert set(original.notes).issubset(bar.notes)
+            assert len(bar.notes) == len(original.notes) + (3 if bar.drum_fill else 0)
+
+    set_cadence("每四小节加个过门", "four")
+    check(8, {4: 4, 8: 4})
+    set_cadence("鼓每 8 小节来个短过门。", "eight")
+    check(16, {16: 8})
+    set_cadence("取消鼓过门", "no-fill")
+    check(24, {})
+
+
 @pytest.mark.parametrize("agent", [RuleAgent(), LLMAgent(LLMConfig("test"), provider=object())])
 def test_explicit_key_change_is_applied_on_the_scheduled_downbeat(agent):
     runtime = session()

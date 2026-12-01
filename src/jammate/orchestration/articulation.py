@@ -26,6 +26,12 @@ _PUSH = re.compile(r"(?:我说的是|让|把|make )?(?:(?:the )?(?:drums|鼓组?
 _FILL_PHRASE = r"(?:再)?(?:稍微)?(?:来|加|打|给)(?:一个|一段|个|点|一点)?(?:短|小)?(?:的)?(?:过门|加花)(?:吧|一下)?"
 _FILL = re.compile(rf"(?:让)?(?:鼓手|鼓组|鼓点|鼓)\s*{_FILL_PHRASE}|(?:add|play) (?:a )?(?:short |quick )?drum fill", re.I)
 _SCOPED_FILL = re.compile(_FILL_PHRASE)
+_FILL_CADENCE = re.compile(
+    r"(?:让)?(?:鼓手|鼓组|鼓点|鼓)?\s*每(?:隔)?\s*([48四八])\s*(?:个)?小节\s*"
+    r"(?:来|加|打)(?:一个|一段|一次|个|点)?(?:短|小)?(?:的)?(?:过门|加花)(?:一次|吧)?"
+)
+_FILL_CANCEL = re.compile(r"(?:鼓组?|鼓手)?\s*(?:取消|停掉|停止|别再加|不要再加)(?:鼓组?)?(?:自动|定期|循环)?过门(?:吧)?")
+_FILL_BARS = {"4": 4, "四": 4, "8": 8, "八": 8}
 _REASON = {
     "elastic": "交替缩短贝斯音符的时值，保留原来的音高、起音和声部音量设定。",
     "driving": "在重拍后补上十六分踩镲，保留原有鼓点和速度。",
@@ -62,28 +68,40 @@ def articulation_plan(events, state, plan_id):
                      len(harmony_cycle(state)) or 4, _REASON[mode], [])
 
 
-def wants_drum_fill(events):
+def fill_interval(events):
     clauses = speech_clauses(events)
     if len(clauses) != 1:
-        return False
+        return None
     text = clauses[0].strip()
-    return bool(_FILL.fullmatch(text) or
-                (events[0].provenance.get("target") == "drums" and _SCOPED_FILL.fullmatch(text)))
+    if _FILL_CANCEL.fullmatch(text):
+        return 0
+    if match := _FILL_CADENCE.fullmatch(text):
+        return _FILL_BARS[match[1]]
+    if _FILL.fullmatch(text) or (events[0].provenance.get("target") == "drums" and _SCOPED_FILL.fullmatch(text)):
+        return 1
+    return None
+
+
+def wants_drum_fill(events):
+    return fill_interval(events) is not None
 
 
 def drum_fill_plan(events, state, plan_id):
-    if not wants_drum_fill(events):
+    interval = fill_interval(events)
+    if interval is None:
         return None
     layer = state.layer("drums")
-    if not state.playing or not layer.active or not layer.level or not layer.density:
+    if interval and (not state.playing or not layer.active or not layer.level or not layer.density):
         return request_hold(events, state, plan_id, "鼓组需要正在演奏才能加过门。")
     preserve = ["tempo", "key", "progression", "playing",
                 *(f"layer:{part.name}" for part in state.layers if part.name != "drums")]
     if state.current_motif_id:
         preserve.append(f"motif:{state.current_motif_id}")
-    action = {"action": "FILL", "scope": "drums", "strength": .5, "parameters": {}}
-    return make_plan(state, events, plan_id, "FOLLOW", [action], preserve, {}, 1,
-                     "鼓组在这个小节收尾时加一个短过门。", [])
+    params = {} if interval == 1 else {"fill_every_bars": interval}
+    reason = ("鼓组在这个小节收尾时加一个短过门。" if interval == 1 else
+              f"鼓组每 {interval} 小节收尾时加一次短过门。" if interval else "已取消定期鼓过门。")
+    action = {"action": "FILL", "scope": "drums", "strength": .5, "parameters": params}
+    return make_plan(state, events, plan_id, "FOLLOW", [action], preserve, {}, 1, reason, [])
 
 
 def articulate(notes, mode, state, bar):

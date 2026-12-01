@@ -265,6 +265,7 @@ class BrowserJam:
         offset = bar.timing.bar_index * beat_count
         return {**asdict(bar.timing), "beats": beat_count, "output": output,
                 **({"band_plan": bar.plan.to_dict()} if bar.plan else {}),
+                **({"drum_fill": asdict(bar.drum_fill)} if bar.drum_fill else {}),
                 "notes": [{**asdict(note), "start": note.start - offset} for note in bar.notes]}
 
     def debug(self):

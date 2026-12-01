@@ -45,7 +45,7 @@ class BandPlan:
                        "ADJUST_FEEL": {"rhythm_event_id", "level_delta", "brightness", "density", "articulation"},
                        "INTRODUCE_LAYER": set(), "ADD_LAYER": set(), "REMOVE_LAYER": set(),
                        "SET_KEY": {"tonic", "mode"}, "SET_PROGRESSION": {"chords"},
-                       "SET_TEXTURE": {"scale", "drums", "bass", "keys"}, "FILL": set()}
+                       "SET_TEXTURE": {"scale", "drums", "bass", "keys"}, "FILL": {"fill_every_bars"}}
             if not set(params) <= allowed[action["action"]]:
                 raise PlanError("parameters do not belong to this action")
             if action["action"] == "FILL" and (
