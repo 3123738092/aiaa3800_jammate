@@ -1,11 +1,13 @@
 """Translate Studio recordings and routing data into the shared InputEvent contract."""
 from collections import defaultdict, deque
 from math import isfinite
+import re
 from uuid import uuid4
 
 from jammate.analysis.tempo import tempo_from_onsets
 from jammate.contracts import InputEvent
 from jammate.contracts.adapters import from_humming, from_rhythm, from_text
+from jammate.instruments import INSTRUMENT_ALIASES
 from jammate.music import MAX_TEMPO_BPM, MIN_TEMPO_BPM
 from jammate.orchestration.agent import _clauses
 from jammate.orchestration.meter_intent import METERS
@@ -13,6 +15,9 @@ from jammate.rhythm import PAD_DRUM_PITCHES, RhythmContext
 
 
 STUDIO_TARGETS = {"band", "drums", "keys", "harmony", "bass"}
+INDEPENDENT_NAMES = re.compile("|".join(
+    rf"\b{re.escape(alias)}\b" if alias.isascii() else re.escape(alias)
+    for alias in INSTRUMENT_ALIASES), re.I)
 
 
 def with_studio_target(event, body):
@@ -32,6 +37,10 @@ def studio_text(text, target, *, session_id, source="text"):
     if not isinstance(text, str) or not 0 < len(text.strip()) <= 500:
         raise ValueError("请输入 1–500 字的指令和文字素材。")
     original = text.strip()
+    # Keys is the Studio's melodic input surface. An explicitly named separate
+    # instrument should reach the director without a conflicting keyboard prefix.
+    if target == "keys" and INDEPENDENT_NAMES.search(original):
+        target = "band"
     scopes = {scope for _, scope, _, _ in _clauses(original)} - {"band"}
     part = {"drums": "鼓", "keys": "键盘", "bass": "贝斯"}.get(target)
     if part and scopes and scopes != {target}:

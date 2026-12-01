@@ -61,6 +61,7 @@ from jammate.render.components import ComponentRenderer, InstrumentSamples
 from jammate.render.midi_out import midi_program
 from jammate.render.synth import SR, TAIL_S, render
 from jammate.render.mrt2 import FRAME_RATE, generate_isolated
+from jammate.render.component_phrases import prepare_phrases
 from jammate.render.mrt2_style import SIMPLE_DRUM_GROOVE
 from jammate.render.soundfont import SoundFontRenderer
 from jammate.render.runtime import create_runtime
@@ -91,6 +92,10 @@ VOICE_SCOPED_REQUEST = re.compile(
     rf"|(?:加入|加上|添加|加)\s*(?:一[把支个件架])?\s*(?:{VOICE_PARTS}|(?:中音|次中音|高音)?萨克斯)(?:进来)?",
     re.I,
 )
+
+
+def component_mrt2_enabled():
+    return os.getenv("JAMMATE_COMPONENT_MRT2", "1") == "1" and os.getenv("JAMMATE_MRT2_ENGINE") == "mlx"
 
 
 def voice_command(text, state, *, accept_short=False, accept_fill=False):
@@ -234,6 +239,8 @@ class BrowserJam:
         self.make_agent, self.workers = make_agent, workers
         self.soundfont = soundfont
         self.component_renderer = component_renderer if renderer == "components" else None
+        self.component_phrases = {}
+        self.component_mrt2 = self.component_renderer is not None and component_mrt2_enabled()
         self.timbres = self.next_timbres = self.reserved_timbres = self.timbres_applied_at = None
         if renderer in {"fluidsynth", "components"}:
             self.timbres = soundfont.profile_timbres(profile) if timbres is None else soundfont.validate_timbres(timbres)
@@ -275,6 +282,7 @@ class BrowserJam:
             current, queued = self.playing, self.reserved
             current_output, queued_output = self.playing_output, self.reserved_output
             timbres, sample = self.timbre_status(), self.runtime.sample
+            asset_status = {role: phrase.status() for role, phrase in self.component_phrases.items()}
             opening_preview = self.opening_preview
             captures = list(reversed(self.debug_captures))
             turns = [dict(row) for row in reversed(self.debug_turns.values())]
@@ -295,6 +303,7 @@ class BrowserJam:
             "progression_start_bar": state.progression_start_bar,
             "current": self.inspect_bar(current, current_output), "queued": self.inspect_bar(queued, queued_output),
             "turns": turns, "captures": captures, "renderer": self.renderer, "timbres": timbres, "sample": sample,
+            "component_assets": asset_status,
             "mrt2_stream": self.mrt2_stream.diagnostics() if self.mrt2_stream else None,
             "runtime": self.manager.diagnostics(),
             "opening": {**self.opening, "mrt2_preview": opening_preview} if self.opening else None,
@@ -344,8 +353,11 @@ class BrowserJam:
             wave = io.BytesIO()
             tracks = []
             if self.component_renderer is not None:
+                if self.component_mrt2 and bar.state.playing:
+                    self.prepare_component_bar(bar, timbres)
                 audio, tracks = self.component_renderer.render(
-                    bar.notes, local_notes, timing.tempo_bpm, SR, duration + TAIL_S, timbres)
+                    bar.notes, local_notes, timing.tempo_bpm, SR, duration + TAIL_S, timbres,
+                    phrases=self.component_phrases, bar=timing.bar_index)
             elif self.renderer == "fluidsynth":
                 audio = self.soundfont.render_all(local_notes, timing.tempo_bpm, SR, total_s=duration + TAIL_S,
                                                   timbres=timbres)
@@ -367,6 +379,28 @@ class BrowserJam:
             output = {"renderer": self.renderer, "format": "WAV PCM16", "sample_rate": SR,
                       "channels": audio.shape[1] if audio.ndim == 2 else 1, "sample_frames": len(audio), "tracks": tracks}
         self.reserved, self.reserved_timbres, self.packet, self.reserved_output = bar, timbres, packet, output
+
+    def prepare_component_bar(self, bar, timbres):
+        index = bar.timing.bar_index
+        if index == 0:
+            scopes = {note.instrument for note in bar.notes}
+        elif bar.plan and bar.plan.to_dict()["effective_at"]["bar"] == index:
+            scopes = set()
+            for action in bar.plan.actions:
+                if action["action"] in {"REMOVE_LAYER", "ADD_LAYER", "INTRODUCE_LAYER"}:
+                    scope = action["scope"]
+                    if old := self.component_phrases.pop(scope, None):
+                        old.future.cancel()
+                    if action["action"] != "REMOVE_LAYER":
+                        scopes.add(scope)
+        else:
+            return
+        if scopes:
+            count = min(4, len(harmony_cycle(bar.state)) or 2)
+            preview = self.runtime.preview_bars(count)
+            self.component_phrases.update(prepare_phrases(
+                preview, scopes, timbres, self.preview_workers, os.getenv("JAMMATE_MRT2_MODEL", "mrt2_small"),
+                lambda: self.closed))
 
     def packet_for(self, bar):
         timing = bar.timing
@@ -1122,6 +1156,8 @@ class BrowserJam:
                 self.opening_preview_future.cancel()
             if self.preview_future is not None:
                 self.preview_future.cancel()
+            for phrase in self.component_phrases.values():
+                phrase.future.cancel()
 
 
 class BrowserJamService:
@@ -1134,7 +1170,10 @@ class BrowserJamService:
         self.soundfont = SoundFontRenderer(fluidsynth, soundfont) if fluidsynth and soundfont else None
         self.component_renderer = None
         if self.soundfont and os.getenv("JAMMATE_COMPONENT_PREVIEW") == "1":
-            banks = (InstrumentSamples(path) for path in os.getenv("JAMMATE_COMPONENT_BANKS", "").split(os.pathsep) if path)
+            banks = [InstrumentSamples(path) for path in os.getenv("JAMMATE_COMPONENT_BANKS", "").split(os.pathsep) if path]
+            nylon = Path(__file__).resolve().parents[2] / "assets/audio/mrt2-nylon.npz"
+            if nylon.is_file() and not any(bank.program == 24 for bank in banks):
+                banks.append(InstrumentSamples(nylon, tuning_limit=7))
             self.component_renderer = ComponentRenderer(self.soundfont, banks)
         self.audio_router = audio_router
         key = os.environ.get("JAMMATE_JEV_API_KEY") or os.environ.get("OHMYGPT_API_KEY")
@@ -1407,6 +1446,7 @@ class BrowserJamService:
                     "fluidsynth": self.soundfont is not None,
                     "component_preview": self.component_renderer is not None,
                     "component_programs": sorted(self.component_renderer.banks) if self.component_renderer else [],
+                    "component_mrt2": bool(self.component_renderer and component_mrt2_enabled()),
                     "timbre_catalog": catalog, "mrt2": self.mrt2_available(), "opening_modes": ["warm", "cold", "humming"],
                     "cold_opening_settings": True, "cold_mrt2_preview": True, "mrt2_live_state": True,
                     "mrt2_flac": stream_ready and sf.check_format("FLAC", "PCM_16"),

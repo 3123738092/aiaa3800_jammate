@@ -48,7 +48,10 @@ within the requested meter (step 0 = beat 1). For an offbeat
 pattern, use half-beat positions across the requested bar unless the user specified other attacks. Do not
 invent a replayable humming melody. Lead is available only with real humming
 and replays the actual recording's pitches and timing. Choose only instruments
-in the catalogue. Core drums, bass and keys are optional. Explain the musical
+in the catalogue. Use the exact named timbre when available. For a generic
+instrument, select a timbre suited to the playing style, such as nylon
+strings for gentle Bossa Nova fingerpicking. Core drums, bass and keys are
+optional. Explain the musical
 choices in Chinese, including values chosen for unspecified parameters."""
 
 _KEY = re.compile(r"(?<![a-z])([a-g])\s*([#♯b♭]?)\s*(大调|小调|major\b|minor\b)", re.I)

@@ -141,7 +141,8 @@ function renderConnection() {
   $('backend-arranger').textContent = !ready ? '未连接' : profile.arranger === 'llm_all' ? '大模型编排' : '本地规则';
   $('backend-renderer').textContent = !ready ? '未连接' : profile.renderer === 'mrt2_stream'
     ? (service?.sampled_drum_kit ? '纯鼓 MIDI · 乐队 MRT2' : 'MRT2 流式伴奏')
-    : profile.renderer === 'components' ? '独立声部混音' : profile.renderer === null ? '当前音频后端不可用' : '本地合成器';
+    : profile.renderer === 'components' ? (service?.component_mrt2 ? 'MRT2 独立声部' : '独立声部混音')
+    : profile.renderer === null ? '当前音频后端不可用' : '本地合成器';
   $('backend-stop').disabled = !live?.id;
   const choices = service?.llm_backends ?? [];
   const selector = $('llm-backend');
@@ -327,6 +328,11 @@ async function inspect(active) {
       turn.rendered_output ?? turn.inference ?? turn.renderer_input);
     trace(id, 'playback', 'applied', turn.playback_receipt);
     trace(id, 'error', 'error', turn.error);
+  }
+  if (data.component_assets && Object.keys(data.component_assets).length) {
+    const latest = {assets: data.component_assets, sounding_tracks: data.current?.output?.tracks?.map(track =>
+      ({instrument: track.instrument, timbre: track.timbre, engine: track.engine}))};
+    trace(active.id + '-instruments', 'render', 'received', latest);
   }
   const stream = data.mrt2_stream;
   for (const bar of stream?.recent_bars ?? []) {

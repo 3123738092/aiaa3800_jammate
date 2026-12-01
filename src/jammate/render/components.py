@@ -15,7 +15,8 @@ from jammate.render.midi_out import midi_program
 class InstrumentSamples:
     """An authored bank of dry articulations for one GM instrument."""
 
-    def __init__(self, path):
+    def __init__(self, path, *, tuning_limit=2):
+        self.tuning_limit = tuning_limit
         with np.load(Path(path), allow_pickle=False) as data:
             self.program = int(data["program"])
             self.rate = int(data["sample_rate"])
@@ -36,7 +37,7 @@ class InstrumentSamples:
         missing = []
         for index, note in enumerate(notes):
             root = min(self.voices, key=lambda pitch: abs(pitch - note.pitch))
-            if abs(root - note.pitch) > 2:
+            if abs(root - note.pitch) > self.tuning_limit:
                 missing.append(note)
                 continue
             take = self.voices[root][index % len(self.voices[root])]
@@ -61,7 +62,7 @@ class ComponentRenderer:
         self.soundfont = soundfont
         self.banks = {bank.program: bank for bank in banks}
 
-    def render(self, source, notes, bpm, rate, duration, timbres):
+    def render(self, source, notes, bpm, rate, duration, timbres, *, phrases=None, bar=0):
         frames = round(duration * rate)
         mix = np.zeros((frames, 2), dtype=np.float32)
         parts = defaultdict(list)
@@ -74,7 +75,12 @@ class ComponentRenderer:
             bank = self.banks.get(program)
             lane = np.zeros_like(mix)
             sources = []
-            if bank:
+            phrase = phrases.get(role) if phrases else None
+            if phrase is not None and (rendered := phrase.bar(notes, program, bar, bpm, frames)) is not None:
+                lane, take = rendered
+                sources.append(take)
+                unresolved = ()
+            elif bank:
                 lane, unresolved = bank.render(notes, bpm, rate, frames)
                 if len(unresolved) < len(notes):
                     sources.append({"engine": "mrt2_sample", "source_pcm_sha256": bank.source,

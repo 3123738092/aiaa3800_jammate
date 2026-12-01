@@ -6,7 +6,7 @@ JamMate 是 AIAA 3800 的浏览器音乐工作台。你可以用一句话、哼�
 
 电脑和手机都用团队邀请链接进入 Studio。首次使用语音时，允许浏览器使用麦克风。看到「在听」后可以说「Hey JamMate」，也可以点麦克风说一句指令。演奏开始后，可以接着说「加一条贝斯，鼓照旧」，在 Inspector 查看执行与实际播放记录。
 
-团队 Studio 默认逐声部渲染并混音。LLM 负责理解指令和编排，已配置的 MRT2 采样按声部使用，其余由 FluidSynth 演奏。需要旧版联合生成时，可以在设置中选择「经典整轨对照」。
+团队 Studio 默认逐声部渲染并混音。LLM 负责理解指令和编排。启用 MLX 的团队 Mac 会为符合条件的尼龙弦吉他、清音吉他和拨弦贝斯在后台准备单声部 MRT2 乐句。现有伴奏继续演奏。乐句通过音高检查、并与当前节拍和谱面吻合时，才在乐句边界接入。其余按实际配置走 MRT2 采样或 FluidSynth。Inspector 显示生成状态和实际出声音源。「经典整轨对照」可在设置中选用。
 
 团队默认入口走 HTTPS。已经加入团队 Tailscale 的成员也可直接用内网入口，两条入口分别保存登录状态。请在浏览器的新标签页打开团队邀请链接。 [团队站](https://manly-mammary-entree.ngrok-free.dev/team-login) · [Tailscale 入口](https://cx25mac-mini.tail413e5b.ts.net/team-login)
 
@@ -32,7 +32,7 @@ python -m venv .venv
 
 配置 FluidSynth 后，设置 `JAMMATE_COMPONENT_PREVIEW=1` 并启动服务。Studio 的设置会显示「播放模式」，也可以直接使用 `/jam.html?arrangement=components`。每个声部从自己的谱面渲染，再按小节混音。Inspector 的实际渲染输出记录每轨的音源、音符数和 PCM 摘要。
 
-可用 `JAMMATE_COMPONENT_BANKS` 指定由实验导出的已听评采样库，多个路径以系统路径分隔符连接。当前实验提供 GM 33 拨弦贝斯库，保存的是纯文字 MRT2 原声中提取的拨弦样本。该库按实时谱面播放，覆盖范围外的单音交给 SoundFont。未配置采样库时，同一个独立渲染器使用 FluidSynth。经典伴奏仍可在会话结束后从设置选回。
+随源码提供的 GM 24 采样取自 Demo 的 MRT2 尼龙弦吉他原声，用实时谱面重演。可用 `JAMMATE_COMPONENT_BANKS` 指定其他采样库，例如团队的 GM 33 拨弦贝斯库。多个路径以系统路径分隔符连接。覆盖范围外的单音由 SoundFont 演奏。可通过 `JAMMATE_COMPONENT_MRT2=0` 停用后台乐句生成，独立声部继续播放。
 
 可用 `JAMMATE_COMPONENT_LLM_DEFAULT` 为独立声部指定已配置的模型后端。Studio 会记住两种播放模式各自的模型选择。
 
