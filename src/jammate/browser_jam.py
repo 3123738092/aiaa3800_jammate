@@ -222,7 +222,7 @@ class BrowserJam:
         prepare_ms = max(350, round(budget * 1000))
         if renderer in SCOPED_SCORE_RENDERERS:
             prepare_ms = min(5000, prepare_ms)
-        loop_solo = (renderer == "mrt2_stream" and self.opening and self.opening.get("solo_loop")
+        loop_solo = (renderer in {"mrt2_stream", "components"} and self.opening and self.opening.get("solo_loop")
                      and self.opening.get("solo_plan"))
         self.runtime = RealtimeSession(self.manager, sample_rate=SR, opening_plan=opening_plan,
                                        opening_answer=self.opening_answer, conditioning_only=self.direct_mrt2,
@@ -396,11 +396,13 @@ class BrowserJam:
         else:
             return
         if scopes:
-            count = min(4, len(harmony_cycle(bar.state)) or 2)
+            planned_bars = bar.plan.to_dict()["valid_for_bars"] if bar.plan else None
+            count = min(4, planned_bars or len(harmony_cycle(bar.state)) or 2)
             preview = self.runtime.preview_bars(count)
+            lead_voice = self.opening.get("solo_voice") if self.opening else None
             self.component_phrases.update(prepare_phrases(
                 preview, scopes, timbres, self.preview_workers, os.getenv("JAMMATE_MRT2_MODEL", "mrt2_small"),
-                lambda: self.closed))
+                lambda: self.closed, lead_voice=lead_voice))
 
     def packet_for(self, bar):
         timing = bar.timing
@@ -752,9 +754,21 @@ class BrowserJam:
 
     def prepare_arrangement(self, state, plan, events, arranger, *, score_cache=None):
         if self.renderer in {"synth", "mrt2", *SCOPED_SCORE_RENDERERS}:
-            performance, _ = prepare_scoped_score(state, plan, events, arranger, score_cache=score_cache,
-                                                  allow_unkeyed=self.component_renderer is not None,
-                                                  immediate_entrance=self.component_renderer is not None)
+            try:
+                performance, _ = prepare_scoped_score(state, plan, events, arranger, score_cache=score_cache,
+                                                      allow_unkeyed=self.component_renderer is not None,
+                                                      immediate_entrance=self.component_renderer is not None)
+            except PlanError:
+                actions = {a["action"] for a in plan.actions}
+                adding = {"ADD_LAYER", "INTRODUCE_LAYER"}
+                transient = arranger.last_trace.get("failure") in {"connect_timeout", "connection", "timeout"}
+                if (self.component_renderer is None or not transient or not actions & adding
+                        or actions - adding - {"PRESERVE", "ADJUST_FEEL"}
+                        or plan.to_dict()["transport"].get("playing") is False):
+                    raise
+                # Preserve the authorized layer changes from the verified BandPlan.
+                performance = prepare_plan(state, plan)
+                arranger.last_trace["fallback"] = "local_score"
             return performance
         runtime = create_runtime(".", backend="fluidsynth", fluidsynth=self.soundfont.executable,
                                  soundfont=self.soundfont.soundfont, profile=self.profile,
@@ -1093,7 +1107,8 @@ class BrowserJam:
                     pending = self.runtime.pending_performance or change.performance
                     self.record_turn(event_id, renderer_input={
                         "kind": "conditioning" if self.direct_mrt2 else "score",
-                        "arrangement": "llm" if use_score else "rule" if not self.direct_mrt2 else None,
+                        "arrangement": (arranger.last_trace.get("fallback", "llm") if use_score
+                                        else "rule" if not self.direct_mrt2 else None),
                         "prepared_notes": len(pending.notes), "prepare_bars": pending.bars,
                         "keeps_material": keeps_material,
                     })

@@ -263,7 +263,7 @@ class OpenAIProvider:
                     raise ProviderFailure("incomplete_output")
                 content = response.output_text
             elif self.config.provider in {"dashscope", "deepseek"}:
-                for attempt in range(2):
+                for attempt in range(3):
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
                         raise ProviderFailure("connect_timeout")
@@ -280,11 +280,11 @@ class OpenAIProvider:
                             return self._complete_compatible(client, messages, schema, deadline)
                     except APIConnectionError as error:
                         cause = error.__cause__
-                        if isinstance(cause, ConnectTimeout):
-                            if attempt:
-                                raise ProviderFailure("connect_timeout") from None
-                        elif attempt or not self.config.connect_address or not isinstance(cause, ConnectError):
+                        if not isinstance(cause, (ConnectTimeout, ConnectError)):
                             raise
+                        if attempt == 2:
+                            kind = "connect_timeout" if isinstance(cause, ConnectTimeout) else "connection"
+                            raise ProviderFailure(kind) from None
             else:
                 options = {"reasoning_effort": self.config.reasoning_effort} if self.config.reasoning_effort is not None else {}
                 response = client.chat.completions.create(model=self.config.model, messages=messages,

@@ -128,7 +128,7 @@ class Phrase:
         return lane, {"engine": "mrt2_phrase", **audit}
 
 
-def prepare_phrases(preview, scopes, timbres, workers, model, cancelled):
+def prepare_phrases(preview, scopes, timbres, workers, model, cancelled, *, lead_voice=None):
     timing, state = preview[0].timing, preview[0].state
     bpm, beats, origin = timing.tempo_bpm, state.beats_per_bar, timing.bar_index
     if not 50 <= bpm <= 180 or len(preview) * beats * 60 / bpm > 18:
@@ -137,7 +137,7 @@ def prepare_phrases(preview, scopes, timbres, workers, model, cancelled):
     for role in sorted(scopes):
         if not any(note.instrument == role for note in preview[0].notes):
             continue
-        program = midi_program(role, timbres)
+        program = midi_program(lead_voice if role == "lead" and lead_voice else role, timbres)
         if program not in TIMBRES:
             continue
         bars = [tuple(note.shifted(-(origin + index) * beats) for note in bar.notes if note.instrument == role)
