@@ -57,6 +57,7 @@ from jammate.orchestration.meter_intent import METERS, remaining_meter_clauses, 
 from jammate.orchestration.realtime import RealtimeSession, TimingPolicy, prepare_conditioning
 from jammate.orchestration.transitions import project
 from jammate.orchestration.studio_suggestion import STUDIO_INTROS, accepted_plan, candidate
+from jammate.render.components import ComponentRenderer, InstrumentSamples
 from jammate.render.midi_out import midi_program
 from jammate.render.synth import SR, TAIL_S, render
 from jammate.render.mrt2 import FRAME_RATE, generate_isolated
@@ -73,6 +74,7 @@ MRT2_BUFFER_SECONDS = 1.3
 MRT2_SCORE_BUFFER_SECONDS = 2.6
 MRT2_MAX_PREFETCH_BARS = 6
 MRT2_STREAM_RENDERERS = {"mrt2_stream", "mrt2_direct"}
+SCOPED_SCORE_RENDERERS = {"mrt2_stream", "components"}
 VOICE_LIMIT = 2 * 1024 * 1024
 DEBUG_HISTORY = 12
 MAX_OPENING_SECONDS = 18  # Eight beats at 30 BPM, plus recording margin.
@@ -128,7 +130,8 @@ def reference_event(event):
 class BrowserJam:
     def __init__(self, bpm, make_agent, workers, *, soundfont=None, renderer="synth",
                  profile="electric", timbres=None, arrangement_config=None, decision_timeout=0., preview_lock=None,
-                 opening=None, preview_workers=None, style_config=None, audio_references=None, stream_lookahead=False):
+                 opening=None, preview_workers=None, style_config=None, audio_references=None, stream_lookahead=False,
+                 component_renderer=None):
         if opening is None:
             state = JamState(session_id=uuid4().hex, tempo_bpm=bpm)
             events, selection = (), None
@@ -140,7 +143,7 @@ class BrowserJam:
         self.audio_references = audio_references
         # Live MRT2 registers clips for the Agent without changing an already
         # sounding backing. A clip chosen to start the session can shape it.
-        self.manager = StateManager(state, follow_humming=renderer != "mrt2_stream")
+        self.manager = StateManager(state, follow_humming=renderer not in SCOPED_SCORE_RENDERERS)
         opening_plan = None
         self.opening_answer = ()
         self.opening = None
@@ -211,7 +214,7 @@ class BrowserJam:
         # Reserve for typical score preparation, not the provider's failure timeout.
         # A late flexible turn can bind again at a later, unbuffered bar.
         prepare_ms = max(350, round(budget * 1000))
-        if renderer == "mrt2_stream":
+        if renderer in SCOPED_SCORE_RENDERERS:
             prepare_ms = min(5000, prepare_ms)
         loop_solo = (renderer == "mrt2_stream" and self.opening and self.opening.get("solo_loop")
                      and self.opening.get("solo_plan"))
@@ -229,8 +232,9 @@ class BrowserJam:
         self.lock = threading.RLock()
         self.make_agent, self.workers = make_agent, workers
         self.soundfont = soundfont
+        self.component_renderer = component_renderer if renderer == "components" else None
         self.timbres = self.next_timbres = self.reserved_timbres = self.timbres_applied_at = None
-        if renderer == "fluidsynth":
+        if renderer in {"fluidsynth", "components"}:
             self.timbres = soundfont.profile_timbres(profile) if timbres is None else soundfont.validate_timbres(timbres)
         self.last_seen, self.closed = monotonic(), False
         self.reserved = self.packet = self.playing = None
@@ -336,7 +340,11 @@ class BrowserJam:
                                     for note in local_notes)
             duration = (timing.end_sample - timing.start_sample) / SR
             wave = io.BytesIO()
-            if self.renderer == "fluidsynth":
+            tracks = []
+            if self.component_renderer is not None:
+                audio, tracks = self.component_renderer.render(
+                    bar.notes, local_notes, timing.tempo_bpm, SR, duration + TAIL_S, timbres)
+            elif self.renderer == "fluidsynth":
                 audio = self.soundfont.render_all(local_notes, timing.tempo_bpm, SR, total_s=duration + TAIL_S,
                                                   timbres=timbres)
             else:
@@ -344,10 +352,9 @@ class BrowserJam:
                 audio = synthesize(local_notes, timing.tempo_bpm, SR, total_s=duration + TAIL_S)
             sf.write(wave, audio, SR, format="WAV", subtype="PCM_16")
             packet["wav"] = base64.b64encode(wave.getvalue()).decode("ascii")
-            tracks = []
             # The playback adapter can map a score's lead to a different timbre.
             pairs = tuple(dict.fromkeys((source.instrument, target.instrument)
-                                        for source, target in zip(bar.notes, local_notes)))
+                                        for source, target in zip(bar.notes, local_notes))) if self.component_renderer is None else ()
             for source, target in pairs:
                 external = self.renderer == "fluidsynth" or (self.soundfont is not None and gm_program(target) is not None)
                 program = midi_program(target, timbres) if external and target != "drums" else None
@@ -414,7 +421,7 @@ class BrowserJam:
     def set_timbres(self, programs):
         with self.lock:
             self.check_open()
-            if self.renderer != "fluidsynth":
+            if self.renderer not in {"fluidsynth", "components"}:
                 raise ValueError("换音色需要使用 FluidSynth。")
             requested = self.soundfont.validate_timbres(programs)
             if self.reserved is not None:
@@ -496,6 +503,8 @@ class BrowserJam:
                     for event_id, row in self.debug_turns.items():
                         if row.get("bound_plan", {}).get("plan_id") == bar.started.plan_id:
                             self.record_turn(event_id, playback_receipt=asdict(bar.started), applied_state=self.manager.state)
+                            if self.component_renderer is not None:
+                                self.record_turn(event_id, rendered_output=self.playing_output)
                             if self.preview_job and self.preview_job[1].plan.plan_id == bar.started.plan_id:
                                 job, self.preview_job = self.preview_job, None
                                 if self.is_current(event_id) and self.manager.state.playing:
@@ -964,7 +973,7 @@ class BrowserJam:
                 self.refresh_wait()
                 if not self.is_current(event_id):
                     return
-                if self.renderer == "mrt2_stream" and route == "llm":
+                if self.renderer in SCOPED_SCORE_RENDERERS and route == "llm":
                     plan = preserve_part_textures(plan, self.manager.state)
                 timing_label, confidence = trace.get("tags", {}).get("timing", ("flexible", 0))
                 if timing_label == "fixed" and confidence >= .90 and self.turn_timing.target_bar is None:
@@ -973,7 +982,7 @@ class BrowserJam:
                 use_score = (self.arrangement_config is not None and not self.direct_mrt2
                              and not direct
                              and (target := project(self.manager.state, plan)).key is not None
-                             and (self.renderer == "mrt2_stream" or bool(harmony_cycle(target)))
+                             and (self.renderer in SCOPED_SCORE_RENDERERS or bool(harmony_cycle(target)))
                              and bool(writable_layers(target, plan)))
                 allow_wait = allow_wait or use_score
                 data = plan.to_dict()
@@ -988,12 +997,12 @@ class BrowserJam:
                 if use_score and self.feedback["status"] != "waiting_ready":
                     self.update_feedback(status="arranging")
             if use_score:
-                backend = "fluidsynth" if self.renderer == "fluidsynth" else "synth"
+                backend = "fluidsynth" if self.renderer in {"fluidsynth", "components"} else "synth"
                 config = self.arrangement_config
                 compact = self.renderer == "mrt2_stream" and config.provider == "dashscope" and config.model == "qwen4-max"
                 arranger = LLMBackendArranger(config, backend, capture_replies=True, retry_invalid=True,
                                              compact_score=compact)
-            score_cache = {} if use_score and self.renderer == "mrt2_stream" else None
+            score_cache = {} if use_score and self.renderer in SCOPED_SCORE_RENDERERS else None
             arrange = (lambda state, plan, events: self.prepare_arrangement(
                 state, plan, events, arranger, score_cache=score_cache)) if use_score else None
             if self.direct_mrt2:
@@ -1008,7 +1017,7 @@ class BrowserJam:
                         if bound.slot.bar <= self.last_reserved_bar():
                             raise PlanError("enqueue deadline missed")
                         repeat_layers = ()
-                        if self.renderer == "mrt2_stream" and use_score:
+                        if self.renderer in SCOPED_SCORE_RENDERERS and use_score:
                             arranged = writable_layers(target, bound.plan)
                             repeat_layers = tuple(dict.fromkeys(a["scope"] for a in data["actions"]
                                                   if a["action"] in {"ADD_LAYER", "INTRODUCE_LAYER"}
@@ -1099,6 +1108,10 @@ class BrowserJamService:
         self.workers = ThreadPoolExecutor(max_workers=4, thread_name_prefix="jam-agent")
         self.preview_workers = ThreadPoolExecutor(max_workers=1, thread_name_prefix="jam-mrt2")
         self.soundfont = SoundFontRenderer(fluidsynth, soundfont) if fluidsynth and soundfont else None
+        self.component_renderer = None
+        if self.soundfont and os.getenv("JAMMATE_COMPONENT_PREVIEW") == "1":
+            banks = (InstrumentSamples(path) for path in os.getenv("JAMMATE_COMPONENT_BANKS", "").split(os.pathsep) if path)
+            self.component_renderer = ComponentRenderer(self.soundfont, banks)
         self.audio_router = audio_router
         key = os.environ.get("JAMMATE_JEV_API_KEY") or os.environ.get("OHMYGPT_API_KEY")
         self.jev = JevLiveTagger(key) if key else None
@@ -1365,6 +1378,8 @@ class BrowserJamService:
                     "music_capture": True, "humming_clip_seconds": MAX_HUMMING_SECONDS,
                     "rhythm_opening_seconds": MAX_OPENING_SECONDS,
                     "fluidsynth": self.soundfont is not None,
+                    "component_preview": self.component_renderer is not None,
+                    "component_programs": sorted(self.component_renderer.banks) if self.component_renderer else [],
                     "timbre_catalog": catalog, "mrt2": self.mrt2_available(), "opening_modes": ["warm", "cold", "humming"],
                     "cold_opening_settings": True, "cold_mrt2_preview": True, "mrt2_live_state": True,
                     "mrt2_flac": stream_ready and sf.check_format("FLAC", "PCM_16"),
@@ -1416,10 +1431,12 @@ class BrowserJamService:
                 raise ValueError("未知的指令处理或编排方式。")
             if mode not in ("warm", "cold", "humming"):
                 raise ValueError("请选择冷启动、暖启动或自动补全哼唱。")
-            if renderer not in {"synth", "fluidsynth", "mrt2", *MRT2_STREAM_RENDERERS} or profile not in ("electric", "acoustic", "synth"):
+            if renderer not in {"synth", "fluidsynth", "mrt2", "components", *MRT2_STREAM_RENDERERS} or profile not in ("electric", "acoustic", "synth"):
                 raise ValueError("未知的音频后端或音色。")
             if renderer == "fluidsynth" and self.soundfont is None:
                 raise ValueError("当前服务未配置 FluidSynth。")
+            if renderer == "components" and self.component_renderer is None:
+                raise ValueError("当前服务未开启独立声部试用。")
             if renderer == "mrt2" and (not self.mrt2_available() or body.get("allow_preview") is not True):
                 raise ValueError("MRT2 需要可用的模型环境和试听授权。")
             if renderer in MRT2_STREAM_RENDERERS and not self.mrt2_stream_available():
@@ -1532,7 +1549,8 @@ class BrowserJamService:
                                      decision_timeout=config.timeout_s + (JEV_TIMEOUT if jev else 0.) if agent == "llm" else 0.,
                                      preview_lock=self.preview_lock, opening=(state, events, selection),
                                      preview_workers=self.preview_workers, style_config=style_config,
-                                     audio_references=audio_references, stream_lookahead=body.get("stream_lookahead") is True)
+                                     audio_references=audio_references, stream_lookahead=body.get("stream_lookahead") is True,
+                                     component_renderer=self.component_renderer)
                 session.reserve()
                 if mode in {"cold", "humming"} and renderer == "mrt2":
                     session.start_opening_preview()

@@ -20,6 +20,12 @@ python -m venv .venv
 
 团队开发只需在自己的检出运行 `python scripts/team_frontend.py`，并粘贴团队邀请链接。浏览器加载本机的前端，语音、Agent、编排和渲染都在 Mac 上运行。合入 `main` 后，Mac 会检查并自动部署对应提交。
 
+### 试用独立声部
+
+配置 FluidSynth 后，设置 `JAMMATE_COMPONENT_PREVIEW=1` 并启动服务。Studio 的设置会显示「播放模式」，也可以直接使用 `/jam.html?arrangement=components`。每个声部从自己的谱面渲染，再按小节混音。Inspector 的实际渲染输出记录每轨的音源、音符数和 PCM 摘要。
+
+可用 `JAMMATE_COMPONENT_BANKS` 指定由实验导出的已听评采样库，多个路径以系统路径分隔符连接。当前实验提供 GM 33 拨弦贝斯库，保存的是纯文字 MRT2 原声中提取的拨弦样本。该库按实时谱面播放，覆盖范围外的单音交给 SoundFont。未配置采样库时，同一个独立渲染器使用 FluidSynth。经典伴奏仍可在会话结束后从设置选回。
+
 ## 试一轮 Jam
 
 1. **开场。** 在输入栏发送「来个鼓点」，或者点唱机的播放键开始全乐队伴奏。也可以空等约 8 秒，看看乐队是否提议一个短鼓点或旋律。点「试试」才会采用提议。

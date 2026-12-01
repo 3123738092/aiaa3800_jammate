@@ -227,6 +227,13 @@ protect real trace endpoints on the server as well.
       <select id="llm-backend" aria-describedby="model-setting-note"></select>
       <p id="model-setting-note">下次开演时生效</p>
     </div>
+    <div class="model-setting" id="arrangement-setting" hidden>
+      <label for="arrangement-mode">播放模式</label>
+      <select id="arrangement-mode">
+        <option value="">经典伴奏</option>
+        <option value="components">独立声部 · 试用</option>
+      </select>
+    </div>
     <p id="backend-note" role="status"></p>
     <div class="backend-links"><button id="backend-stop" class="inspector-trigger" type="button" disabled>结束会话</button><a href="jam-classic.html?view=classic">高级测试工作台</a></div>
   </form>

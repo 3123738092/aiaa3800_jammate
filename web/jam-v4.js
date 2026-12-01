@@ -110,20 +110,26 @@ function saveRequest(id, requestId) {
 function studioProfile() {
   const provider = service?.llm_backends?.find(item => item.id === backendPreference)
     ?? service?.llm_backends?.find(item => item.id === service.llm_backend_default);
+  const components = new URLSearchParams(location.search).get('arrangement') === 'components';
   return {agent: service?.llm_ready ? 'llm' : 'rule',
     arranger: service?.llm_ready ? 'llm_all' : 'rule',
     llm_backend: provider?.id,
-    renderer: service?.mrt2_stream ? 'mrt2_stream' : service?.studio_requires_stream ? null : 'synth'};
+    renderer: components ? (service?.component_preview ? 'components' : null)
+      : service?.mrt2_stream ? 'mrt2_stream' : service?.studio_requires_stream ? null : 'synth'};
 }
 
 function renderConnection() {
   const ready = service?.studio_v4 === true;
   const profile = studioProfile();
+  const mode = $('arrangement-mode');
+  $('arrangement-setting').hidden = !service?.component_preview;
+  mode.disabled = Boolean(live || preparing);
+  mode.value = profile.renderer === 'components' ? 'components' : '';
   $('backend-agent').textContent = !ready ? '未连接' : profile.agent === 'llm' ? '大模型 Agent' : '本地规则';
   $('backend-arranger').textContent = !ready ? '未连接' : profile.arranger === 'llm_all' ? '大模型编排' : '本地规则';
   $('backend-renderer').textContent = !ready ? '未连接' : profile.renderer === 'mrt2_stream'
     ? (service?.sampled_drum_kit ? '纯鼓 MIDI · 乐队 MRT2' : 'MRT2 流式伴奏')
-    : profile.renderer === null ? 'MRT2 流式不可用' : '本地合成器';
+    : profile.renderer === 'components' ? '独立声部 · 试用' : profile.renderer === null ? '当前音频后端不可用' : '本地合成器';
   $('backend-stop').disabled = !live?.id;
   const choices = service?.llm_backends ?? [];
   const selector = $('llm-backend');
@@ -291,7 +297,9 @@ async function inspect(active) {
       response: data.opening.reply, opening_summary: data.opening.reason,
     });
     trace(id, 'band_plan', 'scheduled', data.opening.humming_response_plan ?? data.opening.melody_replay_plan ?? data.opening.mrt2_plan ?? data.opening.solo_plan ?? data.opening.rhythm_plan);
-    trace(id, 'render', data.opening.mrt2_preview?.status, data.opening.mrt2_preview);
+    const renderedOpening = data.renderer === 'components' && data.current?.bar_index === 0 ? data.current.output : null;
+    trace(id, 'render', renderedOpening ? 'completed' : data.opening.mrt2_preview?.status,
+      renderedOpening ?? data.opening.mrt2_preview);
     trace(id, 'playback', 'applied', data.opening.playback_receipt);
   }
   for (const turn of [...data.turns].reverse()) {
@@ -303,7 +311,8 @@ async function inspect(active) {
     const planStatus = turn.plan_status === 'pending' ? 'scheduled' : turn.plan_status;
     trace(id, 'band_plan', planStatus ?? turn.feedback?.status, turn.bound_plan ?? turn.proposed_plan);
     trace(id, 'arrangement', turn.arrangement?.status, turn.arrangement);
-    trace(id, 'render', turn.inference?.status ?? 'prepared', turn.inference ?? turn.renderer_input);
+    trace(id, 'render', turn.rendered_output ? 'completed' : turn.inference?.status ?? 'prepared',
+      turn.rendered_output ?? turn.inference ?? turn.renderer_input);
     trace(id, 'playback', 'applied', turn.playback_receipt);
     trace(id, 'error', 'error', turn.error);
   }
@@ -467,7 +476,7 @@ async function launch(active, opening, requestId, {ideaId, openingMode} = {}) {
     scheduledNotes: null, jamState: null, playbackReceipt: null, tracks: null});
   try {
     const profile = studioProfile();
-    if (profile.renderer === null) throw new Error('MRT2 流式伴奏暂不可用，请稍后重新开演。');
+    if (profile.renderer === null) throw new Error('当前所选音频后端暂不可用。');
     openingMode ??= profile.agent === 'llm' && opening.text ? 'warm' : 'cold';
     const countedIn = opening.rhythm?.count_in_ms?.length;
     const materialUsesTempo = opening.midi || opening.humming || (opening.rhythm && !opening.rhythm.hits);
@@ -733,6 +742,15 @@ $('backend-settings').onclick = () => {
   if (!studio.connected) void connect();
 };
 $('backend-stop').onclick = () => { stop(); $('backend-dialog').close(); };
+$('arrangement-mode').onchange = event => {
+  if (live || preparing) return;
+  const url = new URL(location.href);
+  if (event.target.value === 'components') url.searchParams.set('arrangement', 'components');
+  else url.searchParams.delete('arrangement');
+  history.replaceState(null, '', url);
+  renderConnection();
+};
+
 $('llm-backend').onchange = event => {
   if (live || preparing) return;
   backendPreference = event.target.value;
