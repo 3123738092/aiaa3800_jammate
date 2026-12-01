@@ -1,0 +1,6904 @@
+{
+ "session": "aa3cfa73856f40fca3d64213c6f60c93",
+ "steps": [
+  {
+   "turn": 1,
+   "text": "给我四句反复弹的钢琴，最后像话还没说完。",
+   "request": {
+    "opening": {
+     "target": "band",
+     "text": "给我四句反复弹的钢琴，最后像话还没说完。",
+     "rhythm_timing": "feel"
+    },
+    "opening_mode": "warm",
+    "bpm": null,
+    "tempo_hint": null,
+    "meter": "4/4",
+    "agent": "llm",
+    "arranger": "llm_all",
+    "llm_backend": "deepseek",
+    "renderer": "mrt2_stream",
+    "stream_lookahead": true
+   },
+   "http": 200,
+   "reply": {
+    "session": "aa3cfa73856f40fca3d64213c6f60c93",
+    "sample_rate": 22050,
+    "current_bar": null,
+    "bpm": 72,
+    "playing": true,
+    "feedback": null,
+    "meter": "4/4",
+    "key": "A minor",
+    "chord": null,
+    "progression": [
+     "F#m",
+     "B",
+     "E",
+     "Am"
+    ],
+    "progression_index": null,
+    "last_applied": null,
+    "renderer": "mrt2_stream",
+    "preview_id": null,
+    "timbres": null,
+    "auto_preview_id": null,
+    "preview_status": null,
+    "opening_preview": null,
+    "layers": [
+     {
+      "name": "gm_0",
+      "active": true,
+      "density": 1.0,
+      "label": "Piano 1"
+     },
+     {
+      "name": "gm_49",
+      "active": true,
+      "density": 1.0,
+      "label": "Slow Strings LP"
+     }
+    ],
+    "next": {
+     "bar": 0,
+     "start": 0,
+     "end": 73500,
+     "bpm": 72,
+     "pcm_frames": 160000,
+     "following": {
+      "bar": 1,
+      "start": 73500,
+      "end": 147000,
+      "bpm": 72,
+      "pcm_frames": 160000
+     }
+    },
+    "llm_backend": "deepseek",
+    "llm_model": "deepseek-flash",
+    "opening": {
+     "mode": "warm",
+     "instruments": [
+      {
+       "name": "gm_0",
+       "label": "Piano 1"
+      },
+      {
+       "name": "gm_49",
+       "label": "Slow Strings LP"
+      }
+     ],
+     "model": "deepseek-flash",
+     "reason": "以Piano 1、Slow Strings LP开场，72 BPM，A minor。和弦依次为F#m、B、E、Am。",
+     "key": "A minor",
+     "settings": {
+      "tempo_bpm": 72,
+      "tempo_source": "model",
+      "key": "A minor",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       1.5,
+       2.0,
+       3.5
+      ],
+      "beats_per_bar": 4
+     },
+     "progression": [
+      "F#m",
+      "B",
+      "E",
+      "Am"
+     ]
+    }
+   },
+   "observed_score_bars": {
+    "0": {
+     "bar_index": 0,
+     "start_sample": 0,
+     "end_sample": 73500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 69,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "1": {
+     "bar_index": 1,
+     "start_sample": 73500,
+     "end_sample": 147000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 75,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 83,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "2": {
+     "bar_index": 2,
+     "start_sample": 147000,
+     "end_sample": 220500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 68,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "3": {
+     "bar_index": 3,
+     "start_sample": 220500,
+     "end_sample": 294000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 81,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "audio": [
+    "bar_000.ogg",
+    "bar_001.ogg",
+    "bar_002.ogg",
+    "bar_003.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "aa3cfa73856f40fca3d64213c6f60c93",
+     "state_version": 1,
+     "transport": {
+      "bar": 3,
+      "beat": 0.03248979591836735,
+      "next_bar": 4,
+      "beats_per_bar": 4,
+      "tempo_bpm": 72,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 9,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 9,
+         "quality": "min"
+        },
+        {
+         "offset": 2,
+         "quality": "maj"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        },
+        {
+         "offset": 0,
+         "quality": "min"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 3
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_0",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_49",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "solo piano, four-bar repeating phrase, unresolved ending, sparse, intimate"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "给我四句反复弹的钢琴，最后像话还没说完。"
+     },
+     "rhythm": {
+      "tempo_bpm": 72.0,
+      "onset_beats": [
+       0.0,
+       1.5,
+       2.0,
+       3.5
+      ],
+      "accents": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "beat_origin_s": 0.0,
+      "beats_per_bar": 4,
+      "confidence": 1.0
+     },
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 72,
+    "key": "A minor",
+    "chord": "Am",
+    "progression": [
+     "F#m",
+     "B",
+     "E",
+     "Am"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 3,
+     "start_sample": 220500,
+     "end_sample": 294000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 81,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 4,
+     "start_sample": 294000,
+     "end_sample": 367500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 69,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "turns": [],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 221097,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 44.421,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 77.392,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 191,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1595.222,
+       "frame_p95_ms": 32.608
+      },
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.043,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 32.358,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 212,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2326.53,
+       "frame_p95_ms": 32.824
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.316,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 35.25,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 189,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1664.604,
+       "frame_p95_ms": 32.893
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.272,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 37.257,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 217,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2436.694,
+       "frame_p95_ms": 35.5
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.071,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 27.701,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 188,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1692.211,
+       "frame_p95_ms": 32.706
+      }
+     ],
+     "generated_frames": 417,
+     "frames_over_40ms": 0,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 1,
+     "plan_count": 0,
+     "turn_count": 1
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2545,
+      "completion_tokens": 268,
+      "total_tokens": 2813
+     },
+     "reply": "{\n  \"tempo_bpm\": 72,\n  \"rhythm_steps\": [0, 6, 8, 14],\n  \"tonic\": 9,\n  \"mode\": \"minor\",\n  \"chords\": [\n    {\"offset\": 9, \"quality\": \"min\"},\n    {\"offset\": 2, \"quality\": \"maj\"},\n    {\"offset\": 7, \"quality\": \"maj\"},\n    {\"offset\": 0, \"quality\": \"min\"}\n  ],\n  \"instruments\": [\"gm_0\", \"gm_49\"],\n  \"reason\": \"用户要求四句反复弹的钢琴，最后像话没说完。选择钢琴(gm_0)作为主奏，加入慢弦乐(gm_49)铺底增加余韵。节奏型采用0、6、8、14的十六分音符切分，营造呼吸感。调性未指定，选A小调(tonic=9, minor)适合忧郁未完成感。和弦进行i-VI-III-v为Am-F-C-G，最后停在G(offset=0相对A)的属功能，产生未解决感。速度设为72BPM，中慢速。鼓、贝斯等未要求，故不加入。\"\n}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "gm_0",
+       "label": "Piano 1"
+      },
+      {
+       "name": "gm_49",
+       "label": "Slow Strings LP"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 72,
+      "tempo_source": "model",
+      "key": "A minor",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       1.5,
+       2.0,
+       3.5
+      ],
+      "beats_per_bar": 4
+     },
+     "reason": "以Piano 1、Slow Strings LP开场，72 BPM，A minor。和弦依次为F#m、B、E、Am。",
+     "model_reason": "用户要求四句反复弹的钢琴，最后像话没说完。选择钢琴(gm_0)作为主奏，加入慢弦乐(gm_49)铺底增加余韵。节奏型采用0、6、8、14的十六分音符切分，营造呼吸感。调性未指定，选A小调(tonic=9, minor)适合忧郁未完成感。和弦进行i-VI-III-v为Am-F-C-G，最后停在G(offset=0相对A)的属功能，产生未解决感。速度设为72BPM，中慢速。鼓、贝斯等未要求，故不加入。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_6f070349fb32417d8a50c4c68eb0259f",
+       "event_type": "speech",
+       "payload": {
+        "text": "给我四句反复弹的钢琴，最后像话还没说完。"
+       },
+       "provenance": {
+        "original_text": "给我四句反复弹的钢琴，最后像话还没说完。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "aa3cfa73856f40fca3d64213c6f60c93",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "加点低音，尤其到最后那句要更吊胃口。",
+   "request": {
+    "session": "aa3cfa73856f40fca3d64213c6f60c93",
+    "input": {
+     "target": "band",
+     "text": "加点低音，尤其到最后那句要更吊胃口。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_8f75058fc178457ea9d367876e1f8d80",
+     "text": "加点低音，尤其到最后那句要更吊胃口。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "3": {
+     "bar_index": 3,
+     "start_sample": 220500,
+     "end_sample": 294000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 81,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "4": {
+     "bar_index": 4,
+     "start_sample": 294000,
+     "end_sample": 367500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 69,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "5": {
+     "bar_index": 5,
+     "start_sample": 367500,
+     "end_sample": 441000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 75,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 83,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "6": {
+     "bar_index": 6,
+     "start_sample": 441000,
+     "end_sample": 514500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 68,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "7": {
+     "bar_index": 7,
+     "start_sample": 514500,
+     "end_sample": 588000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 81,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "8": {
+     "bar_index": 8,
+     "start_sample": 588000,
+     "end_sample": 661500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 69,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "9": {
+     "bar_index": 9,
+     "start_sample": 661500,
+     "end_sample": 735000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 75,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 83,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "10": {
+     "bar_index": 10,
+     "start_sample": 735000,
+     "end_sample": 808500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 68,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "11": {
+     "bar_index": 11,
+     "start_sample": 808500,
+     "end_sample": 882000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 81,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "12": {
+     "bar_index": 12,
+     "start_sample": 882000,
+     "end_sample": 955500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 69,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "13": {
+     "bar_index": 13,
+     "start_sample": 955500,
+     "end_sample": 1029000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 75,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 83,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "14": {
+     "bar_index": 14,
+     "start_sample": 1029000,
+     "end_sample": 1102500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 68,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "15": {
+     "bar_index": 15,
+     "start_sample": 1102500,
+     "end_sample": 1176000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 81,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "16": {
+     "bar_index": 16,
+     "start_sample": 1176000,
+     "end_sample": 1249500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 69,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "17": {
+     "bar_index": 17,
+     "start_sample": 1249500,
+     "end_sample": 1323000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 75,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 83,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "18": {
+     "bar_index": 18,
+     "start_sample": 1323000,
+     "end_sample": 1396500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 68,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "19": {
+     "bar_index": 19,
+     "start_sample": 1396500,
+     "end_sample": 1470000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 81,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "20": {
+     "bar_index": 20,
+     "start_sample": 1470000,
+     "end_sample": 1543500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 69,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "21": {
+     "bar_index": 21,
+     "start_sample": 1543500,
+     "end_sample": 1617000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 75,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 83,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "22": {
+     "bar_index": 22,
+     "start_sample": 1617000,
+     "end_sample": 1690500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 68,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    }
+   },
+   "status": "heard_existing_after_hold",
+   "sample_bars": [
+    19,
+    20,
+    21,
+    22
+   ],
+   "audio": [
+    "bar_019.ogg",
+    "bar_020.ogg",
+    "bar_021.ogg",
+    "bar_022.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "aa3cfa73856f40fca3d64213c6f60c93",
+     "state_version": 2,
+     "transport": {
+      "bar": 22,
+      "beat": 0.12897959183673469,
+      "next_bar": 23,
+      "beats_per_bar": 4,
+      "tempo_bpm": 72,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 9,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 9,
+         "quality": "min"
+        },
+        {
+         "offset": 2,
+         "quality": "maj"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        },
+        {
+         "offset": 0,
+         "quality": "min"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 22
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_0",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_49",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "solo piano, four-bar repeating phrase, unresolved ending, sparse, intimate"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "加点低音，尤其到最后那句要更吊胃口。"
+     },
+     "rhythm": {
+      "tempo_bpm": 72.0,
+      "onset_beats": [
+       0.0,
+       1.5,
+       2.0,
+       3.5
+      ],
+      "accents": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "beat_origin_s": 0.0,
+      "beats_per_bar": 4,
+      "confidence": 1.0
+     },
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 72,
+    "key": "A minor",
+    "chord": "E",
+    "progression": [
+     "F#m",
+     "B",
+     "E",
+     "Am"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 22,
+     "start_sample": 1617000,
+     "end_sample": 1690500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 68,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 23,
+     "start_sample": 1690500,
+     "end_sample": 1764000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 81,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_8f75058fc178457ea9d367876e1f8d80",
+       "event_type": "speech",
+       "payload": {
+        "text": "加点低音，尤其到最后那句要更吊胃口。"
+       },
+       "provenance": {
+        "original_text": "加点低音，尤其到最后那句要更吊胃口。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "aa3cfa73856f40fca3d64213c6f60c93",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_8f75058fc178457ea9d367876e1f8d80",
+       "text": "加点低音，尤其到最后那句要更吊胃口。",
+       "source": "text",
+       "status": "expired",
+       "message": "已超过本轮最长准备时间。"
+      },
+      "error": {
+       "type": "ProviderFailure",
+       "message": "timeout"
+      },
+      "decision": {
+       "plan_id": "plan_6cb463a99a5849448768e60e9673aa6e",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 37070,
+         "status": "provider_failure",
+         "kind": "timeout",
+         "http_status": null
+        }
+       ],
+       "source": "fallback",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 9360,
+       "schema_chars": 9069,
+       "request_chars": 37070,
+       "failure": "timeout",
+       "elapsed_ms": 56416.1,
+       "tags": {}
+      },
+      "elapsed_ms": 56419.2,
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "aa3cfa73856f40fca3d64213c6f60c93",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 0.03248979591836735,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 72,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 9,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 9,
+           "quality": "min"
+          },
+          {
+           "offset": 2,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 0,
+           "quality": "min"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_49",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "solo piano, four-bar repeating phrase, unresolved ending, sparse, intimate"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "加点低音，尤其到最后那句要更吊胃口。"
+       },
+       "rhythm": {
+        "tempo_bpm": 72.0,
+        "onset_beats": [
+         0.0,
+         1.5,
+         2.0,
+         3.5
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 1619370,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 12,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.067,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 20.818,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 191,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1487.291,
+       "frame_p95_ms": 32.506
+      },
+      {
+       "bar": 13,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.306,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 32.785,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 212,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2358.724,
+       "frame_p95_ms": 32.776
+      },
+      {
+       "bar": 14,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.06,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 27.616,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 189,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1854.583,
+       "frame_p95_ms": 32.782
+      },
+      {
+       "bar": 15,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.189,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 25.462,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 217,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1649.232,
+       "frame_p95_ms": 32.626
+      },
+      {
+       "bar": 16,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.319,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 33.819,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 188,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2376.112,
+       "frame_p95_ms": 33.467
+      },
+      {
+       "bar": 17,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.062,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 19.378,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 214,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1539.135,
+       "frame_p95_ms": 32.639
+      },
+      {
+       "bar": 18,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.315,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 35.801,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 191,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2232.589,
+       "frame_p95_ms": 32.822
+      },
+      {
+       "bar": 19,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.065,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 21.904,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 212,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2025.698,
+       "frame_p95_ms": 32.8
+      },
+      {
+       "bar": 20,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.3,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 36.659,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 189,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1968.05,
+       "frame_p95_ms": 32.682
+      },
+      {
+       "bar": 21,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.298,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 40.623,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 217,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 84,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 2385.913,
+       "frame_p95_ms": 32.811
+      },
+      {
+       "bar": 22,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.057,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 32.005,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 188,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1740.472,
+       "frame_p95_ms": 32.671
+      },
+      {
+       "bar": 23,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.135,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 32.297,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 214,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2148.202,
+       "frame_p95_ms": 32.83
+      }
+     ],
+     "generated_frames": 2000,
+     "frames_over_40ms": 2,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 2,
+     "plan_count": 0,
+     "turn_count": 2
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2545,
+      "completion_tokens": 268,
+      "total_tokens": 2813
+     },
+     "reply": "{\n  \"tempo_bpm\": 72,\n  \"rhythm_steps\": [0, 6, 8, 14],\n  \"tonic\": 9,\n  \"mode\": \"minor\",\n  \"chords\": [\n    {\"offset\": 9, \"quality\": \"min\"},\n    {\"offset\": 2, \"quality\": \"maj\"},\n    {\"offset\": 7, \"quality\": \"maj\"},\n    {\"offset\": 0, \"quality\": \"min\"}\n  ],\n  \"instruments\": [\"gm_0\", \"gm_49\"],\n  \"reason\": \"用户要求四句反复弹的钢琴，最后像话没说完。选择钢琴(gm_0)作为主奏，加入慢弦乐(gm_49)铺底增加余韵。节奏型采用0、6、8、14的十六分音符切分，营造呼吸感。调性未指定，选A小调(tonic=9, minor)适合忧郁未完成感。和弦进行i-VI-III-v为Am-F-C-G，最后停在G(offset=0相对A)的属功能，产生未解决感。速度设为72BPM，中慢速。鼓、贝斯等未要求，故不加入。\"\n}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "gm_0",
+       "label": "Piano 1"
+      },
+      {
+       "name": "gm_49",
+       "label": "Slow Strings LP"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 72,
+      "tempo_source": "model",
+      "key": "A minor",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       1.5,
+       2.0,
+       3.5
+      ],
+      "beats_per_bar": 4
+     },
+     "reason": "以Piano 1、Slow Strings LP开场，72 BPM，A minor。和弦依次为F#m、B、E、Am。",
+     "model_reason": "用户要求四句反复弹的钢琴，最后像话没说完。选择钢琴(gm_0)作为主奏，加入慢弦乐(gm_49)铺底增加余韵。节奏型采用0、6、8、14的十六分音符切分，营造呼吸感。调性未指定，选A小调(tonic=9, minor)适合忧郁未完成感。和弦进行i-VI-III-v为Am-F-C-G，最后停在G(offset=0相对A)的属功能，产生未解决感。速度设为72BPM，中慢速。鼓、贝斯等未要求，故不加入。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_6f070349fb32417d8a50c4c68eb0259f",
+       "event_type": "speech",
+       "payload": {
+        "text": "给我四句反复弹的钢琴，最后像话还没说完。"
+       },
+       "provenance": {
+        "original_text": "给我四句反复弹的钢琴，最后像话还没说完。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "aa3cfa73856f40fca3d64213c6f60c93",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "低音留下，只把结尾落稳，让人放松。",
+   "request": {
+    "session": "aa3cfa73856f40fca3d64213c6f60c93",
+    "input": {
+     "target": "band",
+     "text": "低音留下，只把结尾落稳，让人放松。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_b9690ebc37e442a39809002b392f8b1d",
+     "text": "低音留下，只把结尾落稳，让人放松。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "22": {
+     "bar_index": 22,
+     "start_sample": 1617000,
+     "end_sample": 1690500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 68,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "23": {
+     "bar_index": 23,
+     "start_sample": 1690500,
+     "end_sample": 1764000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 81,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "24": {
+     "bar_index": 24,
+     "start_sample": 1764000,
+     "end_sample": 1837500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 69,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "25": {
+     "bar_index": 25,
+     "start_sample": 1837500,
+     "end_sample": 1911000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 75,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 83,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "26": {
+     "bar_index": 26,
+     "start_sample": 1911000,
+     "end_sample": 1984500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 68,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "27": {
+     "bar_index": 27,
+     "start_sample": 1984500,
+     "end_sample": 2058000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 81,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "28": {
+     "bar_index": 28,
+     "start_sample": 2058000,
+     "end_sample": 2131500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 69,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "29": {
+     "bar_index": 29,
+     "start_sample": 2131500,
+     "end_sample": 2205000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 75,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 83,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "30": {
+     "bar_index": 30,
+     "start_sample": 2205000,
+     "end_sample": 2278500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 68,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 71,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "31": {
+     "bar_index": 31,
+     "start_sample": 2278500,
+     "end_sample": 2352000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 81,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "32": {
+     "bar_index": 32,
+     "start_sample": 2352000,
+     "end_sample": 2425500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 69,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    }
+   },
+   "status": "heard_existing_after_hold",
+   "sample_bars": [
+    29,
+    30,
+    31,
+    32
+   ],
+   "audio": [
+    "bar_029.ogg",
+    "bar_030.ogg",
+    "bar_031.ogg",
+    "bar_032.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "aa3cfa73856f40fca3d64213c6f60c93",
+     "state_version": 3,
+     "transport": {
+      "bar": 32,
+      "beat": 0.030149659863945577,
+      "next_bar": 33,
+      "beats_per_bar": 4,
+      "tempo_bpm": 72,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 9,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 9,
+         "quality": "min"
+        },
+        {
+         "offset": 2,
+         "quality": "maj"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        },
+        {
+         "offset": 0,
+         "quality": "min"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 32
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_0",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_49",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "solo piano, four-bar repeating phrase, unresolved ending, sparse, intimate"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "低音留下，只把结尾落稳，让人放松。"
+     },
+     "rhythm": {
+      "tempo_bpm": 72.0,
+      "onset_beats": [
+       0.0,
+       1.5,
+       2.0,
+       3.5
+      ],
+      "accents": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "beat_origin_s": 0.0,
+      "beats_per_bar": 4,
+      "confidence": 1.0
+     },
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 72,
+    "key": "A minor",
+    "chord": "F#m",
+    "progression": [
+     "F#m",
+     "B",
+     "E",
+     "Am"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 32,
+     "start_sample": 2352000,
+     "end_sample": 2425500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 69,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 73,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 33,
+     "start_sample": 2425500,
+     "end_sample": 2499000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 75,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 78,
+       "start": 2.0,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 83,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 53,
+       "instrument": "gm_49"
+      },
+      {
+       "pitch": 66,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 45,
+       "instrument": "gm_49"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_b9690ebc37e442a39809002b392f8b1d",
+       "event_type": "speech",
+       "payload": {
+        "text": "低音留下，只把结尾落稳，让人放松。"
+       },
+       "provenance": {
+        "original_text": "低音留下，只把结尾落稳，让人放松。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "aa3cfa73856f40fca3d64213c6f60c93",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_b9690ebc37e442a39809002b392f8b1d",
+       "text": "低音留下，只把结尾落稳，让人放松。",
+       "source": "text",
+       "status": "held",
+       "message": "我无法单独让结尾“落稳/放松”：编曲器没有针对最后一句的终止式或豁口控制，需要把第四小节改成明确的终止和弦（比如回到F#m或落在E）才能实现。要我这样改和弦进行吗？；如果你说的“低音”是指加一个低音声部（比如原声贝斯），我可以加；但要注意刚才“加点低音”那步还没确认是否生效。请告诉我是要加贝斯层，还是只调现有层。"
+      },
+      "proposed_plan": {
+       "actions": [],
+       "based_on_state_version": 3,
+       "effective_at": {
+        "bar": 23,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_2663efda6ae94abcb78040aeadbcf580",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "playing",
+        "layer:gm_0",
+        "layer:gm_49"
+       ],
+       "reason": "现在只有钢琴（gm_0）和弦乐（gm_49）在响，标准低音层一直是静音状态；而且结尾“落稳、放松”靠的是和弦进行本身的终止感和演奏密度，不在我能独立控制的范围内。所以这次先把钢琴和弦乐原样保留，不动节奏、调性和和声，避免用安静或加音符来假装“落稳”。",
+       "schema_version": "1.0.0",
+       "session_id": "aa3cfa73856f40fca3d64213c6f60c93",
+       "strategy": "FOLLOW",
+       "transport": {},
+       "trigger_event_ids": [
+        "evt_b9690ebc37e442a39809002b392f8b1d"
+       ],
+       "unresolved": [
+        "我无法单独让结尾“落稳/放松”：编曲器没有针对最后一句的终止式或豁口控制，需要把第四小节改成明确的终止和弦（比如回到F#m或落在E）才能实现。要我这样改和弦进行吗？",
+        "如果你说的“低音”是指加一个低音声部（比如原声贝斯），我可以加；但要注意刚才“加点低音”那步还没确认是否生效。请告诉我是要加贝斯层，还是只调现有层。"
+       ],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_2663efda6ae94abcb78040aeadbcf580",
+       "based_on_state_version": 3,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 38875,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 10511,
+          "completion_tokens": 261,
+          "total_tokens": 10772
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"playing\",\"layer:gm_0\",\"layer:gm_49\"],\"actions\":[],\"transport\":{\"playing\":null,\"tempo_bpm\":null},\"reason\":\"现在只有钢琴（gm_0）和弦乐（gm_49）在响，标准低音层一直是静音状态；而且结尾“落稳、放松”靠的是和弦进行本身的终止感和演奏密度，不在我能独立控制的范围内。所以这次先把钢琴和弦乐原样保留，不动节奏、调性和和声，避免用安静或加音符来假装“落稳”。\",\"unresolved\":[\"我无法单独让结尾“落稳/放松”：编曲器没有针对最后一句的终止式或豁口控制，需要把第四小节改成明确的终止和弦（比如回到F#m或落在E）才能实现。要我这样改和弦进行吗？\",\"如果你说的“低音”是指加一个低音声部（比如原声贝斯），我可以加；但要注意刚才“加点低音”那步还没确认是否生效。请告诉我是要加贝斯层，还是只调现有层。\"],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 10945,
+       "schema_chars": 9069,
+       "request_chars": 38875,
+       "elapsed_ms": 19212.82,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [],
+       "based_on_state_version": 3,
+       "effective_at": {
+        "bar": 29,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_2663efda6ae94abcb78040aeadbcf580",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "playing",
+        "layer:gm_0",
+        "layer:gm_49"
+       ],
+       "reason": "现在只有钢琴（gm_0）和弦乐（gm_49）在响，标准低音层一直是静音状态；而且结尾“落稳、放松”靠的是和弦进行本身的终止感和演奏密度，不在我能独立控制的范围内。所以这次先把钢琴和弦乐原样保留，不动节奏、调性和和声，避免用安静或加音符来假装“落稳”。",
+       "schema_version": "1.0.0",
+       "session_id": "aa3cfa73856f40fca3d64213c6f60c93",
+       "strategy": "FOLLOW",
+       "transport": {},
+       "trigger_event_ids": [
+        "evt_b9690ebc37e442a39809002b392f8b1d"
+       ],
+       "unresolved": [
+        "我无法单独让结尾“落稳/放松”：编曲器没有针对最后一句的终止式或豁口控制，需要把第四小节改成明确的终止和弦（比如回到F#m或落在E）才能实现。要我这样改和弦进行吗？",
+        "如果你说的“低音”是指加一个低音声部（比如原声贝斯），我可以加；但要注意刚才“加点低音”那步还没确认是否生效。请告诉我是要加贝斯层，还是只调现有层。"
+       ],
+       "valid_for_bars": 4
+      },
+      "elapsed_ms": 19217.46,
+      "plan_status": "held",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "aa3cfa73856f40fca3d64213c6f60c93",
+       "state_version": 3,
+       "transport": {
+        "bar": 22,
+        "beat": 0.12897959183673469,
+        "next_bar": 23,
+        "beats_per_bar": 4,
+        "tempo_bpm": 72,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 9,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 9,
+           "quality": "min"
+          },
+          {
+           "offset": 2,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 0,
+           "quality": "min"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 22
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_49",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "solo piano, four-bar repeating phrase, unresolved ending, sparse, intimate"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "低音留下，只把结尾落稳，让人放松。"
+       },
+       "rhythm": {
+        "tempo_bpm": 72.0,
+        "onset_beats": [
+         0.0,
+         1.5,
+         2.0,
+         3.5
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     },
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_8f75058fc178457ea9d367876e1f8d80",
+       "event_type": "speech",
+       "payload": {
+        "text": "加点低音，尤其到最后那句要更吊胃口。"
+       },
+       "provenance": {
+        "original_text": "加点低音，尤其到最后那句要更吊胃口。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "aa3cfa73856f40fca3d64213c6f60c93",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_8f75058fc178457ea9d367876e1f8d80",
+       "text": "加点低音，尤其到最后那句要更吊胃口。",
+       "source": "text",
+       "status": "expired",
+       "message": "已超过本轮最长准备时间。"
+      },
+      "error": {
+       "type": "ProviderFailure",
+       "message": "timeout"
+      },
+      "decision": {
+       "plan_id": "plan_6cb463a99a5849448768e60e9673aa6e",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 37070,
+         "status": "provider_failure",
+         "kind": "timeout",
+         "http_status": null
+        }
+       ],
+       "source": "fallback",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 9360,
+       "schema_chars": 9069,
+       "request_chars": 37070,
+       "failure": "timeout",
+       "elapsed_ms": 56416.1,
+       "tags": {}
+      },
+      "elapsed_ms": 56419.2,
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "aa3cfa73856f40fca3d64213c6f60c93",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 0.03248979591836735,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 72,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 9,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 9,
+           "quality": "min"
+          },
+          {
+           "offset": 2,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 0,
+           "quality": "min"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_49",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "solo piano, four-bar repeating phrase, unresolved ending, sparse, intimate"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "加点低音，尤其到最后那句要更吊胃口。"
+       },
+       "rhythm": {
+        "tempo_bpm": 72.0,
+        "onset_beats": [
+         0.0,
+         1.5,
+         2.0,
+         3.5
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 2352554,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 22,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.057,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 32.005,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 188,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1740.472,
+       "frame_p95_ms": 32.671
+      },
+      {
+       "bar": 23,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.135,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 32.297,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 214,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2148.202,
+       "frame_p95_ms": 32.83
+      },
+      {
+       "bar": 24,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.071,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 25.033,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 191,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2253.938,
+       "frame_p95_ms": 33.332
+      },
+      {
+       "bar": 25,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.056,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 17.085,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 212,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1351.947,
+       "frame_p95_ms": 16.618
+      },
+      {
+       "bar": 26,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.326,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 49.1,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 189,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 2403.806,
+       "frame_p95_ms": 36.198
+      },
+      {
+       "bar": 27,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.067,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 29.354,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 217,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1722.297,
+       "frame_p95_ms": 32.693
+      },
+      {
+       "bar": 28,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.321,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 36.031,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 188,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2246.154,
+       "frame_p95_ms": 32.895
+      },
+      {
+       "bar": 29,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.178,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 47.925,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 214,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 2378.59,
+       "frame_p95_ms": 37.423
+      },
+      {
+       "bar": 30,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.295,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 37.415,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 191,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2072.184,
+       "frame_p95_ms": 33.05
+      },
+      {
+       "bar": 31,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.246,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 33.12,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 212,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 9,
+       "generation_wall_ms": 2534.874,
+       "frame_p95_ms": 52.759
+      },
+      {
+       "bar": 32,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.07,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 26.525,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 189,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1833.097,
+       "frame_p95_ms": 32.798
+      },
+      {
+       "bar": 33,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, string ensemble 2, piano, four-bar repeating phrase, unresolved ending, sparse, intimate",
+       "style_tokens": [
+        890,
+        6,
+        247,
+        186,
+        724,
+        275,
+        68,
+        656,
+        249,
+        106,
+        205,
+        929
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.319,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 36.025,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 217,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 4,
+        "gm_49": 8
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1866.552,
+       "frame_p95_ms": 32.654
+      }
+     ],
+     "generated_frames": 2834,
+     "frames_over_40ms": 13,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 3,
+     "plan_count": 1,
+     "turn_count": 3
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2545,
+      "completion_tokens": 268,
+      "total_tokens": 2813
+     },
+     "reply": "{\n  \"tempo_bpm\": 72,\n  \"rhythm_steps\": [0, 6, 8, 14],\n  \"tonic\": 9,\n  \"mode\": \"minor\",\n  \"chords\": [\n    {\"offset\": 9, \"quality\": \"min\"},\n    {\"offset\": 2, \"quality\": \"maj\"},\n    {\"offset\": 7, \"quality\": \"maj\"},\n    {\"offset\": 0, \"quality\": \"min\"}\n  ],\n  \"instruments\": [\"gm_0\", \"gm_49\"],\n  \"reason\": \"用户要求四句反复弹的钢琴，最后像话没说完。选择钢琴(gm_0)作为主奏，加入慢弦乐(gm_49)铺底增加余韵。节奏型采用0、6、8、14的十六分音符切分，营造呼吸感。调性未指定，选A小调(tonic=9, minor)适合忧郁未完成感。和弦进行i-VI-III-v为Am-F-C-G，最后停在G(offset=0相对A)的属功能，产生未解决感。速度设为72BPM，中慢速。鼓、贝斯等未要求，故不加入。\"\n}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "gm_0",
+       "label": "Piano 1"
+      },
+      {
+       "name": "gm_49",
+       "label": "Slow Strings LP"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 72,
+      "tempo_source": "model",
+      "key": "A minor",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       1.5,
+       2.0,
+       3.5
+      ],
+      "beats_per_bar": 4
+     },
+     "reason": "以Piano 1、Slow Strings LP开场，72 BPM，A minor。和弦依次为F#m、B、E、Am。",
+     "model_reason": "用户要求四句反复弹的钢琴，最后像话没说完。选择钢琴(gm_0)作为主奏，加入慢弦乐(gm_49)铺底增加余韵。节奏型采用0、6、8、14的十六分音符切分，营造呼吸感。调性未指定，选A小调(tonic=9, minor)适合忧郁未完成感。和弦进行i-VI-III-v为Am-F-C-G，最后停在G(offset=0相对A)的属功能，产生未解决感。速度设为72BPM，中慢速。鼓、贝斯等未要求，故不加入。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_6f070349fb32417d8a50c4c68eb0259f",
+       "event_type": "speech",
+       "payload": {
+        "text": "给我四句反复弹的钢琴，最后像话还没说完。"
+       },
+       "provenance": {
+        "original_text": "给我四句反复弹的钢琴，最后像话还没说完。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "aa3cfa73856f40fca3d64213c6f60c93",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  }
+ ],
+ "capture_errors": [],
+ "error": null,
+ "captured_bars": {
+  "0": "bar_000.ogg",
+  "1": "bar_001.ogg",
+  "2": "bar_002.ogg",
+  "3": "bar_003.ogg",
+  "4": "bar_004.ogg",
+  "5": "bar_005.ogg",
+  "6": "bar_006.ogg",
+  "7": "bar_007.ogg",
+  "8": "bar_008.ogg",
+  "9": "bar_009.ogg",
+  "10": "bar_010.ogg",
+  "11": "bar_011.ogg",
+  "12": "bar_012.ogg",
+  "13": "bar_013.ogg",
+  "14": "bar_014.ogg",
+  "15": "bar_015.ogg",
+  "16": "bar_016.ogg",
+  "17": "bar_017.ogg",
+  "18": "bar_018.ogg",
+  "19": "bar_019.ogg",
+  "20": "bar_020.ogg",
+  "21": "bar_021.ogg",
+  "22": "bar_022.ogg",
+  "23": "bar_023.ogg",
+  "24": "bar_024.ogg",
+  "25": "bar_025.ogg",
+  "26": "bar_026.ogg",
+  "27": "bar_027.ogg",
+  "28": "bar_028.ogg",
+  "29": "bar_029.ogg",
+  "30": "bar_030.ogg",
+  "31": "bar_031.ogg",
+  "32": "bar_032.ogg",
+  "33": "bar_033.ogg"
+ }
+}

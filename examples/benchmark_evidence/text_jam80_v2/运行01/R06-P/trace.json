@@ -1,0 +1,33 @@
+{
+ "session": null,
+ "steps": [
+  {
+   "turn": 1,
+   "text": "用稳定的四拍鼓和低音写一段律动。",
+   "request": {
+    "opening": {
+     "target": "band",
+     "text": "用稳定的四拍鼓和低音写一段律动。",
+     "rhythm_timing": "feel"
+    },
+    "opening_mode": "warm",
+    "bpm": null,
+    "tempo_hint": null,
+    "meter": "4/4",
+    "agent": "llm",
+    "arranger": "llm_all",
+    "llm_backend": "deepseek",
+    "renderer": "mrt2_stream",
+    "stream_lookahead": true
+   },
+   "http": 400,
+   "reply": {
+    "error": "风格转换失败。请重试，或填写简短的英文音乐描述。"
+   },
+   "error": "ValueError: 风格转换失败。请重试，或填写简短的英文音乐描述。"
+  }
+ ],
+ "capture_errors": [],
+ "error": "ValueError: 风格转换失败。请重试，或填写简短的英文音乐描述。",
+ "captured_bars": {}
+}

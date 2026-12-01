@@ -1,0 +1,5098 @@
+{
+ "session": "67ee8aea12714145a5d5459274f92ceb",
+ "steps": [
+  {
+   "turn": 1,
+   "text": "给我电钢琴垫着、低音陪着的小曲。",
+   "request": {
+    "opening": {
+     "target": "band",
+     "text": "给我电钢琴垫着、低音陪着的小曲。",
+     "rhythm_timing": "feel"
+    },
+    "opening_mode": "warm",
+    "bpm": null,
+    "tempo_hint": null,
+    "meter": "4/4",
+    "agent": "llm",
+    "arranger": "llm_all",
+    "llm_backend": "deepseek",
+    "renderer": "mrt2_stream",
+    "stream_lookahead": true
+   },
+   "http": 200,
+   "reply": {
+    "session": "67ee8aea12714145a5d5459274f92ceb",
+    "sample_rate": 22050,
+    "current_bar": null,
+    "bpm": 90,
+    "playing": true,
+    "feedback": null,
+    "meter": "4/4",
+    "key": "C major",
+    "chord": null,
+    "progression": [
+     "Cmaj7",
+     "F",
+     "G7",
+     "Cmaj7"
+    ],
+    "progression_index": null,
+    "last_applied": null,
+    "renderer": "mrt2_stream",
+    "preview_id": null,
+    "timbres": null,
+    "auto_preview_id": null,
+    "preview_status": null,
+    "opening_preview": null,
+    "layers": [
+     {
+      "name": "gm_4",
+      "active": true,
+      "density": 1.0,
+      "label": "E.Piano 1"
+     },
+     {
+      "name": "gm_33",
+      "active": true,
+      "density": 1.0,
+      "label": "Fingered Bass"
+     }
+    ],
+    "next": {
+     "bar": 0,
+     "start": 0,
+     "end": 58800,
+     "bpm": 90,
+     "pcm_frames": 128000,
+     "following": {
+      "bar": 1,
+      "start": 58800,
+      "end": 117600,
+      "bpm": 90,
+      "pcm_frames": 128000
+     }
+    },
+    "llm_backend": "deepseek",
+    "llm_model": "deepseek-flash",
+    "opening": {
+     "mode": "warm",
+     "instruments": [
+      {
+       "name": "gm_4",
+       "label": "E.Piano 1"
+      },
+      {
+       "name": "gm_33",
+       "label": "Fingered Bass"
+      }
+     ],
+     "model": "deepseek-flash",
+     "reason": "以E.Piano 1、Fingered Bass开场，90 BPM，C major。和弦依次为Cmaj7、F、G7、Cmaj7。",
+     "key": "C major",
+     "settings": {
+      "tempo_bpm": 90,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       0.75,
+       1.5,
+       2.5,
+       3.0
+      ],
+      "beats_per_bar": 4
+     },
+     "progression": [
+      "Cmaj7",
+      "F",
+      "G7",
+      "Cmaj7"
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "audio": [
+    "bar_000.ogg",
+    "bar_001.ogg",
+    "bar_002.ogg",
+    "bar_003.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "67ee8aea12714145a5d5459274f92ceb",
+     "state_version": 1,
+     "transport": {
+      "bar": 3,
+      "beat": 0.06428571428571428,
+      "next_bar": 4,
+      "beats_per_bar": 4,
+      "tempo_bpm": 90,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "maj7"
+        },
+        {
+         "offset": 5,
+         "quality": "maj"
+        },
+        {
+         "offset": 7,
+         "quality": "dom7"
+        },
+        {
+         "offset": 0,
+         "quality": "maj7"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 3
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_4",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_33",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "electric piano accompaniment, bass accompaniment, instrumental"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "给我电钢琴垫着、低音陪着的小曲。"
+     },
+     "rhythm": {
+      "tempo_bpm": 90.0,
+      "onset_beats": [
+       0.0,
+       0.75,
+       1.5,
+       2.5,
+       3.0
+      ],
+      "accents": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "beat_origin_s": 0.0,
+      "beats_per_bar": 4,
+      "confidence": 1.0
+     },
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 90,
+    "key": "C major",
+    "chord": "Cmaj7",
+    "progression": [
+     "Cmaj7",
+     "F",
+     "G7",
+     "Cmaj7"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 3,
+     "start_sample": 176400,
+     "end_sample": 235200,
+     "tempo_bpm": 90,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 128000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 62,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 43,
+       "start": 0.75,
+       "duration": 0.7,
+       "velocity": 56,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 48,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 55,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 36,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 62,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 43,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 56,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_4"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 4,
+     "start_sample": 235200,
+     "end_sample": 294000,
+     "tempo_bpm": 90,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 128000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 62,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 43,
+       "start": 0.75,
+       "duration": 0.7,
+       "velocity": 56,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 48,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 55,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 36,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 62,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 57,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 43,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 56,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_4"
+      }
+     ]
+    },
+    "turns": [],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 177345,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": null,
+       "style_prompt": "electric piano 1, electric bass (finger), electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        980,
+        4,
+        872,
+        436,
+        983,
+        172,
+        750,
+        890,
+        855,
+        200,
+        789
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 67.535,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 94.636,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 106,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 5,
+        "gm_4": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1204.201,
+       "frame_p95_ms": 18.586
+      },
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "electric piano 1, electric bass (finger), electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        980,
+        4,
+        872,
+        436,
+        983,
+        172,
+        750,
+        890,
+        855,
+        200,
+        789
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.068,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 17.524,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 107,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 5,
+        "gm_4": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1166.071,
+       "frame_p95_ms": 17.8
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "electric piano 1, electric bass (finger), electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        980,
+        4,
+        872,
+        436,
+        983,
+        172,
+        750,
+        890,
+        855,
+        200,
+        789
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.257,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.543,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 106,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 5,
+        "gm_4": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1153.93,
+       "frame_p95_ms": 20.252
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "electric piano 1, electric bass (finger), electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        980,
+        4,
+        872,
+        436,
+        983,
+        172,
+        750,
+        890,
+        855,
+        200,
+        789
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.274,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.81,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 106,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 5,
+        "gm_4": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1162.413,
+       "frame_p95_ms": 19.863
+      }
+     ],
+     "generated_frames": 267,
+     "frames_over_40ms": 2,
+     "replayed_bars": 1
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 1,
+     "plan_count": 0,
+     "turn_count": 1
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2543,
+      "completion_tokens": 354,
+      "total_tokens": 2897
+     },
+     "reply": "{\n  \"tempo_bpm\": 90,\n  \"rhythm_steps\": [0, 3, 6, 10, 12],\n  \"tonic\": 0,\n  \"mode\": \"major\",\n  \"chords\": [\n    {\"offset\": 0, \"quality\": \"maj7\"},\n    {\"offset\": 5, \"quality\": \"maj\"},\n    {\"offset\": 7, \"quality\": \"dom7\"},\n    {\"offset\": 0, \"quality\": \"maj7\"}\n  ],\n  \"instruments\": [\"gm_4\", \"gm_33\"],\n  \"reason\": \"根据「电钢琴垫着、低音陪着」的要求，选用电钢琴（gm_4）作和声垫底、指弹贝斯（gm_33）提供低音线条，二重奏简洁贴合。速度未指定，取中速偏慢的90 BPM，便于电钢琴的柔和铺陈与贝斯的稳定律动。调性与调式未锁定，定为C大调（tonic=0，mode=major），明亮且易演奏。和声进行设计为C大七→F大→G属七→C大七（I–IV–V–I），温暖舒缓，符合「小曲」气质。节奏网格采用4/4拍下的轻切分型，落点0、3、6、10、12（即第1拍正拍、第2拍反拍、第3拍正拍、第4拍反拍及下一拍正拍前的切分），驱动感适中。鼓组未要求且用户仅指定键盘与贝斯，故不加入。\"\n}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "gm_4",
+       "label": "E.Piano 1"
+      },
+      {
+       "name": "gm_33",
+       "label": "Fingered Bass"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 90,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       0.75,
+       1.5,
+       2.5,
+       3.0
+      ],
+      "beats_per_bar": 4
+     },
+     "reason": "以E.Piano 1、Fingered Bass开场，90 BPM，C major。和弦依次为Cmaj7、F、G7、Cmaj7。",
+     "model_reason": "根据「电钢琴垫着、低音陪着」的要求，选用电钢琴（gm_4）作和声垫底、指弹贝斯（gm_33）提供低音线条，二重奏简洁贴合。速度未指定，取中速偏慢的90 BPM，便于电钢琴的柔和铺陈与贝斯的稳定律动。调性与调式未锁定，定为C大调（tonic=0，mode=major），明亮且易演奏。和声进行设计为C大七→F大→G属七→C大七（I–IV–V–I），温暖舒缓，符合「小曲」气质。节奏网格采用4/4拍下的轻切分型，落点0、3、6、10、12（即第1拍正拍、第2拍反拍、第3拍正拍、第4拍反拍及下一拍正拍前的切分），驱动感适中。鼓组未要求且用户仅指定键盘与贝斯，故不加入。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_4054728ee3c54a50bd464db75daef984",
+       "event_type": "speech",
+       "payload": {
+        "text": "给我电钢琴垫着、低音陪着的小曲。"
+       },
+       "provenance": {
+        "original_text": "给我电钢琴垫着、低音陪着的小曲。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "同一双手换到普通钢琴上，按的还是那些音。",
+   "request": {
+    "session": "67ee8aea12714145a5d5459274f92ceb",
+    "input": {
+     "target": "band",
+     "text": "同一双手换到普通钢琴上，按的还是那些音。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_3559c208c25c405baed6cdd335edcc88",
+     "text": "同一双手换到普通钢琴上，按的还是那些音。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    11,
+    12,
+    13,
+    14
+   ],
+   "audio": [
+    "bar_011.ogg",
+    "bar_012.ogg",
+    "bar_013.ogg",
+    "bar_014.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "67ee8aea12714145a5d5459274f92ceb",
+     "state_version": 3,
+     "transport": {
+      "bar": 14,
+      "beat": 0.08931972789115646,
+      "next_bar": 15,
+      "beats_per_bar": 4,
+      "tempo_bpm": 90,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "maj7"
+        },
+        {
+         "offset": 5,
+         "quality": "maj"
+        },
+        {
+         "offset": 7,
+         "quality": "dom7"
+        },
+        {
+         "offset": 0,
+         "quality": "maj7"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 14
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_4",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_33",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_0",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "electric piano accompaniment, bass accompaniment, instrumental"
+     },
+     "interaction": {
+      "strategy": "RESPOND",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "同一双手换到普通钢琴上，按的还是那些音。"
+     },
+     "rhythm": {
+      "tempo_bpm": 90.0,
+      "onset_beats": [
+       0.0,
+       0.75,
+       1.5,
+       2.5,
+       3.0
+      ],
+      "accents": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "beat_origin_s": 0.0,
+      "beats_per_bar": 4,
+      "confidence": 1.0
+     },
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 90,
+    "key": "C major",
+    "chord": "G7",
+    "progression": [
+     "Cmaj7",
+     "F",
+     "G7",
+     "Cmaj7"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 14,
+     "start_sample": 823200,
+     "end_sample": 882000,
+     "tempo_bpm": 90,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 128000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "REMOVE_LAYER",
+        "parameters": {},
+        "scope": "gm_4",
+        "strength": 0.5
+       },
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_0",
+        "strength": 0.5
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0
+        },
+        "scope": "gm_0",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 11,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "playing",
+       "layer:gm_33"
+      ],
+      "reason": "把电钢琴垫换成同样的普通钢琴（Piano 1）来演奏同样的和声与节奏型；贝斯、鼓组与速度不变。",
+      "schema_version": "1.0.0",
+      "session_id": "67ee8aea12714145a5d5459274f92ceb",
+      "strategy": "RESPOND",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_3559c208c25c405baed6cdd335edcc88"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 55,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 70,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 62,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 72,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 62,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 71,
+       "start": 0.75,
+       "duration": 0.75,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 50,
+       "start": 0.75,
+       "duration": 0.7,
+       "velocity": 56,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 74,
+       "start": 1.5,
+       "duration": 1.0,
+       "velocity": 62,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 55,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 55,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 55,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 66,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 62,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 43,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 62,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 59,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 64,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 50,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 56,
+       "instrument": "gm_33"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 15,
+     "start_sample": 882000,
+     "end_sample": 940800,
+     "tempo_bpm": 90,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 128000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 48,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 70,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 52,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 55,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 60,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 72,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 62,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.75,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 43,
+       "start": 0.75,
+       "duration": 0.7,
+       "velocity": 56,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 1.0,
+       "velocity": 62,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 48,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 55,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 48,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 66,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 55,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 36,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 62,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 52,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 64,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 43,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 56,
+       "instrument": "gm_33"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_3559c208c25c405baed6cdd335edcc88",
+       "event_type": "speech",
+       "payload": {
+        "text": "同一双手换到普通钢琴上，按的还是那些音。"
+       },
+       "provenance": {
+        "original_text": "同一双手换到普通钢琴上，按的还是那些音。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_3559c208c25c405baed6cdd335edcc88",
+       "text": "同一双手换到普通钢琴上，按的还是那些音。",
+       "source": "text",
+       "status": "applied",
+       "bar": 11,
+       "plan": "plan_2d518fb81f194603b586fdb3923700d1",
+       "keeps_material": false,
+       "partial_result": null,
+       "score_change": null,
+       "message": "正在播放按本轮编排生成的 MRT2 伴奏。",
+       "decision_source": "llm",
+       "timing": "when_ready",
+       "playback": {
+        "bar": 11,
+        "sample": 646800,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "REMOVE_LAYER",
+         "parameters": {},
+         "scope": "gm_4",
+         "strength": 0.5
+        },
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_0",
+         "strength": 0.5
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "gm_0",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "playing",
+        "layer:gm_33"
+       ],
+       "reason": "把电钢琴垫换成同样的普通钢琴（Piano 1）来演奏同样的和声与节奏型；贝斯、鼓组与速度不变。",
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "strategy": "RESPOND",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_3559c208c25c405baed6cdd335edcc88"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 37067,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9895,
+          "completion_tokens": 192,
+          "total_tokens": 10087
+         },
+         "reply": "{\"strategy\":\"RESPOND\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"playing\",\"layer:gm_33\"],\"actions\":[{\"action\":\"REMOVE_LAYER\",\"scope\":\"gm_4\",\"strength\":0.5,\"parameters\":{}},{\"action\":\"INTRODUCE_LAYER\",\"scope\":\"gm_0\",\"strength\":0.5,\"parameters\":{}},{\"action\":\"ADJUST_FEEL\",\"scope\":\"gm_0\",\"strength\":0.5,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":0}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"把电钢琴垫换成同样的普通钢琴（Piano 1）来演奏同样的和声与节奏型；贝斯、鼓组与速度不变。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 9357,
+       "schema_chars": 9069,
+       "request_chars": 37067,
+       "elapsed_ms": 1821.57,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "REMOVE_LAYER",
+         "parameters": {},
+         "scope": "gm_4",
+         "strength": 0.5
+        },
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_0",
+         "strength": 0.5
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "gm_0",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 11,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "playing",
+        "layer:gm_33"
+       ],
+       "reason": "把电钢琴垫换成同样的普通钢琴（Piano 1）来演奏同样的和声与节奏型；贝斯、鼓组与速度不变。",
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "strategy": "RESPOND",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_3559c208c25c405baed6cdd335edcc88"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 11,
+       "start_sample": 646800,
+       "enqueue_deadline_sample": 639082,
+       "decision_deadline_sample": 528832
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "llm",
+       "prepared_notes": 56,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 6950.89,
+      "arrangement": {
+       "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+       "backend": "synth",
+       "source": "llm",
+       "requested_model": "deepseek-flash",
+       "status": "accepted",
+       "model": "deepseek-flash",
+       "usage": {
+        "prompt_tokens": 2287,
+        "completion_tokens": 945,
+        "total_tokens": 3232
+       },
+       "reply": "{\"notes\":[{\"instrument\":\"gm_0\",\"pitch\":48,\"start\":0,\"duration\":1.5,\"velocity\":70},{\"instrument\":\"gm_0\",\"pitch\":52,\"start\":0,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":0,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":60,\"start\":0,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"gm_0\",\"pitch\":64,\"start\":0.75,\"duration\":0.75,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":67,\"start\":1.5,\"duration\":1.0,\"velocity\":62},{\"instrument\":\"gm_0\",\"pitch\":48,\"start\":2.5,\"duration\":0.5,\"velocity\":66},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":2.5,\"duration\":0.5,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":52,\"start\":3.0,\"duration\":1.0,\"velocity\":64},{\"instrument\":\"gm_0\",\"pitch\":48,\"start\":4,\"duration\":1.5,\"velocity\":70},{\"instrument\":\"gm_0\",\"pitch\":52,\"start\":4,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":4,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":60,\"start\":4,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"gm_0\",\"pitch\":64,\"start\":4.75,\"duration\":0.75,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":67,\"start\":5.5,\"duration\":1.0,\"velocity\":62},{\"instrument\":\"gm_0\",\"pitch\":48,\"start\":6.5,\"duration\":0.5,\"velocity\":66},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":6.5,\"duration\":0.5,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":52,\"start\":7.0,\"duration\":1.0,\"velocity\":64},{\"instrument\":\"gm_0\",\"pitch\":53,\"start\":8,\"duration\":1.5,\"velocity\":70},{\"instrument\":\"gm_0\",\"pitch\":57,\"start\":8,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":60,\"start\":8,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":65,\"start\":8,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"gm_0\",\"pitch\":69,\"start\":8.75,\"duration\":0.75,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":72,\"start\":9.5,\"duration\":1.0,\"velocity\":62},{\"instrument\":\"gm_0\",\"pitch\":53,\"start\":10.5,\"duration\":0.5,\"velocity\":66},{\"instrument\":\"gm_0\",\"pitch\":60,\"start\":10.5,\"duration\":0.5,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":57,\"start\":11.0,\"duration\":1.0,\"velocity\":64},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":12,\"duration\":1.5,\"velocity\":70},{\"instrument\":\"gm_0\",\"pitch\":59,\"start\":12,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":62,\"start\":12,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":67,\"start\":12,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"gm_0\",\"pitch\":71,\"start\":12.75,\"duration\":0.75,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":74,\"start\":13.5,\"duration\":1.0,\"velocity\":62},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":14.5,\"duration\":0.5,\"velocity\":66},{\"instrument\":\"gm_0\",\"pitch\":62,\"start\":14.5,\"duration\":0.5,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":59,\"start\":15.0,\"duration\":1.0,\"velocity\":64}]}",
+       "reply_truncated": false,
+       "output": {
+        "notes": [
+         {
+          "instrument": "gm_0",
+          "pitch": 48,
+          "start": 0,
+          "duration": 1.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 52,
+          "start": 0,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 0,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 60,
+          "start": 0,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 64,
+          "start": 0.75,
+          "duration": 0.75,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 67,
+          "start": 1.5,
+          "duration": 1.0,
+          "velocity": 62
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 48,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 66
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 52,
+          "start": 3.0,
+          "duration": 1.0,
+          "velocity": 64
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 48,
+          "start": 4,
+          "duration": 1.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 52,
+          "start": 4,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 4,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 60,
+          "start": 4,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 64,
+          "start": 4.75,
+          "duration": 0.75,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 67,
+          "start": 5.5,
+          "duration": 1.0,
+          "velocity": 62
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 48,
+          "start": 6.5,
+          "duration": 0.5,
+          "velocity": 66
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 6.5,
+          "duration": 0.5,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 52,
+          "start": 7.0,
+          "duration": 1.0,
+          "velocity": 64
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 53,
+          "start": 8,
+          "duration": 1.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 57,
+          "start": 8,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 60,
+          "start": 8,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 65,
+          "start": 8,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 69,
+          "start": 8.75,
+          "duration": 0.75,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 72,
+          "start": 9.5,
+          "duration": 1.0,
+          "velocity": 62
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 53,
+          "start": 10.5,
+          "duration": 0.5,
+          "velocity": 66
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 60,
+          "start": 10.5,
+          "duration": 0.5,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 57,
+          "start": 11.0,
+          "duration": 1.0,
+          "velocity": 64
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 12,
+          "duration": 1.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 59,
+          "start": 12,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 62,
+          "start": 12,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 67,
+          "start": 12,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 71,
+          "start": 12.75,
+          "duration": 0.75,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 74,
+          "start": 13.5,
+          "duration": 1.0,
+          "velocity": 62
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 14.5,
+          "duration": 0.5,
+          "velocity": 66
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 62,
+          "start": 14.5,
+          "duration": 0.5,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 59,
+          "start": 15.0,
+          "duration": 1.0,
+          "velocity": 64
+         }
+        ]
+       },
+       "elapsed_ms": 5102.1
+      },
+      "playback_receipt": {
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+       "bar": 11,
+       "start_sample": 646800
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 0.06428571428571428,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 90,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj7"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "dom7"
+          },
+          {
+           "offset": 0,
+           "quality": "maj7"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_4",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_33",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "electric piano accompaniment, bass accompaniment, instrumental"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "同一双手换到普通钢琴上，按的还是那些音。"
+       },
+       "rhythm": {
+        "tempo_bpm": 90.0,
+        "onset_beats": [
+         0.0,
+         0.75,
+         1.5,
+         2.5,
+         3.0
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "state_version": 3,
+       "transport": {
+        "bar": 11,
+        "beat": 0.0,
+        "next_bar": 12,
+        "beats_per_bar": 4,
+        "tempo_bpm": 90,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj7"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "dom7"
+          },
+          {
+           "offset": 0,
+           "quality": "maj7"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 11
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_4",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_33",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "electric piano accompaniment, bass accompaniment, instrumental"
+       },
+       "interaction": {
+        "strategy": "RESPOND",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "同一双手换到普通钢琴上，按的还是那些音。"
+       },
+       "rhythm": {
+        "tempo_bpm": 90.0,
+        "onset_beats": [
+         0.0,
+         0.75,
+         1.5,
+         2.5,
+         3.0
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 824513,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "electric piano 1, electric bass (finger), electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        980,
+        4,
+        872,
+        436,
+        983,
+        172,
+        750,
+        890,
+        855,
+        200,
+        789
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.27,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 57.649,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 107,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 5,
+        "gm_4": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1172.829,
+       "frame_p95_ms": 20.239
+      },
+      {
+       "bar": 5,
+       "plan_id": null,
+       "style_prompt": "electric piano 1, electric bass (finger), electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        980,
+        4,
+        872,
+        436,
+        983,
+        172,
+        750,
+        890,
+        855,
+        200,
+        789
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.049,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 15.942,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 106,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 5,
+        "gm_4": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1060.654,
+       "frame_p95_ms": 16.381
+      },
+      {
+       "bar": 6,
+       "plan_id": null,
+       "style_prompt": "electric piano 1, electric bass (finger), electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        980,
+        4,
+        872,
+        436,
+        983,
+        172,
+        750,
+        890,
+        855,
+        200,
+        789
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.128,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 41.641,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 106,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 5,
+        "gm_4": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1199.876,
+       "frame_p95_ms": 25.308
+      },
+      {
+       "bar": 7,
+       "plan_id": null,
+       "style_prompt": "electric piano 1, electric bass (finger), electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        980,
+        4,
+        872,
+        436,
+        983,
+        172,
+        750,
+        890,
+        855,
+        200,
+        789
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.151,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.072,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 107,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 5,
+        "gm_4": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1157.766,
+       "frame_p95_ms": 19.89
+      },
+      {
+       "bar": 8,
+       "plan_id": null,
+       "style_prompt": "electric piano 1, electric bass (finger), electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        980,
+        4,
+        872,
+        436,
+        983,
+        172,
+        750,
+        890,
+        855,
+        200,
+        789
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.276,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 35.063,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 106,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 5,
+        "gm_4": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1114.664,
+       "frame_p95_ms": 19.547
+      },
+      {
+       "bar": 9,
+       "plan_id": null,
+       "style_prompt": "electric piano 1, electric bass (finger), electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        980,
+        4,
+        872,
+        436,
+        983,
+        172,
+        750,
+        890,
+        855,
+        200,
+        789
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.28,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 59.311,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 106,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 5,
+        "gm_4": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1172.454,
+       "frame_p95_ms": 20.468
+      },
+      {
+       "bar": 10,
+       "plan_id": null,
+       "style_prompt": "electric piano 1, electric bass (finger), electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        980,
+        4,
+        872,
+        436,
+        983,
+        172,
+        750,
+        890,
+        855,
+        200,
+        789
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.268,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 34.938,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 107,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 5,
+        "gm_4": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1121.795,
+       "frame_p95_ms": 17.801
+      },
+      {
+       "bar": 11,
+       "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+       "style_prompt": "electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        108,
+        762,
+        410,
+        411,
+        693,
+        877,
+        582,
+        890,
+        797,
+        999,
+        459
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 73.012,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 101.706,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 220,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1182.081,
+       "frame_p95_ms": 18.849
+      },
+      {
+       "bar": 12,
+       "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+       "style_prompt": "electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        108,
+        762,
+        410,
+        411,
+        693,
+        877,
+        582,
+        890,
+        797,
+        999,
+        459
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.263,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 52.883,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 221,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1161.96,
+       "frame_p95_ms": 20.23
+      },
+      {
+       "bar": 13,
+       "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+       "style_prompt": "electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        108,
+        762,
+        410,
+        411,
+        693,
+        877,
+        582,
+        890,
+        797,
+        999,
+        459
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.213,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.523,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 222,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1164.586,
+       "frame_p95_ms": 20.068
+      },
+      {
+       "bar": 14,
+       "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+       "style_prompt": "electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        108,
+        762,
+        410,
+        411,
+        693,
+        877,
+        582,
+        890,
+        797,
+        999,
+        459
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.194,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.962,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 220,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1148.513,
+       "frame_p95_ms": 20.012
+      },
+      {
+       "bar": 15,
+       "plan_id": null,
+       "style_prompt": "electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        108,
+        762,
+        410,
+        411,
+        693,
+        877,
+        582,
+        890,
+        797,
+        999,
+        459
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.269,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 52.788,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 221,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1160.342,
+       "frame_p95_ms": 19.46
+      }
+     ],
+     "generated_frames": 1067,
+     "frames_over_40ms": 10,
+     "replayed_bars": 5
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 2,
+     "plan_count": 1,
+     "turn_count": 2
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2543,
+      "completion_tokens": 354,
+      "total_tokens": 2897
+     },
+     "reply": "{\n  \"tempo_bpm\": 90,\n  \"rhythm_steps\": [0, 3, 6, 10, 12],\n  \"tonic\": 0,\n  \"mode\": \"major\",\n  \"chords\": [\n    {\"offset\": 0, \"quality\": \"maj7\"},\n    {\"offset\": 5, \"quality\": \"maj\"},\n    {\"offset\": 7, \"quality\": \"dom7\"},\n    {\"offset\": 0, \"quality\": \"maj7\"}\n  ],\n  \"instruments\": [\"gm_4\", \"gm_33\"],\n  \"reason\": \"根据「电钢琴垫着、低音陪着」的要求，选用电钢琴（gm_4）作和声垫底、指弹贝斯（gm_33）提供低音线条，二重奏简洁贴合。速度未指定，取中速偏慢的90 BPM，便于电钢琴的柔和铺陈与贝斯的稳定律动。调性与调式未锁定，定为C大调（tonic=0，mode=major），明亮且易演奏。和声进行设计为C大七→F大→G属七→C大七（I–IV–V–I），温暖舒缓，符合「小曲」气质。节奏网格采用4/4拍下的轻切分型，落点0、3、6、10、12（即第1拍正拍、第2拍反拍、第3拍正拍、第4拍反拍及下一拍正拍前的切分），驱动感适中。鼓组未要求且用户仅指定键盘与贝斯，故不加入。\"\n}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "gm_4",
+       "label": "E.Piano 1"
+      },
+      {
+       "name": "gm_33",
+       "label": "Fingered Bass"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 90,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       0.75,
+       1.5,
+       2.5,
+       3.0
+      ],
+      "beats_per_bar": 4
+     },
+     "reason": "以E.Piano 1、Fingered Bass开场，90 BPM，C major。和弦依次为Cmaj7、F、G7、Cmaj7。",
+     "model_reason": "根据「电钢琴垫着、低音陪着」的要求，选用电钢琴（gm_4）作和声垫底、指弹贝斯（gm_33）提供低音线条，二重奏简洁贴合。速度未指定，取中速偏慢的90 BPM，便于电钢琴的柔和铺陈与贝斯的稳定律动。调性与调式未锁定，定为C大调（tonic=0，mode=major），明亮且易演奏。和声进行设计为C大七→F大→G属七→C大七（I–IV–V–I），温暖舒缓，符合「小曲」气质。节奏网格采用4/4拍下的轻切分型，落点0、3、6、10、12（即第1拍正拍、第2拍反拍、第3拍正拍、第4拍反拍及下一拍正拍前的切分），驱动感适中。鼓组未要求且用户仅指定键盘与贝斯，故不加入。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_4054728ee3c54a50bd464db75daef984",
+       "event_type": "speech",
+       "payload": {
+        "text": "给我电钢琴垫着、低音陪着的小曲。"
+       },
+       "provenance": {
+        "original_text": "给我电钢琴垫着、低音陪着的小曲。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "我还是喜欢开头那台电钢琴，换回来，低音继续。",
+   "request": {
+    "session": "67ee8aea12714145a5d5459274f92ceb",
+    "input": {
+     "target": "band",
+     "text": "我还是喜欢开头那台电钢琴，换回来，低音继续。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_95b9e43cbecc4024b5ea3379ba6b640b",
+     "text": "我还是喜欢开头那台电钢琴，换回来，低音继续。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    22,
+    23,
+    24,
+    25
+   ],
+   "audio": [
+    "bar_022.ogg",
+    "bar_023.ogg",
+    "bar_024.ogg",
+    "bar_025.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "67ee8aea12714145a5d5459274f92ceb",
+     "state_version": 5,
+     "transport": {
+      "bar": 25,
+      "beat": 0.4626530612244898,
+      "next_bar": 26,
+      "beats_per_bar": 4,
+      "tempo_bpm": 90,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "maj7"
+        },
+        {
+         "offset": 5,
+         "quality": "maj"
+        },
+        {
+         "offset": 7,
+         "quality": "dom7"
+        },
+        {
+         "offset": 0,
+         "quality": "maj7"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 25
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_4",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_33",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_0",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "electric piano accompaniment, bass accompaniment, instrumental"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "我还是喜欢开头那台电钢琴，换回来，低音继续。"
+     },
+     "rhythm": {
+      "tempo_bpm": 90.0,
+      "onset_beats": [
+       0.0,
+       0.75,
+       1.5,
+       2.5,
+       3.0
+      ],
+      "accents": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "beat_origin_s": 0.0,
+      "beats_per_bar": 4,
+      "confidence": 1.0
+     },
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 90,
+    "key": "C major",
+    "chord": "F",
+    "progression": [
+     "Cmaj7",
+     "F",
+     "G7",
+     "Cmaj7"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 25,
+     "start_sample": 1470000,
+     "end_sample": 1528800,
+     "tempo_bpm": 90,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 128000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADD_LAYER",
+        "parameters": {},
+        "scope": "gm_4",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 22,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_afa8ba7c143d49ddaebe67f6924683b8",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "playing",
+       "layer:gm_0"
+      ],
+      "reason": "把最初那台电钢琴（E.Piano 1）重新加回来垫着，指弹贝斯继续陪着，和声、速度与节奏都不动。",
+      "schema_version": "1.0.0",
+      "session_id": "67ee8aea12714145a5d5459274f92ceb",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_95b9e43cbecc4024b5ea3379ba6b640b"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 53,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 70,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 60,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 65,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 72,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 62,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 77,
+       "start": 0.0,
+       "duration": 1.75,
+       "velocity": 80,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 81,
+       "start": 0.0,
+       "duration": 1.75,
+       "velocity": 75,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 84,
+       "start": 0.0,
+       "duration": 1.75,
+       "velocity": 75,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 88,
+       "start": 0.0,
+       "duration": 1.75,
+       "velocity": 75,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 69,
+       "start": 0.75,
+       "duration": 0.75,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 48,
+       "start": 0.75,
+       "duration": 0.7,
+       "velocity": 56,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 1.0,
+       "velocity": 62,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 53,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 55,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 1.75,
+       "velocity": 80,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 79,
+       "start": 2.0,
+       "duration": 1.75,
+       "velocity": 75,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 83,
+       "start": 2.0,
+       "duration": 1.75,
+       "velocity": 75,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 86,
+       "start": 2.0,
+       "duration": 1.75,
+       "velocity": 75,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 53,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 66,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 41,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 62,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 57,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 64,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 48,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 56,
+       "instrument": "gm_33"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 26,
+     "start_sample": 1528800,
+     "end_sample": 1587600,
+     "tempo_bpm": 90,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 128000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 55,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 70,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 62,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 72,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 62,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 1.75,
+       "velocity": 80,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 1.75,
+       "velocity": 75,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 74,
+       "start": 0.0,
+       "duration": 1.75,
+       "velocity": 75,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 79,
+       "start": 0.0,
+       "duration": 1.75,
+       "velocity": 75,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 71,
+       "start": 0.75,
+       "duration": 0.75,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 50,
+       "start": 0.75,
+       "duration": 0.7,
+       "velocity": 56,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 74,
+       "start": 1.5,
+       "duration": 1.0,
+       "velocity": 62,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 55,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 55,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 71,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 80,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 74,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 75,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 79,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 75,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 83,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 75,
+       "instrument": "gm_4"
+      },
+      {
+       "pitch": 55,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 66,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 62,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 43,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 62,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 59,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 64,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 50,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 56,
+       "instrument": "gm_33"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_95b9e43cbecc4024b5ea3379ba6b640b",
+       "event_type": "speech",
+       "payload": {
+        "text": "我还是喜欢开头那台电钢琴，换回来，低音继续。"
+       },
+       "provenance": {
+        "original_text": "我还是喜欢开头那台电钢琴，换回来，低音继续。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_95b9e43cbecc4024b5ea3379ba6b640b",
+       "text": "我还是喜欢开头那台电钢琴，换回来，低音继续。",
+       "source": "text",
+       "status": "applied",
+       "bar": 22,
+       "plan": "plan_afa8ba7c143d49ddaebe67f6924683b8",
+       "keeps_material": false,
+       "partial_result": null,
+       "score_change": null,
+       "message": "正在播放按本轮编排生成的 MRT2 伴奏。",
+       "decision_source": "llm",
+       "timing": "when_ready",
+       "playback": {
+        "bar": 22,
+        "sample": 1293600,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "ADD_LAYER",
+         "parameters": {},
+         "scope": "gm_4",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 4,
+       "effective_at": {
+        "bar": 15,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_afa8ba7c143d49ddaebe67f6924683b8",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "playing",
+        "layer:gm_0"
+       ],
+       "reason": "把最初那台电钢琴（E.Piano 1）重新加回来垫着，指弹贝斯继续陪着，和声、速度与节奏都不动。",
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_95b9e43cbecc4024b5ea3379ba6b640b"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_afa8ba7c143d49ddaebe67f6924683b8",
+       "based_on_state_version": 4,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 41472,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 11440,
+          "completion_tokens": 170,
+          "total_tokens": 11610
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"playing\",\"layer:gm_33\",\"layer:gm_0\"],\"actions\":[{\"action\":\"REMOVE_LAYER\",\"scope\":\"gm_0\",\"strength\":0.5,\"parameters\":{}},{\"action\":\"ADD_LAYER\",\"scope\":\"gm_4\",\"strength\":0.5,\"parameters\":{}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"把普通钢琴（Piano 1）撤下，重新启用最初那台电钢琴（E.Piano 1）作铺垫；指弹贝斯继续陪伴，和声、速度与鼓组不变。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "invalid_output",
+         "validation_error": "plan violates preserved layer"
+        },
+        {
+         "attempt": 2,
+         "request_chars": 42166,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 11636,
+          "completion_tokens": 128,
+          "total_tokens": 11764
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"playing\",\"layer:gm_0\"],\"actions\":[{\"action\":\"ADD_LAYER\",\"scope\":\"gm_4\",\"strength\":0.5,\"parameters\":{}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"把最初那台电钢琴（E.Piano 1）重新加回来垫着，指弹贝斯继续陪着，和声、速度与节奏都不动。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 13186,
+       "schema_chars": 9115,
+       "request_chars": 41472,
+       "elapsed_ms": 3955.98,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "ADD_LAYER",
+         "parameters": {},
+         "scope": "gm_4",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 4,
+       "effective_at": {
+        "bar": 22,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_afa8ba7c143d49ddaebe67f6924683b8",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "playing",
+        "layer:gm_0"
+       ],
+       "reason": "把最初那台电钢琴（E.Piano 1）重新加回来垫着，指弹贝斯继续陪着，和声、速度与节奏都不动。",
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_95b9e43cbecc4024b5ea3379ba6b640b"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 22,
+       "start_sample": 1293600,
+       "enqueue_deadline_sample": 1285882,
+       "decision_deadline_sample": 1175632
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "llm",
+       "prepared_notes": 68,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 7839.2,
+      "arrangement": {
+       "plan_id": "plan_afa8ba7c143d49ddaebe67f6924683b8",
+       "backend": "synth",
+       "source": "llm",
+       "requested_model": "deepseek-flash",
+       "status": "accepted",
+       "model": "deepseek-flash",
+       "usage": {
+        "prompt_tokens": 2260,
+        "completion_tokens": 1073,
+        "total_tokens": 3333
+       },
+       "reply": "{\n  \"notes\": [\n    {\"instrument\": \"gm_4\", \"pitch\": 67, \"start\": 0.0, \"duration\": 1.75, \"velocity\": 80},\n    {\"instrument\": \"gm_4\", \"pitch\": 71, \"start\": 0.0, \"duration\": 1.75, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 74, \"start\": 0.0, \"duration\": 1.75, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 79, \"start\": 0.0, \"duration\": 1.75, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 71, \"start\": 2.0, \"duration\": 1.5, \"velocity\": 80},\n    {\"instrument\": \"gm_4\", \"pitch\": 74, \"start\": 2.0, \"duration\": 1.5, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 79, \"start\": 2.0, \"duration\": 1.5, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 83, \"start\": 2.0, \"duration\": 1.5, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 72, \"start\": 4.0, \"duration\": 3.75, \"velocity\": 80},\n    {\"instrument\": \"gm_4\", \"pitch\": 76, \"start\": 4.0, \"duration\": 3.75, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 79, \"start\": 4.0, \"duration\": 3.75, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 83, \"start\": 4.0, \"duration\": 3.75, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 76, \"start\": 8.0, \"duration\": 1.75, \"velocity\": 80},\n    {\"instrument\": \"gm_4\", \"pitch\": 79, \"start\": 8.0, \"duration\": 1.75, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 83, \"start\": 8.0, \"duration\": 1.75, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 86, \"start\": 8.0, \"duration\": 1.75, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 74, \"start\": 10.0, \"duration\": 1.5, \"velocity\": 80},\n    {\"instrument\": \"gm_4\", \"pitch\": 77, \"start\": 10.0, \"duration\": 1.5, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 81, \"start\": 10.0, \"duration\": 1.5, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 84, \"start\": 10.0, \"duration\": 1.5, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 77, \"start\": 12.0, \"duration\": 1.75, \"velocity\": 80},\n    {\"instrument\": \"gm_4\", \"pitch\": 81, \"start\": 12.0, \"duration\": 1.75, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 84, \"start\": 12.0, \"duration\": 1.75, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 88, \"start\": 12.0, \"duration\": 1.75, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 76, \"start\": 14.0, \"duration\": 1.75, \"velocity\": 80},\n    {\"instrument\": \"gm_4\", \"pitch\": 79, \"start\": 14.0, \"duration\": 1.75, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 83, \"start\": 14.0, \"duration\": 1.75, \"velocity\": 75},\n    {\"instrument\": \"gm_4\", \"pitch\": 86, \"start\": 14.0, \"duration\": 1.75, \"velocity\": 75}\n  ]\n}",
+       "reply_truncated": false,
+       "output": {
+        "notes": [
+         {
+          "instrument": "gm_4",
+          "pitch": 67,
+          "start": 0.0,
+          "duration": 1.75,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 71,
+          "start": 0.0,
+          "duration": 1.75,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 74,
+          "start": 0.0,
+          "duration": 1.75,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 79,
+          "start": 0.0,
+          "duration": 1.75,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 71,
+          "start": 2.0,
+          "duration": 1.5,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 74,
+          "start": 2.0,
+          "duration": 1.5,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 79,
+          "start": 2.0,
+          "duration": 1.5,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 83,
+          "start": 2.0,
+          "duration": 1.5,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 72,
+          "start": 4.0,
+          "duration": 3.75,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 76,
+          "start": 4.0,
+          "duration": 3.75,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 79,
+          "start": 4.0,
+          "duration": 3.75,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 83,
+          "start": 4.0,
+          "duration": 3.75,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 76,
+          "start": 8.0,
+          "duration": 1.75,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 79,
+          "start": 8.0,
+          "duration": 1.75,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 83,
+          "start": 8.0,
+          "duration": 1.75,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 86,
+          "start": 8.0,
+          "duration": 1.75,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 74,
+          "start": 10.0,
+          "duration": 1.5,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 77,
+          "start": 10.0,
+          "duration": 1.5,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 81,
+          "start": 10.0,
+          "duration": 1.5,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 84,
+          "start": 10.0,
+          "duration": 1.5,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 77,
+          "start": 12.0,
+          "duration": 1.75,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 81,
+          "start": 12.0,
+          "duration": 1.75,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 84,
+          "start": 12.0,
+          "duration": 1.75,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 88,
+          "start": 12.0,
+          "duration": 1.75,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 76,
+          "start": 14.0,
+          "duration": 1.75,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 79,
+          "start": 14.0,
+          "duration": 1.75,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 83,
+          "start": 14.0,
+          "duration": 1.75,
+          "velocity": 75
+         },
+         {
+          "instrument": "gm_4",
+          "pitch": 86,
+          "start": 14.0,
+          "duration": 1.75,
+          "velocity": 75
+         }
+        ]
+       },
+       "elapsed_ms": 3864.51
+      },
+      "playback_receipt": {
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "plan_id": "plan_afa8ba7c143d49ddaebe67f6924683b8",
+       "bar": 22,
+       "start_sample": 1293600
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "state_version": 4,
+       "transport": {
+        "bar": 14,
+        "beat": 0.08931972789115646,
+        "next_bar": 15,
+        "beats_per_bar": 4,
+        "tempo_bpm": 90,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj7"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "dom7"
+          },
+          {
+           "offset": 0,
+           "quality": "maj7"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 14
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_4",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_33",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "electric piano accompaniment, bass accompaniment, instrumental"
+       },
+       "interaction": {
+        "strategy": "RESPOND",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "我还是喜欢开头那台电钢琴，换回来，低音继续。"
+       },
+       "rhythm": {
+        "tempo_bpm": 90.0,
+        "onset_beats": [
+         0.0,
+         0.75,
+         1.5,
+         2.5,
+         3.0
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "state_version": 5,
+       "transport": {
+        "bar": 22,
+        "beat": 0.0,
+        "next_bar": 23,
+        "beats_per_bar": 4,
+        "tempo_bpm": 90,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj7"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "dom7"
+          },
+          {
+           "offset": 0,
+           "quality": "maj7"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 22
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_4",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_33",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "electric piano accompaniment, bass accompaniment, instrumental"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "我还是喜欢开头那台电钢琴，换回来，低音继续。"
+       },
+       "rhythm": {
+        "tempo_bpm": 90.0,
+        "onset_beats": [
+         0.0,
+         0.75,
+         1.5,
+         2.5,
+         3.0
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     },
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_3559c208c25c405baed6cdd335edcc88",
+       "event_type": "speech",
+       "payload": {
+        "text": "同一双手换到普通钢琴上，按的还是那些音。"
+       },
+       "provenance": {
+        "original_text": "同一双手换到普通钢琴上，按的还是那些音。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_3559c208c25c405baed6cdd335edcc88",
+       "text": "同一双手换到普通钢琴上，按的还是那些音。",
+       "source": "text",
+       "status": "applied",
+       "bar": 11,
+       "plan": "plan_2d518fb81f194603b586fdb3923700d1",
+       "keeps_material": false,
+       "partial_result": null,
+       "score_change": null,
+       "message": "正在播放按本轮编排生成的 MRT2 伴奏。",
+       "decision_source": "llm",
+       "timing": "when_ready",
+       "playback": {
+        "bar": 11,
+        "sample": 646800,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "REMOVE_LAYER",
+         "parameters": {},
+         "scope": "gm_4",
+         "strength": 0.5
+        },
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_0",
+         "strength": 0.5
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "gm_0",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "playing",
+        "layer:gm_33"
+       ],
+       "reason": "把电钢琴垫换成同样的普通钢琴（Piano 1）来演奏同样的和声与节奏型；贝斯、鼓组与速度不变。",
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "strategy": "RESPOND",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_3559c208c25c405baed6cdd335edcc88"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 37067,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9895,
+          "completion_tokens": 192,
+          "total_tokens": 10087
+         },
+         "reply": "{\"strategy\":\"RESPOND\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"playing\",\"layer:gm_33\"],\"actions\":[{\"action\":\"REMOVE_LAYER\",\"scope\":\"gm_4\",\"strength\":0.5,\"parameters\":{}},{\"action\":\"INTRODUCE_LAYER\",\"scope\":\"gm_0\",\"strength\":0.5,\"parameters\":{}},{\"action\":\"ADJUST_FEEL\",\"scope\":\"gm_0\",\"strength\":0.5,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":0}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"把电钢琴垫换成同样的普通钢琴（Piano 1）来演奏同样的和声与节奏型；贝斯、鼓组与速度不变。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 9357,
+       "schema_chars": 9069,
+       "request_chars": 37067,
+       "elapsed_ms": 1821.57,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "REMOVE_LAYER",
+         "parameters": {},
+         "scope": "gm_4",
+         "strength": 0.5
+        },
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_0",
+         "strength": 0.5
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "gm_0",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 11,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "playing",
+        "layer:gm_33"
+       ],
+       "reason": "把电钢琴垫换成同样的普通钢琴（Piano 1）来演奏同样的和声与节奏型；贝斯、鼓组与速度不变。",
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "strategy": "RESPOND",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_3559c208c25c405baed6cdd335edcc88"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 11,
+       "start_sample": 646800,
+       "enqueue_deadline_sample": 639082,
+       "decision_deadline_sample": 528832
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "llm",
+       "prepared_notes": 56,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 6950.89,
+      "arrangement": {
+       "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+       "backend": "synth",
+       "source": "llm",
+       "requested_model": "deepseek-flash",
+       "status": "accepted",
+       "model": "deepseek-flash",
+       "usage": {
+        "prompt_tokens": 2287,
+        "completion_tokens": 945,
+        "total_tokens": 3232
+       },
+       "reply": "{\"notes\":[{\"instrument\":\"gm_0\",\"pitch\":48,\"start\":0,\"duration\":1.5,\"velocity\":70},{\"instrument\":\"gm_0\",\"pitch\":52,\"start\":0,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":0,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":60,\"start\":0,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"gm_0\",\"pitch\":64,\"start\":0.75,\"duration\":0.75,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":67,\"start\":1.5,\"duration\":1.0,\"velocity\":62},{\"instrument\":\"gm_0\",\"pitch\":48,\"start\":2.5,\"duration\":0.5,\"velocity\":66},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":2.5,\"duration\":0.5,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":52,\"start\":3.0,\"duration\":1.0,\"velocity\":64},{\"instrument\":\"gm_0\",\"pitch\":48,\"start\":4,\"duration\":1.5,\"velocity\":70},{\"instrument\":\"gm_0\",\"pitch\":52,\"start\":4,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":4,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":60,\"start\":4,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"gm_0\",\"pitch\":64,\"start\":4.75,\"duration\":0.75,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":67,\"start\":5.5,\"duration\":1.0,\"velocity\":62},{\"instrument\":\"gm_0\",\"pitch\":48,\"start\":6.5,\"duration\":0.5,\"velocity\":66},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":6.5,\"duration\":0.5,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":52,\"start\":7.0,\"duration\":1.0,\"velocity\":64},{\"instrument\":\"gm_0\",\"pitch\":53,\"start\":8,\"duration\":1.5,\"velocity\":70},{\"instrument\":\"gm_0\",\"pitch\":57,\"start\":8,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":60,\"start\":8,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":65,\"start\":8,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"gm_0\",\"pitch\":69,\"start\":8.75,\"duration\":0.75,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":72,\"start\":9.5,\"duration\":1.0,\"velocity\":62},{\"instrument\":\"gm_0\",\"pitch\":53,\"start\":10.5,\"duration\":0.5,\"velocity\":66},{\"instrument\":\"gm_0\",\"pitch\":60,\"start\":10.5,\"duration\":0.5,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":57,\"start\":11.0,\"duration\":1.0,\"velocity\":64},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":12,\"duration\":1.5,\"velocity\":70},{\"instrument\":\"gm_0\",\"pitch\":59,\"start\":12,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":62,\"start\":12,\"duration\":1.5,\"velocity\":65},{\"instrument\":\"gm_0\",\"pitch\":67,\"start\":12,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"gm_0\",\"pitch\":71,\"start\":12.75,\"duration\":0.75,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":74,\"start\":13.5,\"duration\":1.0,\"velocity\":62},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":14.5,\"duration\":0.5,\"velocity\":66},{\"instrument\":\"gm_0\",\"pitch\":62,\"start\":14.5,\"duration\":0.5,\"velocity\":60},{\"instrument\":\"gm_0\",\"pitch\":59,\"start\":15.0,\"duration\":1.0,\"velocity\":64}]}",
+       "reply_truncated": false,
+       "output": {
+        "notes": [
+         {
+          "instrument": "gm_0",
+          "pitch": 48,
+          "start": 0,
+          "duration": 1.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 52,
+          "start": 0,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 0,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 60,
+          "start": 0,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 64,
+          "start": 0.75,
+          "duration": 0.75,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 67,
+          "start": 1.5,
+          "duration": 1.0,
+          "velocity": 62
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 48,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 66
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 52,
+          "start": 3.0,
+          "duration": 1.0,
+          "velocity": 64
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 48,
+          "start": 4,
+          "duration": 1.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 52,
+          "start": 4,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 4,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 60,
+          "start": 4,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 64,
+          "start": 4.75,
+          "duration": 0.75,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 67,
+          "start": 5.5,
+          "duration": 1.0,
+          "velocity": 62
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 48,
+          "start": 6.5,
+          "duration": 0.5,
+          "velocity": 66
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 6.5,
+          "duration": 0.5,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 52,
+          "start": 7.0,
+          "duration": 1.0,
+          "velocity": 64
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 53,
+          "start": 8,
+          "duration": 1.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 57,
+          "start": 8,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 60,
+          "start": 8,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 65,
+          "start": 8,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 69,
+          "start": 8.75,
+          "duration": 0.75,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 72,
+          "start": 9.5,
+          "duration": 1.0,
+          "velocity": 62
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 53,
+          "start": 10.5,
+          "duration": 0.5,
+          "velocity": 66
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 60,
+          "start": 10.5,
+          "duration": 0.5,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 57,
+          "start": 11.0,
+          "duration": 1.0,
+          "velocity": 64
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 12,
+          "duration": 1.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 59,
+          "start": 12,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 62,
+          "start": 12,
+          "duration": 1.5,
+          "velocity": 65
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 67,
+          "start": 12,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 71,
+          "start": 12.75,
+          "duration": 0.75,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 74,
+          "start": 13.5,
+          "duration": 1.0,
+          "velocity": 62
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 14.5,
+          "duration": 0.5,
+          "velocity": 66
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 62,
+          "start": 14.5,
+          "duration": 0.5,
+          "velocity": 60
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 59,
+          "start": 15.0,
+          "duration": 1.0,
+          "velocity": 64
+         }
+        ]
+       },
+       "elapsed_ms": 5102.1
+      },
+      "playback_receipt": {
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "plan_id": "plan_2d518fb81f194603b586fdb3923700d1",
+       "bar": 11,
+       "start_sample": 646800
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 0.06428571428571428,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 90,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj7"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "dom7"
+          },
+          {
+           "offset": 0,
+           "quality": "maj7"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_4",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_33",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "electric piano accompaniment, bass accompaniment, instrumental"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "同一双手换到普通钢琴上，按的还是那些音。"
+       },
+       "rhythm": {
+        "tempo_bpm": 90.0,
+        "onset_beats": [
+         0.0,
+         0.75,
+         1.5,
+         2.5,
+         3.0
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "state_version": 3,
+       "transport": {
+        "bar": 11,
+        "beat": 0.0,
+        "next_bar": 12,
+        "beats_per_bar": 4,
+        "tempo_bpm": 90,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj7"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "dom7"
+          },
+          {
+           "offset": 0,
+           "quality": "maj7"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 11
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_4",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_33",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "electric piano accompaniment, bass accompaniment, instrumental"
+       },
+       "interaction": {
+        "strategy": "RESPOND",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "同一双手换到普通钢琴上，按的还是那些音。"
+       },
+       "rhythm": {
+        "tempo_bpm": 90.0,
+        "onset_beats": [
+         0.0,
+         0.75,
+         1.5,
+         2.5,
+         3.0
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 1476801,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 15,
+       "plan_id": null,
+       "style_prompt": "electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        108,
+        762,
+        410,
+        411,
+        693,
+        877,
+        582,
+        890,
+        797,
+        999,
+        459
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.269,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 52.788,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 221,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1160.342,
+       "frame_p95_ms": 19.46
+      },
+      {
+       "bar": 16,
+       "plan_id": null,
+       "style_prompt": "electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        108,
+        762,
+        410,
+        411,
+        693,
+        877,
+        582,
+        890,
+        797,
+        999,
+        459
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.399,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 57.076,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 222,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1159.699,
+       "frame_p95_ms": 19.792
+      },
+      {
+       "bar": 17,
+       "plan_id": null,
+       "style_prompt": "electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        108,
+        762,
+        410,
+        411,
+        693,
+        877,
+        582,
+        890,
+        797,
+        999,
+        459
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.259,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.044,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 220,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1185.491,
+       "frame_p95_ms": 25.062
+      },
+      {
+       "bar": 18,
+       "plan_id": null,
+       "style_prompt": "electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        108,
+        762,
+        410,
+        411,
+        693,
+        877,
+        582,
+        890,
+        797,
+        999,
+        459
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.05,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.111,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 221,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1107.398,
+       "frame_p95_ms": 17.659
+      },
+      {
+       "bar": 19,
+       "plan_id": null,
+       "style_prompt": "electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        108,
+        762,
+        410,
+        411,
+        693,
+        877,
+        582,
+        890,
+        797,
+        999,
+        459
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.412,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 60.638,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 222,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1220.791,
+       "frame_p95_ms": 25.321
+      },
+      {
+       "bar": 20,
+       "plan_id": null,
+       "style_prompt": "electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        108,
+        762,
+        410,
+        411,
+        693,
+        877,
+        582,
+        890,
+        797,
+        999,
+        459
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.262,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 36.041,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 220,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1127.582,
+       "frame_p95_ms": 19.993
+      },
+      {
+       "bar": 21,
+       "plan_id": null,
+       "style_prompt": "electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        718,
+        108,
+        762,
+        410,
+        411,
+        693,
+        877,
+        582,
+        890,
+        797,
+        999,
+        459
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.27,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.676,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 221,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5
+       },
+       "frames": 67,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1169.342,
+       "frame_p95_ms": 20.386
+      },
+      {
+       "bar": 22,
+       "plan_id": "plan_afa8ba7c143d49ddaebe67f6924683b8",
+       "style_prompt": "electric piano 1, electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        767,
+        980,
+        640,
+        468,
+        451,
+        241,
+        988,
+        750,
+        6,
+        740,
+        545,
+        816
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 65.122,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 93.767,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 386,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5,
+        "gm_4": 8
+       },
+       "frames": 67,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1216.452,
+       "frame_p95_ms": 23.877
+      },
+      {
+       "bar": 23,
+       "plan_id": "plan_afa8ba7c143d49ddaebe67f6924683b8",
+       "style_prompt": "electric piano 1, electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        767,
+        980,
+        640,
+        468,
+        451,
+        241,
+        988,
+        750,
+        6,
+        740,
+        545,
+        816
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.233,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 45.784,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 468,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5,
+        "gm_4": 4
+       },
+       "frames": 66,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1182.07,
+       "frame_p95_ms": 19.67
+      },
+      {
+       "bar": 24,
+       "plan_id": "plan_afa8ba7c143d49ddaebe67f6924683b8",
+       "style_prompt": "electric piano 1, electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        767,
+        980,
+        640,
+        468,
+        451,
+        241,
+        988,
+        750,
+        6,
+        740,
+        545,
+        816
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.086,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 28.312,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 445,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5,
+        "gm_4": 8
+       },
+       "frames": 67,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1145.896,
+       "frame_p95_ms": 22.037
+      },
+      {
+       "bar": 25,
+       "plan_id": "plan_afa8ba7c143d49ddaebe67f6924683b8",
+       "style_prompt": "electric piano 1, electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        767,
+        980,
+        640,
+        468,
+        451,
+        241,
+        988,
+        750,
+        6,
+        740,
+        545,
+        816
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.187,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 30.21,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 67,
+        "pitch_cells": 458,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5,
+        "gm_4": 8
+       },
+       "frames": 67,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1119.009,
+       "frame_p95_ms": 18.37
+      },
+      {
+       "bar": 26,
+       "plan_id": null,
+       "style_prompt": "electric piano 1, electric bass (finger), acoustic grand piano, electric piano accompaniment, bass accompaniment, instrumental",
+       "style_tokens": [
+        767,
+        980,
+        640,
+        468,
+        451,
+        241,
+        988,
+        750,
+        6,
+        740,
+        545,
+        816
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.094,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 30.998,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 387,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 9,
+        "gm_33": 5,
+        "gm_4": 8
+       },
+       "frames": 66,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1080.234,
+       "frame_p95_ms": 16.473
+      }
+     ],
+     "generated_frames": 1800,
+     "frames_over_40ms": 15,
+     "replayed_bars": 7
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 3,
+     "plan_count": 2,
+     "turn_count": 3
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2543,
+      "completion_tokens": 354,
+      "total_tokens": 2897
+     },
+     "reply": "{\n  \"tempo_bpm\": 90,\n  \"rhythm_steps\": [0, 3, 6, 10, 12],\n  \"tonic\": 0,\n  \"mode\": \"major\",\n  \"chords\": [\n    {\"offset\": 0, \"quality\": \"maj7\"},\n    {\"offset\": 5, \"quality\": \"maj\"},\n    {\"offset\": 7, \"quality\": \"dom7\"},\n    {\"offset\": 0, \"quality\": \"maj7\"}\n  ],\n  \"instruments\": [\"gm_4\", \"gm_33\"],\n  \"reason\": \"根据「电钢琴垫着、低音陪着」的要求，选用电钢琴（gm_4）作和声垫底、指弹贝斯（gm_33）提供低音线条，二重奏简洁贴合。速度未指定，取中速偏慢的90 BPM，便于电钢琴的柔和铺陈与贝斯的稳定律动。调性与调式未锁定，定为C大调（tonic=0，mode=major），明亮且易演奏。和声进行设计为C大七→F大→G属七→C大七（I–IV–V–I），温暖舒缓，符合「小曲」气质。节奏网格采用4/4拍下的轻切分型，落点0、3、6、10、12（即第1拍正拍、第2拍反拍、第3拍正拍、第4拍反拍及下一拍正拍前的切分），驱动感适中。鼓组未要求且用户仅指定键盘与贝斯，故不加入。\"\n}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "gm_4",
+       "label": "E.Piano 1"
+      },
+      {
+       "name": "gm_33",
+       "label": "Fingered Bass"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 90,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       0.75,
+       1.5,
+       2.5,
+       3.0
+      ],
+      "beats_per_bar": 4
+     },
+     "reason": "以E.Piano 1、Fingered Bass开场，90 BPM，C major。和弦依次为Cmaj7、F、G7、Cmaj7。",
+     "model_reason": "根据「电钢琴垫着、低音陪着」的要求，选用电钢琴（gm_4）作和声垫底、指弹贝斯（gm_33）提供低音线条，二重奏简洁贴合。速度未指定，取中速偏慢的90 BPM，便于电钢琴的柔和铺陈与贝斯的稳定律动。调性与调式未锁定，定为C大调（tonic=0，mode=major），明亮且易演奏。和声进行设计为C大七→F大→G属七→C大七（I–IV–V–I），温暖舒缓，符合「小曲」气质。节奏网格采用4/4拍下的轻切分型，落点0、3、6、10、12（即第1拍正拍、第2拍反拍、第3拍正拍、第4拍反拍及下一拍正拍前的切分），驱动感适中。鼓组未要求且用户仅指定键盘与贝斯，故不加入。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_4054728ee3c54a50bd464db75daef984",
+       "event_type": "speech",
+       "payload": {
+        "text": "给我电钢琴垫着、低音陪着的小曲。"
+       },
+       "provenance": {
+        "original_text": "给我电钢琴垫着、低音陪着的小曲。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "67ee8aea12714145a5d5459274f92ceb",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  }
+ ],
+ "capture_errors": [],
+ "error": null,
+ "captured_bars": {
+  "0": "bar_000.ogg",
+  "1": "bar_001.ogg",
+  "2": "bar_002.ogg",
+  "3": "bar_003.ogg",
+  "4": "bar_004.ogg",
+  "5": "bar_005.ogg",
+  "6": "bar_006.ogg",
+  "7": "bar_007.ogg",
+  "8": "bar_008.ogg",
+  "9": "bar_009.ogg",
+  "10": "bar_010.ogg",
+  "11": "bar_011.ogg",
+  "12": "bar_012.ogg",
+  "13": "bar_013.ogg",
+  "14": "bar_014.ogg",
+  "15": "bar_015.ogg",
+  "16": "bar_016.ogg",
+  "17": "bar_017.ogg",
+  "18": "bar_018.ogg",
+  "19": "bar_019.ogg",
+  "20": "bar_020.ogg",
+  "21": "bar_021.ogg",
+  "22": "bar_022.ogg",
+  "23": "bar_023.ogg",
+  "24": "bar_024.ogg",
+  "25": "bar_025.ogg",
+  "26": "bar_026.ogg"
+ }
+}

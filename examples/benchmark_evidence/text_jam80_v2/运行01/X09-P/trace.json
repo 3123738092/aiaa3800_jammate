@@ -1,0 +1,6531 @@
+{
+ "session": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+ "steps": [
+  {
+   "turn": 1,
+   "text": "创作由吉他主奏、钢琴伴奏的舒缓音乐。",
+   "request": {
+    "opening": {
+     "target": "band",
+     "text": "创作由吉他主奏、钢琴伴奏的舒缓音乐。",
+     "rhythm_timing": "feel"
+    },
+    "opening_mode": "warm",
+    "bpm": null,
+    "tempo_hint": null,
+    "meter": "4/4",
+    "agent": "llm",
+    "arranger": "llm_all",
+    "llm_backend": "deepseek",
+    "renderer": "mrt2_stream",
+    "stream_lookahead": true
+   },
+   "http": 200,
+   "reply": {
+    "session": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+    "sample_rate": 22050,
+    "current_bar": null,
+    "bpm": 72,
+    "playing": true,
+    "feedback": null,
+    "meter": "4/4",
+    "key": "C major",
+    "chord": null,
+    "progression": [
+     "C",
+     "F",
+     "Am",
+     "G"
+    ],
+    "progression_index": null,
+    "last_applied": null,
+    "renderer": "mrt2_stream",
+    "preview_id": null,
+    "timbres": null,
+    "auto_preview_id": null,
+    "preview_status": null,
+    "opening_preview": null,
+    "layers": [
+     {
+      "name": "keys",
+      "active": true,
+      "density": 1.0
+     },
+     {
+      "name": "guitar",
+      "active": true,
+      "density": 1.0
+     }
+    ],
+    "next": {
+     "bar": 0,
+     "start": 0,
+     "end": 73500,
+     "bpm": 72,
+     "pcm_frames": 160000,
+     "following": {
+      "bar": 1,
+      "start": 73500,
+      "end": 147000,
+      "bpm": 72,
+      "pcm_frames": 160000
+     }
+    },
+    "llm_backend": "deepseek",
+    "llm_model": "deepseek-flash",
+    "opening": {
+     "mode": "warm",
+     "instruments": [
+      {
+       "name": "guitar",
+       "label": "木吉他"
+      },
+      {
+       "name": "keys",
+       "label": "键盘"
+      }
+     ],
+     "model": "deepseek-flash",
+     "reason": "以木吉他、键盘开场，72 BPM，C major。和弦依次为C、F、Am、G。",
+     "key": "C major",
+     "settings": {
+      "tempo_bpm": 72,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "progression": [
+      "C",
+      "F",
+      "Am",
+      "G"
+     ]
+    }
+   },
+   "observed_score_bars": {
+    "0": {
+     "bar_index": 0,
+     "start_sample": 0,
+     "end_sample": 73500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.493,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.493,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.493,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 67,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "1": {
+     "bar_index": 1,
+     "start_sample": 73500,
+     "end_sample": 147000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 65,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5060000000000002,
+       "duration": 1.5,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.5060000000000002,
+       "duration": 1.5,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5060000000000002,
+       "duration": 1.5,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 69,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 3.0060000000000002,
+       "duration": 0.65,
+       "velocity": 56,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 3.0060000000000002,
+       "duration": 0.65,
+       "velocity": 56,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 3.0060000000000002,
+       "duration": 0.65,
+       "velocity": 59,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 72,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "2": {
+     "bar_index": 2,
+     "start_sample": 147000,
+     "end_sample": 220500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 72,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 57,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 3.2560000000000002,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.2560000000000002,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 3.2560000000000002,
+       "duration": 0.65,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "3": {
+     "bar_index": 3,
+     "start_sample": 220500,
+     "end_sample": 294000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 59,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 67,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 55,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 62,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 61,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 59,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 62,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "audio": [
+    "bar_000.ogg",
+    "bar_001.ogg",
+    "bar_002.ogg",
+    "bar_003.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+     "state_version": 1,
+     "transport": {
+      "bar": 3,
+      "beat": 0.0046802721088435376,
+      "next_bar": 4,
+      "beats_per_bar": 4,
+      "tempo_bpm": 72,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "maj"
+        },
+        {
+         "offset": 5,
+         "quality": "maj"
+        },
+        {
+         "offset": 9,
+         "quality": "min"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 3
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "guitar",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "soothing, guitar-led, piano accompaniment"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "创作由吉他主奏、钢琴伴奏的舒缓音乐。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 72,
+    "key": "C major",
+    "chord": "G",
+    "progression": [
+     "C",
+     "F",
+     "Am",
+     "G"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 3,
+     "start_sample": 220500,
+     "end_sample": 294000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 59,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 67,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 55,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 62,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 61,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 59,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 62,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 4,
+     "start_sample": 294000,
+     "end_sample": 367500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 71,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5060000000000002,
+       "duration": 0.65,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5060000000000002,
+       "duration": 0.65,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.5060000000000002,
+       "duration": 0.65,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "turns": [],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 220586,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": null,
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 68.691,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 92.453,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 161,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2426.641,
+       "frame_p95_ms": 35.665
+      },
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.049,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 31.904,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 174,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2364.037,
+       "frame_p95_ms": 32.922
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.057,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 31.266,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 169,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2131.903,
+       "frame_p95_ms": 32.762
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.241,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 32.691,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 151,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1880.298,
+       "frame_p95_ms": 32.739
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.234,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 35.282,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 157,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2390.38,
+       "frame_p95_ms": 34.64
+      }
+     ],
+     "generated_frames": 417,
+     "frames_over_40ms": 0,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 1,
+     "plan_count": 0,
+     "turn_count": 1
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2543,
+      "completion_tokens": 215,
+      "total_tokens": 2758
+     },
+     "reply": "{\n  \"tempo_bpm\": 72,\n  \"rhythm_steps\": [],\n  \"tonic\": 0,\n  \"mode\": \"major\",\n  \"chords\": [\n    {\"offset\": 0, \"quality\": \"maj\"},\n    {\"offset\": 5, \"quality\": \"maj\"},\n    {\"offset\": 9, \"quality\": \"min\"},\n    {\"offset\": 7, \"quality\": \"maj\"}\n  ],\n  \"instruments\": [\"guitar\", \"keys\"],\n  \"reason\": \"选择吉他为主奏、钢琴（keys）为伴奏，符合文本要求。舒缓音乐对应慢速，设为72 BPM。用户未指定调性，选C大调（tonic=0, mode=major）以便自然演奏。未提供哼唱或节奏锁定，故不设节奏网格，并用常见和弦进行I-V-vi-IV（C-G-Am-F）提供和声。未加入鼓、贝斯或其他乐器，以免偏离要求的编制。\"\n}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "guitar",
+       "label": "木吉他"
+      },
+      {
+       "name": "keys",
+       "label": "键盘"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 72,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以木吉他、键盘开场，72 BPM，C major。和弦依次为C、F、Am、G。",
+     "model_reason": "选择吉他为主奏、钢琴（keys）为伴奏，符合文本要求。舒缓音乐对应慢速，设为72 BPM。用户未指定调性，选C大调（tonic=0, mode=major）以便自然演奏。未提供哼唱或节奏锁定，故不设节奏网格，并用常见和弦进行I-V-vi-IV（C-G-Am-F）提供和声。未加入鼓、贝斯或其他乐器，以免偏离要求的编制。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_ef1a6d6712144a309ecb61c6d2bbc962",
+       "event_type": "speech",
+       "payload": {
+        "text": "创作由吉他主奏、钢琴伴奏的舒缓音乐。"
+       },
+       "provenance": {
+        "original_text": "创作由吉他主奏、钢琴伴奏的舒缓音乐。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "让吉他每句末音延长，同时降低钢琴电平。",
+   "request": {
+    "session": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+    "input": {
+     "target": "band",
+     "text": "让吉他每句末音延长，同时降低钢琴电平。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_d9a0fa5f32564d5aa294e4ba581844e7",
+     "text": "让吉他每句末音延长，同时降低钢琴电平。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "3": {
+     "bar_index": 3,
+     "start_sample": 220500,
+     "end_sample": 294000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 59,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 67,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 55,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 62,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 61,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 59,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 62,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "4": {
+     "bar_index": 4,
+     "start_sample": 294000,
+     "end_sample": 367500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 71,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5060000000000002,
+       "duration": 0.65,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5060000000000002,
+       "duration": 0.65,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.5060000000000002,
+       "duration": 0.65,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "5": {
+     "bar_index": 5,
+     "start_sample": 367500,
+     "end_sample": 441000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 65,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5030000000000001,
+       "duration": 1.5,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.5030000000000001,
+       "duration": 1.5,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5030000000000001,
+       "duration": 1.5,
+       "velocity": 67,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 69,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 3.003,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 3.003,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 3.003,
+       "duration": 0.65,
+       "velocity": 61,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 72,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "6": {
+     "bar_index": 6,
+     "start_sample": 441000,
+     "end_sample": 514500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 71,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 71,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 74,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 57,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 3.253,
+       "duration": 0.65,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.253,
+       "duration": 0.65,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 3.253,
+       "duration": 0.65,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "7": {
+     "bar_index": 7,
+     "start_sample": 514500,
+     "end_sample": 588000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 59,
+       "start": 0.49299999999999855,
+       "duration": 1.225,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 0.49299999999999855,
+       "duration": 1.225,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.49299999999999855,
+       "duration": 1.225,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 55,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 62,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 1.7429999999999986,
+       "duration": 0.65,
+       "velocity": 57,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 1.7429999999999986,
+       "duration": 0.65,
+       "velocity": 57,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 1.7429999999999986,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 59,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 62,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "8": {
+     "bar_index": 8,
+     "start_sample": 588000,
+     "end_sample": 661500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.503,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.503,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.503,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "9": {
+     "bar_index": 9,
+     "start_sample": 661500,
+     "end_sample": 735000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 65,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 1.5,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.5,
+       "duration": 1.5,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 1.5,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 69,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 3.0,
+       "duration": 0.65,
+       "velocity": 56,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 3.0,
+       "duration": 0.65,
+       "velocity": 56,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 3.0,
+       "duration": 0.65,
+       "velocity": 59,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 72,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "10": {
+     "bar_index": 10,
+     "start_sample": 735000,
+     "end_sample": 808500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0
+        },
+        "scope": "guitar",
+        "strength": 0.4
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "keys",
+        "strength": 0.4
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 10,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass",
+       "layer:lead"
+      ],
+      "reason": "吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。",
+      "schema_version": "1.0.0",
+      "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_d9a0fa5f32564d5aa294e4ba581844e7"
+      ],
+      "unresolved": [
+       "延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 57,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 41,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 41,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 43,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 70,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 64,
+       "start": 2,
+       "duration": 0.5,
+       "velocity": 68,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 62,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 57,
+       "start": 3,
+       "duration": 1,
+       "velocity": 66,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 3.25,
+       "duration": 0.65,
+       "velocity": 38,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.25,
+       "duration": 0.65,
+       "velocity": 38,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 3.25,
+       "duration": 0.65,
+       "velocity": 40,
+       "instrument": "keys"
+      }
+     ]
+    },
+    "11": {
+     "bar_index": 11,
+     "start_sample": 808500,
+     "end_sample": 882000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0
+        },
+        "scope": "guitar",
+        "strength": 0.4
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "keys",
+        "strength": 0.4
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 10,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass",
+       "layer:lead"
+      ],
+      "reason": "吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。",
+      "schema_version": "1.0.0",
+      "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_d9a0fa5f32564d5aa294e4ba581844e7"
+      ],
+      "unresolved": [
+       "延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 55,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 0.5060000000000002,
+       "duration": 1.225,
+       "velocity": 38,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 0.5060000000000002,
+       "duration": 1.225,
+       "velocity": 38,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.5060000000000002,
+       "duration": 1.225,
+       "velocity": 40,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 59,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 70,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 1.7560000000000002,
+       "duration": 0.65,
+       "velocity": 35,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 1.7560000000000002,
+       "duration": 0.65,
+       "velocity": 35,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 1.7560000000000002,
+       "duration": 0.65,
+       "velocity": 37,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 2,
+       "duration": 0.5,
+       "velocity": 68,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 62,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 55,
+       "start": 3,
+       "duration": 1,
+       "velocity": 66,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "12": {
+     "bar_index": 12,
+     "start_sample": 882000,
+     "end_sample": 955500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0
+        },
+        "scope": "guitar",
+        "strength": 0.4
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "keys",
+        "strength": 0.4
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 10,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass",
+       "layer:lead"
+      ],
+      "reason": "吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。",
+      "schema_version": "1.0.0",
+      "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_d9a0fa5f32564d5aa294e4ba581844e7"
+      ],
+      "unresolved": [
+       "延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 41,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 41,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 43,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 72,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 67,
+       "start": 2,
+       "duration": 0.5,
+       "velocity": 70,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5,
+       "duration": 0.65,
+       "velocity": 37,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.65,
+       "velocity": 37,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.5,
+       "duration": 0.65,
+       "velocity": 39,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 3,
+       "duration": 1,
+       "velocity": 68,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "13": {
+     "bar_index": 13,
+     "start_sample": 955500,
+     "end_sample": 1029000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0
+        },
+        "scope": "guitar",
+        "strength": 0.4
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "keys",
+        "strength": 0.4
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 10,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass",
+       "layer:lead"
+      ],
+      "reason": "吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。",
+      "schema_version": "1.0.0",
+      "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_d9a0fa5f32564d5aa294e4ba581844e7"
+      ],
+      "unresolved": [
+       "延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 53,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 0.4960000000000022,
+       "duration": 1.5,
+       "velocity": 38,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.4960000000000022,
+       "duration": 1.5,
+       "velocity": 38,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.4960000000000022,
+       "duration": 1.5,
+       "velocity": 40,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 57,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 70,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2,
+       "duration": 0.5,
+       "velocity": 68,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 57,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 62,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.996000000000002,
+       "duration": 0.65,
+       "velocity": 35,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 2.996000000000002,
+       "duration": 0.65,
+       "velocity": 35,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 2.996000000000002,
+       "duration": 0.65,
+       "velocity": 37,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 53,
+       "start": 3,
+       "duration": 1,
+       "velocity": 66,
+       "instrument": "guitar"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "audio": [
+    "bar_010.ogg",
+    "bar_011.ogg",
+    "bar_012.ogg",
+    "bar_013.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+     "state_version": 3,
+     "transport": {
+      "bar": 13,
+      "beat": 0.10089795918367347,
+      "next_bar": 14,
+      "beats_per_bar": 4,
+      "tempo_bpm": 72,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "maj"
+        },
+        {
+         "offset": 5,
+         "quality": "maj"
+        },
+        {
+         "offset": 9,
+         "quality": "min"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 13
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": true,
+        "level": 0.3,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "guitar",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "soothing, guitar-led, piano accompaniment"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "让吉他每句末音延长，同时降低钢琴电平。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 72,
+    "key": "C major",
+    "chord": "F",
+    "progression": [
+     "C",
+     "F",
+     "Am",
+     "G"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 13,
+     "start_sample": 955500,
+     "end_sample": 1029000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0
+        },
+        "scope": "guitar",
+        "strength": 0.4
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "keys",
+        "strength": 0.4
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 10,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass",
+       "layer:lead"
+      ],
+      "reason": "吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。",
+      "schema_version": "1.0.0",
+      "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_d9a0fa5f32564d5aa294e4ba581844e7"
+      ],
+      "unresolved": [
+       "延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 53,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 0.4960000000000022,
+       "duration": 1.5,
+       "velocity": 38,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.4960000000000022,
+       "duration": 1.5,
+       "velocity": 38,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.4960000000000022,
+       "duration": 1.5,
+       "velocity": 40,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 57,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 70,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2,
+       "duration": 0.5,
+       "velocity": 68,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 57,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 62,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.996000000000002,
+       "duration": 0.65,
+       "velocity": 35,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 2.996000000000002,
+       "duration": 0.65,
+       "velocity": 35,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 2.996000000000002,
+       "duration": 0.65,
+       "velocity": 37,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 53,
+       "start": 3,
+       "duration": 1,
+       "velocity": 66,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 14,
+     "start_sample": 1029000,
+     "end_sample": 1102500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 43,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 43,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 44,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 57,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 3.246000000000002,
+       "duration": 0.65,
+       "velocity": 39,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.246000000000002,
+       "duration": 0.65,
+       "velocity": 39,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 3.246000000000002,
+       "duration": 0.65,
+       "velocity": 41,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_d9a0fa5f32564d5aa294e4ba581844e7",
+       "event_type": "speech",
+       "payload": {
+        "text": "让吉他每句末音延长，同时降低钢琴电平。"
+       },
+       "provenance": {
+        "original_text": "让吉他每句末音延长，同时降低钢琴电平。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_d9a0fa5f32564d5aa294e4ba581844e7",
+       "text": "让吉他每句末音延长，同时降低钢琴电平。",
+       "source": "text",
+       "status": "applied",
+       "bar": 10,
+       "plan": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "keeps_material": false,
+       "partial_result": "吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。 延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。",
+       "score_change": null,
+       "message": "吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。 延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。",
+       "decision_source": "llm",
+       "timing": "when_ready",
+       "playback": {
+        "bar": 10,
+        "sample": 735000,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "guitar",
+         "strength": 0.4
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": -0.2
+         },
+         "scope": "keys",
+         "strength": 0.4
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "layer:drums",
+        "layer:bass",
+        "layer:lead"
+       ],
+       "reason": "吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。",
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_d9a0fa5f32564d5aa294e4ba581844e7"
+       ],
+       "unresolved": [
+        "延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。"
+       ],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 36608,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9703,
+          "completion_tokens": 227,
+          "total_tokens": 9930
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"layer:drums\",\"layer:bass\",\"layer:lead\"],\"actions\":[{\"action\":\"ADJUST_FEEL\",\"scope\":\"guitar\",\"strength\":0.4,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":0}},{\"action\":\"ADJUST_FEEL\",\"scope\":\"keys\",\"strength\":0.4,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":-0.2}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。\",\"unresolved\":[\"延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。\"],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 8977,
+       "schema_chars": 9030,
+       "request_chars": 36608,
+       "elapsed_ms": 1411.91,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "guitar",
+         "strength": 0.4
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": -0.2
+         },
+         "scope": "keys",
+         "strength": 0.4
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 10,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "layer:drums",
+        "layer:bass",
+        "layer:lead"
+       ],
+       "reason": "吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。",
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_d9a0fa5f32564d5aa294e4ba581844e7"
+       ],
+       "unresolved": [
+        "延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。"
+       ],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 10,
+       "start_sample": 735000,
+       "enqueue_deadline_sample": 727282,
+       "decision_deadline_sample": 617032
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "llm",
+       "prepared_notes": 44,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 3411.63,
+      "arrangement": {
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "backend": "synth",
+       "source": "llm",
+       "requested_model": "deepseek-flash",
+       "status": "accepted",
+       "model": "deepseek-flash",
+       "usage": {
+        "prompt_tokens": 2013,
+        "completion_tokens": 513,
+        "total_tokens": 2526
+       },
+       "reply": "{\"notes\":[{\"instrument\":\"guitar\",\"pitch\":57,\"start\":0,\"duration\":1.5,\"velocity\":64},{\"instrument\":\"guitar\",\"pitch\":60,\"start\":1.5,\"duration\":0.5,\"velocity\":70},{\"instrument\":\"guitar\",\"pitch\":64,\"start\":2,\"duration\":0.5,\"velocity\":68},{\"instrument\":\"guitar\",\"pitch\":60,\"start\":2.5,\"duration\":0.5,\"velocity\":62},{\"instrument\":\"guitar\",\"pitch\":57,\"start\":3,\"duration\":1,\"velocity\":66},{\"instrument\":\"guitar\",\"pitch\":55,\"start\":4,\"duration\":1.5,\"velocity\":64},{\"instrument\":\"guitar\",\"pitch\":59,\"start\":5.5,\"duration\":0.5,\"velocity\":70},{\"instrument\":\"guitar\",\"pitch\":62,\"start\":6,\"duration\":0.5,\"velocity\":68},{\"instrument\":\"guitar\",\"pitch\":59,\"start\":6.5,\"duration\":0.5,\"velocity\":62},{\"instrument\":\"guitar\",\"pitch\":55,\"start\":7,\"duration\":1,\"velocity\":66},{\"instrument\":\"guitar\",\"pitch\":60,\"start\":8,\"duration\":1.5,\"velocity\":66},{\"instrument\":\"guitar\",\"pitch\":64,\"start\":9.5,\"duration\":0.5,\"velocity\":72},{\"instrument\":\"guitar\",\"pitch\":67,\"start\":10,\"duration\":0.5,\"velocity\":70},{\"instrument\":\"guitar\",\"pitch\":64,\"start\":10.5,\"duration\":0.5,\"velocity\":64},{\"instrument\":\"guitar\",\"pitch\":60,\"start\":11,\"duration\":1,\"velocity\":68},{\"instrument\":\"guitar\",\"pitch\":53,\"start\":12,\"duration\":1.5,\"velocity\":64},{\"instrument\":\"guitar\",\"pitch\":57,\"start\":13.5,\"duration\":0.5,\"velocity\":70},{\"instrument\":\"guitar\",\"pitch\":60,\"start\":14,\"duration\":0.5,\"velocity\":68},{\"instrument\":\"guitar\",\"pitch\":57,\"start\":14.5,\"duration\":0.5,\"velocity\":62},{\"instrument\":\"guitar\",\"pitch\":53,\"start\":15,\"duration\":1,\"velocity\":66}]}",
+       "reply_truncated": false,
+       "output": {
+        "notes": [
+         {
+          "instrument": "guitar",
+          "pitch": 57,
+          "start": 0,
+          "duration": 1.5,
+          "velocity": 64
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 60,
+          "start": 1.5,
+          "duration": 0.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 64,
+          "start": 2,
+          "duration": 0.5,
+          "velocity": 68
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 60,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 62
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 57,
+          "start": 3,
+          "duration": 1,
+          "velocity": 66
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 55,
+          "start": 4,
+          "duration": 1.5,
+          "velocity": 64
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 59,
+          "start": 5.5,
+          "duration": 0.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 62,
+          "start": 6,
+          "duration": 0.5,
+          "velocity": 68
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 59,
+          "start": 6.5,
+          "duration": 0.5,
+          "velocity": 62
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 55,
+          "start": 7,
+          "duration": 1,
+          "velocity": 66
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 60,
+          "start": 8,
+          "duration": 1.5,
+          "velocity": 66
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 64,
+          "start": 9.5,
+          "duration": 0.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 67,
+          "start": 10,
+          "duration": 0.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 64,
+          "start": 10.5,
+          "duration": 0.5,
+          "velocity": 64
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 60,
+          "start": 11,
+          "duration": 1,
+          "velocity": 68
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 53,
+          "start": 12,
+          "duration": 1.5,
+          "velocity": 64
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 57,
+          "start": 13.5,
+          "duration": 0.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 60,
+          "start": 14,
+          "duration": 0.5,
+          "velocity": 68
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 57,
+          "start": 14.5,
+          "duration": 0.5,
+          "velocity": 62
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 53,
+          "start": 15,
+          "duration": 1,
+          "velocity": 66
+         }
+        ]
+       },
+       "elapsed_ms": 1987.5
+      },
+      "playback_receipt": {
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "bar": 10,
+       "start_sample": 735000
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 0.0046802721088435376,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 72,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "guitar",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "soothing, guitar-led, piano accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "让吉他每句末音延长，同时降低钢琴电平。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "state_version": 3,
+       "transport": {
+        "bar": 10,
+        "beat": 0.0,
+        "next_bar": 11,
+        "beats_per_bar": 4,
+        "tempo_bpm": 72,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 10
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": true,
+          "level": 0.3,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "guitar",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "soothing, guitar-led, piano accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "让吉他每句末音延长，同时降低钢琴电平。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 957354,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.241,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 32.691,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 151,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1880.298,
+       "frame_p95_ms": 32.739
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.234,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 35.282,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 157,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2390.38,
+       "frame_p95_ms": 34.64
+      },
+      {
+       "bar": 5,
+       "plan_id": null,
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.046,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 32.748,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 170,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1662.746,
+       "frame_p95_ms": 32.855
+      },
+      {
+       "bar": 6,
+       "plan_id": null,
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.242,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 37.212,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 171,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2395.819,
+       "frame_p95_ms": 32.875
+      },
+      {
+       "bar": 7,
+       "plan_id": null,
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.059,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 31.494,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 154,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2168.653,
+       "frame_p95_ms": 32.898
+      },
+      {
+       "bar": 8,
+       "plan_id": null,
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.249,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 37.304,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 158,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2240.183,
+       "frame_p95_ms": 35.114
+      },
+      {
+       "bar": 9,
+       "plan_id": null,
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.25,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 35.666,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 172,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2455.695,
+       "frame_p95_ms": 35.013
+      },
+      {
+       "bar": 10,
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "style_prompt": "soft keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        480,
+        628,
+        64,
+        696,
+        539,
+        320,
+        944,
+        84,
+        655,
+        416,
+        482
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 32.775,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 66.874,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 220,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 5,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1500.272,
+       "frame_p95_ms": 31.1
+      },
+      {
+       "bar": 11,
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "style_prompt": "soft keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        480,
+        628,
+        64,
+        696,
+        539,
+        320,
+        944,
+        84,
+        655,
+        416,
+        482
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.278,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 37.724,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 186,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 5,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2234.459,
+       "frame_p95_ms": 33.031
+      },
+      {
+       "bar": 12,
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "style_prompt": "soft keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        480,
+        628,
+        64,
+        696,
+        539,
+        320,
+        944,
+        84,
+        655,
+        416,
+        482
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.057,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 19.614,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 177,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 5,
+        "keys": 6
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1934.955,
+       "frame_p95_ms": 34.242
+      },
+      {
+       "bar": 13,
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "style_prompt": "soft keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        480,
+        628,
+        64,
+        696,
+        539,
+        320,
+        944,
+        84,
+        655,
+        416,
+        482
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.05,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.531,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 227,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 5,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1448.686,
+       "frame_p95_ms": 31.294
+      },
+      {
+       "bar": 14,
+       "plan_id": null,
+       "style_prompt": "soft keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        480,
+        628,
+        64,
+        696,
+        539,
+        320,
+        944,
+        84,
+        655,
+        416,
+        482
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.301,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 34.603,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 169,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2334.086,
+       "frame_p95_ms": 33.185
+      }
+     ],
+     "generated_frames": 1250,
+     "frames_over_40ms": 1,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 2,
+     "plan_count": 1,
+     "turn_count": 2
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2543,
+      "completion_tokens": 215,
+      "total_tokens": 2758
+     },
+     "reply": "{\n  \"tempo_bpm\": 72,\n  \"rhythm_steps\": [],\n  \"tonic\": 0,\n  \"mode\": \"major\",\n  \"chords\": [\n    {\"offset\": 0, \"quality\": \"maj\"},\n    {\"offset\": 5, \"quality\": \"maj\"},\n    {\"offset\": 9, \"quality\": \"min\"},\n    {\"offset\": 7, \"quality\": \"maj\"}\n  ],\n  \"instruments\": [\"guitar\", \"keys\"],\n  \"reason\": \"选择吉他为主奏、钢琴（keys）为伴奏，符合文本要求。舒缓音乐对应慢速，设为72 BPM。用户未指定调性，选C大调（tonic=0, mode=major）以便自然演奏。未提供哼唱或节奏锁定，故不设节奏网格，并用常见和弦进行I-V-vi-IV（C-G-Am-F）提供和声。未加入鼓、贝斯或其他乐器，以免偏离要求的编制。\"\n}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "guitar",
+       "label": "木吉他"
+      },
+      {
+       "name": "keys",
+       "label": "键盘"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 72,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以木吉他、键盘开场，72 BPM，C major。和弦依次为C、F、Am、G。",
+     "model_reason": "选择吉他为主奏、钢琴（keys）为伴奏，符合文本要求。舒缓音乐对应慢速，设为72 BPM。用户未指定调性，选C大调（tonic=0, mode=major）以便自然演奏。未提供哼唱或节奏锁定，故不设节奏网格，并用常见和弦进行I-V-vi-IV（C-G-Am-F）提供和声。未加入鼓、贝斯或其他乐器，以免偏离要求的编制。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_ef1a6d6712144a309ecb61c6d2bbc962",
+       "event_type": "speech",
+       "payload": {
+        "text": "创作由吉他主奏、钢琴伴奏的舒缓音乐。"
+       },
+       "provenance": {
+        "original_text": "创作由吉他主奏、钢琴伴奏的舒缓音乐。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "保留延长的末音，只把钢琴调回原响度。",
+   "request": {
+    "session": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+    "input": {
+     "target": "band",
+     "text": "保留延长的末音，只把钢琴调回原响度。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_9cc134b2bc174f4d9376c634939395d5",
+     "text": "保留延长的末音，只把钢琴调回原响度。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "13": {
+     "bar_index": 13,
+     "start_sample": 955500,
+     "end_sample": 1029000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0
+        },
+        "scope": "guitar",
+        "strength": 0.4
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "keys",
+        "strength": 0.4
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 10,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass",
+       "layer:lead"
+      ],
+      "reason": "吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。",
+      "schema_version": "1.0.0",
+      "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_d9a0fa5f32564d5aa294e4ba581844e7"
+      ],
+      "unresolved": [
+       "延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 53,
+       "start": 0,
+       "duration": 1.5,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 0.4960000000000022,
+       "duration": 1.5,
+       "velocity": 38,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.4960000000000022,
+       "duration": 1.5,
+       "velocity": 38,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.4960000000000022,
+       "duration": 1.5,
+       "velocity": 40,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 57,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 70,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2,
+       "duration": 0.5,
+       "velocity": 68,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 57,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 62,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.996000000000002,
+       "duration": 0.65,
+       "velocity": 35,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 2.996000000000002,
+       "duration": 0.65,
+       "velocity": 35,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 2.996000000000002,
+       "duration": 0.65,
+       "velocity": 37,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 53,
+       "start": 3,
+       "duration": 1,
+       "velocity": 66,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "14": {
+     "bar_index": 14,
+     "start_sample": 1029000,
+     "end_sample": 1102500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 43,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 43,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 44,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 57,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 3.246000000000002,
+       "duration": 0.65,
+       "velocity": 39,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.246000000000002,
+       "duration": 0.65,
+       "velocity": 39,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 3.246000000000002,
+       "duration": 0.65,
+       "velocity": 41,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "15": {
+     "bar_index": 15,
+     "start_sample": 1102500,
+     "end_sample": 1176000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 55,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 0.5030000000000001,
+       "duration": 1.225,
+       "velocity": 38,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 0.5030000000000001,
+       "duration": 1.225,
+       "velocity": 38,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.5030000000000001,
+       "duration": 1.225,
+       "velocity": 40,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 1.7530000000000001,
+       "duration": 0.65,
+       "velocity": 34,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 1.7530000000000001,
+       "duration": 0.65,
+       "velocity": 34,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 1.7530000000000001,
+       "duration": 0.65,
+       "velocity": 36,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 59,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 62,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "16": {
+     "bar_index": 16,
+     "start_sample": 1176000,
+     "end_sample": 1249500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0.2
+        },
+        "scope": "keys",
+        "strength": 0.4
+       }
+      ],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 16,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_04e582ef528342488352ed6a4fb5461f",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass",
+       "layer:lead",
+       "layer:guitar"
+      ],
+      "reason": "把钢琴电平从 0.3 还原到原来的 0.5（+0.2），吉他部分不做任何改动，之前句末延音的设置保持不动；速度、调性、和弦进行和鼓的律动都不变。",
+      "schema_version": "1.0.0",
+      "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_9cc134b2bc174f4d9376c634939395d5"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.495999999999995,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.495999999999995,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.495999999999995,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 67,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "17": {
+     "bar_index": 17,
+     "start_sample": 1249500,
+     "end_sample": 1323000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0.2
+        },
+        "scope": "keys",
+        "strength": 0.4
+       }
+      ],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 16,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_04e582ef528342488352ed6a4fb5461f",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass",
+       "layer:lead",
+       "layer:guitar"
+      ],
+      "reason": "把钢琴电平从 0.3 还原到原来的 0.5（+0.2），吉他部分不做任何改动，之前句末延音的设置保持不动；速度、调性、和弦进行和鼓的律动都不变。",
+      "schema_version": "1.0.0",
+      "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_9cc134b2bc174f4d9376c634939395d5"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.492999999999995,
+       "duration": 1.5,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.492999999999995,
+       "duration": 1.5,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.492999999999995,
+       "duration": 1.5,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 69,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.992999999999995,
+       "duration": 0.65,
+       "velocity": 56,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 2.992999999999995,
+       "duration": 0.65,
+       "velocity": 56,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 2.992999999999995,
+       "duration": 0.65,
+       "velocity": 59,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 72,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "18": {
+     "bar_index": 18,
+     "start_sample": 1323000,
+     "end_sample": 1396500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0.2
+        },
+        "scope": "keys",
+        "strength": 0.4
+       }
+      ],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 16,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_04e582ef528342488352ed6a4fb5461f",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass",
+       "layer:lead",
+       "layer:guitar"
+      ],
+      "reason": "把钢琴电平从 0.3 还原到原来的 0.5（+0.2），吉他部分不做任何改动，之前句末延音的设置保持不动；速度、调性、和弦进行和鼓的律动都不变。",
+      "schema_version": "1.0.0",
+      "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_9cc134b2bc174f4d9376c634939395d5"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 72,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 57,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 3.242999999999995,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.242999999999995,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 3.242999999999995,
+       "duration": 0.65,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "19": {
+     "bar_index": 19,
+     "start_sample": 1396500,
+     "end_sample": 1470000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0.2
+        },
+        "scope": "keys",
+        "strength": 0.4
+       }
+      ],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 16,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_04e582ef528342488352ed6a4fb5461f",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass",
+       "layer:lead",
+       "layer:guitar"
+      ],
+      "reason": "把钢琴电平从 0.3 还原到原来的 0.5（+0.2），吉他部分不做任何改动，之前句末延音的设置保持不动；速度、调性、和弦进行和鼓的律动都不变。",
+      "schema_version": "1.0.0",
+      "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_9cc134b2bc174f4d9376c634939395d5"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 55,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 0.5,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 0.5,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.5,
+       "duration": 1.225,
+       "velocity": 67,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 1.75,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 1.75,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 1.75,
+       "duration": 0.65,
+       "velocity": 61,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 59,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 62,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    16,
+    17,
+    18,
+    19
+   ],
+   "audio": [
+    "bar_016.ogg",
+    "bar_017.ogg",
+    "bar_018.ogg",
+    "bar_019.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+     "state_version": 5,
+     "transport": {
+      "bar": 19,
+      "beat": 0.09175510204081633,
+      "next_bar": 20,
+      "beats_per_bar": 4,
+      "tempo_bpm": 72,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "maj"
+        },
+        {
+         "offset": 5,
+         "quality": "maj"
+        },
+        {
+         "offset": 9,
+         "quality": "min"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 19
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "guitar",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "soothing, guitar-led, piano accompaniment"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "保留延长的末音，只把钢琴调回原响度。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 72,
+    "key": "C major",
+    "chord": "G",
+    "progression": [
+     "C",
+     "F",
+     "Am",
+     "G"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 19,
+     "start_sample": 1396500,
+     "end_sample": 1470000,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0.2
+        },
+        "scope": "keys",
+        "strength": 0.4
+       }
+      ],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 16,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_04e582ef528342488352ed6a4fb5461f",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass",
+       "layer:lead",
+       "layer:guitar"
+      ],
+      "reason": "把钢琴电平从 0.3 还原到原来的 0.5（+0.2），吉他部分不做任何改动，之前句末延音的设置保持不动；速度、调性、和弦进行和鼓的律动都不变。",
+      "schema_version": "1.0.0",
+      "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_9cc134b2bc174f4d9376c634939395d5"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 55,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 0.5,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 0.5,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.5,
+       "duration": 1.225,
+       "velocity": 67,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 1.75,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 1.75,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 1.75,
+       "duration": 0.65,
+       "velocity": 61,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 59,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 62,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 20,
+     "start_sample": 1470000,
+     "end_sample": 1543500,
+     "tempo_bpm": 72,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 160000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 71,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.492999999999995,
+       "duration": 0.65,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.492999999999995,
+       "duration": 0.65,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.492999999999995,
+       "duration": 0.65,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 67,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_9cc134b2bc174f4d9376c634939395d5",
+       "event_type": "speech",
+       "payload": {
+        "text": "保留延长的末音，只把钢琴调回原响度。"
+       },
+       "provenance": {
+        "original_text": "保留延长的末音，只把钢琴调回原响度。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_9cc134b2bc174f4d9376c634939395d5",
+       "text": "保留延长的末音，只把钢琴调回原响度。",
+       "source": "text",
+       "status": "applied",
+       "bar": 16,
+       "plan": "plan_04e582ef528342488352ed6a4fb5461f",
+       "keeps_material": false,
+       "partial_result": null,
+       "score_change": null,
+       "message": "正在播放按本轮编排生成的 MRT2 伴奏。",
+       "decision_source": "llm",
+       "timing": "prompt",
+       "playback": {
+        "bar": 16,
+        "sample": 1176000,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0.2
+         },
+         "scope": "keys",
+         "strength": 0.4
+        }
+       ],
+       "based_on_state_version": 4,
+       "effective_at": {
+        "bar": 14,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_04e582ef528342488352ed6a4fb5461f",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "layer:drums",
+        "layer:bass",
+        "layer:lead",
+        "layer:guitar"
+       ],
+       "reason": "把钢琴电平从 0.3 还原到原来的 0.5（+0.2），吉他部分不做任何改动，之前句末延音的设置保持不动；速度、调性、和弦进行和鼓的律动都不变。",
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_9cc134b2bc174f4d9376c634939395d5"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_04e582ef528342488352ed6a4fb5461f",
+       "based_on_state_version": 4,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 40558,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 11109,
+          "completion_tokens": 169,
+          "total_tokens": 11278
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"layer:drums\",\"layer:bass\",\"layer:lead\",\"layer:guitar\"],\"actions\":[{\"action\":\"ADJUST_FEEL\",\"scope\":\"keys\",\"strength\":0.4,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":0.2}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"把钢琴电平从 0.3 还原到原来的 0.5（+0.2），吉他部分不做任何改动，之前句末延音的设置保持不动；速度、调性、和弦进行和鼓的律动都不变。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 12455,
+       "schema_chars": 9030,
+       "request_chars": 40558,
+       "elapsed_ms": 1366.63,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0.2
+         },
+         "scope": "keys",
+         "strength": 0.4
+        }
+       ],
+       "based_on_state_version": 4,
+       "effective_at": {
+        "bar": 16,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_04e582ef528342488352ed6a4fb5461f",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "layer:drums",
+        "layer:bass",
+        "layer:lead",
+        "layer:guitar"
+       ],
+       "reason": "把钢琴电平从 0.3 还原到原来的 0.5（+0.2），吉他部分不做任何改动，之前句末延音的设置保持不动；速度、调性、和弦进行和鼓的律动都不变。",
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_9cc134b2bc174f4d9376c634939395d5"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 16,
+       "start_sample": 1176000,
+       "enqueue_deadline_sample": 1168282,
+       "decision_deadline_sample": 1058032
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "rule",
+       "prepared_notes": 40,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 1372.22,
+      "playback_receipt": {
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "plan_id": "plan_04e582ef528342488352ed6a4fb5461f",
+       "bar": 16,
+       "start_sample": 1176000
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "state_version": 4,
+       "transport": {
+        "bar": 13,
+        "beat": 0.10089795918367347,
+        "next_bar": 14,
+        "beats_per_bar": 4,
+        "tempo_bpm": 72,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 13
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": true,
+          "level": 0.3,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "guitar",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "soothing, guitar-led, piano accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "保留延长的末音，只把钢琴调回原响度。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "state_version": 5,
+       "transport": {
+        "bar": 16,
+        "beat": 0.0,
+        "next_bar": 17,
+        "beats_per_bar": 4,
+        "tempo_bpm": 72,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 16
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "guitar",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "soothing, guitar-led, piano accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "保留延长的末音，只把钢琴调回原响度。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     },
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_d9a0fa5f32564d5aa294e4ba581844e7",
+       "event_type": "speech",
+       "payload": {
+        "text": "让吉他每句末音延长，同时降低钢琴电平。"
+       },
+       "provenance": {
+        "original_text": "让吉他每句末音延长，同时降低钢琴电平。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_d9a0fa5f32564d5aa294e4ba581844e7",
+       "text": "让吉他每句末音延长，同时降低钢琴电平。",
+       "source": "text",
+       "status": "applied",
+       "bar": 10,
+       "plan": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "keeps_material": false,
+       "partial_result": "吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。 延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。",
+       "score_change": null,
+       "message": "吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。 延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。",
+       "decision_source": "llm",
+       "timing": "when_ready",
+       "playback": {
+        "bar": 10,
+        "sample": 735000,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "guitar",
+         "strength": 0.4
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": -0.2
+         },
+         "scope": "keys",
+         "strength": 0.4
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "layer:drums",
+        "layer:bass",
+        "layer:lead"
+       ],
+       "reason": "吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。",
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_d9a0fa5f32564d5aa294e4ba581844e7"
+       ],
+       "unresolved": [
+        "延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。"
+       ],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 36608,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9703,
+          "completion_tokens": 227,
+          "total_tokens": 9930
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"layer:drums\",\"layer:bass\",\"layer:lead\"],\"actions\":[{\"action\":\"ADJUST_FEEL\",\"scope\":\"guitar\",\"strength\":0.4,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":0}},{\"action\":\"ADJUST_FEEL\",\"scope\":\"keys\",\"strength\":0.4,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":-0.2}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。\",\"unresolved\":[\"延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。\"],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 8977,
+       "schema_chars": 9030,
+       "request_chars": 36608,
+       "elapsed_ms": 1411.91,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "guitar",
+         "strength": 0.4
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": -0.2
+         },
+         "scope": "keys",
+         "strength": 0.4
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 10,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "layer:drums",
+        "layer:bass",
+        "layer:lead"
+       ],
+       "reason": "吉他部分交给编曲器做局部处理（让句末音延长），整体电平保持不变；钢琴电平降低 0.2（0.5→0.3），使吉他更突出。速度、调性、和弦进行与鼓的律动都不动。",
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_d9a0fa5f32564d5aa294e4ba581844e7"
+       ],
+       "unresolved": [
+        "延音/连奏的具体实现由音符编曲器决定，最终效果以渲染结果为准。"
+       ],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 10,
+       "start_sample": 735000,
+       "enqueue_deadline_sample": 727282,
+       "decision_deadline_sample": 617032
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "llm",
+       "prepared_notes": 44,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 3411.63,
+      "arrangement": {
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "backend": "synth",
+       "source": "llm",
+       "requested_model": "deepseek-flash",
+       "status": "accepted",
+       "model": "deepseek-flash",
+       "usage": {
+        "prompt_tokens": 2013,
+        "completion_tokens": 513,
+        "total_tokens": 2526
+       },
+       "reply": "{\"notes\":[{\"instrument\":\"guitar\",\"pitch\":57,\"start\":0,\"duration\":1.5,\"velocity\":64},{\"instrument\":\"guitar\",\"pitch\":60,\"start\":1.5,\"duration\":0.5,\"velocity\":70},{\"instrument\":\"guitar\",\"pitch\":64,\"start\":2,\"duration\":0.5,\"velocity\":68},{\"instrument\":\"guitar\",\"pitch\":60,\"start\":2.5,\"duration\":0.5,\"velocity\":62},{\"instrument\":\"guitar\",\"pitch\":57,\"start\":3,\"duration\":1,\"velocity\":66},{\"instrument\":\"guitar\",\"pitch\":55,\"start\":4,\"duration\":1.5,\"velocity\":64},{\"instrument\":\"guitar\",\"pitch\":59,\"start\":5.5,\"duration\":0.5,\"velocity\":70},{\"instrument\":\"guitar\",\"pitch\":62,\"start\":6,\"duration\":0.5,\"velocity\":68},{\"instrument\":\"guitar\",\"pitch\":59,\"start\":6.5,\"duration\":0.5,\"velocity\":62},{\"instrument\":\"guitar\",\"pitch\":55,\"start\":7,\"duration\":1,\"velocity\":66},{\"instrument\":\"guitar\",\"pitch\":60,\"start\":8,\"duration\":1.5,\"velocity\":66},{\"instrument\":\"guitar\",\"pitch\":64,\"start\":9.5,\"duration\":0.5,\"velocity\":72},{\"instrument\":\"guitar\",\"pitch\":67,\"start\":10,\"duration\":0.5,\"velocity\":70},{\"instrument\":\"guitar\",\"pitch\":64,\"start\":10.5,\"duration\":0.5,\"velocity\":64},{\"instrument\":\"guitar\",\"pitch\":60,\"start\":11,\"duration\":1,\"velocity\":68},{\"instrument\":\"guitar\",\"pitch\":53,\"start\":12,\"duration\":1.5,\"velocity\":64},{\"instrument\":\"guitar\",\"pitch\":57,\"start\":13.5,\"duration\":0.5,\"velocity\":70},{\"instrument\":\"guitar\",\"pitch\":60,\"start\":14,\"duration\":0.5,\"velocity\":68},{\"instrument\":\"guitar\",\"pitch\":57,\"start\":14.5,\"duration\":0.5,\"velocity\":62},{\"instrument\":\"guitar\",\"pitch\":53,\"start\":15,\"duration\":1,\"velocity\":66}]}",
+       "reply_truncated": false,
+       "output": {
+        "notes": [
+         {
+          "instrument": "guitar",
+          "pitch": 57,
+          "start": 0,
+          "duration": 1.5,
+          "velocity": 64
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 60,
+          "start": 1.5,
+          "duration": 0.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 64,
+          "start": 2,
+          "duration": 0.5,
+          "velocity": 68
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 60,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 62
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 57,
+          "start": 3,
+          "duration": 1,
+          "velocity": 66
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 55,
+          "start": 4,
+          "duration": 1.5,
+          "velocity": 64
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 59,
+          "start": 5.5,
+          "duration": 0.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 62,
+          "start": 6,
+          "duration": 0.5,
+          "velocity": 68
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 59,
+          "start": 6.5,
+          "duration": 0.5,
+          "velocity": 62
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 55,
+          "start": 7,
+          "duration": 1,
+          "velocity": 66
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 60,
+          "start": 8,
+          "duration": 1.5,
+          "velocity": 66
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 64,
+          "start": 9.5,
+          "duration": 0.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 67,
+          "start": 10,
+          "duration": 0.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 64,
+          "start": 10.5,
+          "duration": 0.5,
+          "velocity": 64
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 60,
+          "start": 11,
+          "duration": 1,
+          "velocity": 68
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 53,
+          "start": 12,
+          "duration": 1.5,
+          "velocity": 64
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 57,
+          "start": 13.5,
+          "duration": 0.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 60,
+          "start": 14,
+          "duration": 0.5,
+          "velocity": 68
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 57,
+          "start": 14.5,
+          "duration": 0.5,
+          "velocity": 62
+         },
+         {
+          "instrument": "guitar",
+          "pitch": 53,
+          "start": 15,
+          "duration": 1,
+          "velocity": 66
+         }
+        ]
+       },
+       "elapsed_ms": 1987.5
+      },
+      "playback_receipt": {
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "bar": 10,
+       "start_sample": 735000
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 0.0046802721088435376,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 72,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "guitar",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "soothing, guitar-led, piano accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "让吉他每句末音延长，同时降低钢琴电平。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "state_version": 3,
+       "transport": {
+        "bar": 10,
+        "beat": 0.0,
+        "next_bar": 11,
+        "beats_per_bar": 4,
+        "tempo_bpm": 72,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 10
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": true,
+          "level": 0.3,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "guitar",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "soothing, guitar-led, piano accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "让吉他每句末音延长，同时降低钢琴电平。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 1398186,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 9,
+       "plan_id": null,
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.25,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 35.666,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 172,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2455.695,
+       "frame_p95_ms": 35.013
+      },
+      {
+       "bar": 10,
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "style_prompt": "soft keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        480,
+        628,
+        64,
+        696,
+        539,
+        320,
+        944,
+        84,
+        655,
+        416,
+        482
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 32.775,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 66.874,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 220,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 5,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1500.272,
+       "frame_p95_ms": 31.1
+      },
+      {
+       "bar": 11,
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "style_prompt": "soft keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        480,
+        628,
+        64,
+        696,
+        539,
+        320,
+        944,
+        84,
+        655,
+        416,
+        482
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.278,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 37.724,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 186,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 5,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2234.459,
+       "frame_p95_ms": 33.031
+      },
+      {
+       "bar": 12,
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "style_prompt": "soft keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        480,
+        628,
+        64,
+        696,
+        539,
+        320,
+        944,
+        84,
+        655,
+        416,
+        482
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.057,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 19.614,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 177,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 5,
+        "keys": 6
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1934.955,
+       "frame_p95_ms": 34.242
+      },
+      {
+       "bar": 13,
+       "plan_id": "plan_f876374f1c4d4eadb60d553c473545ce",
+       "style_prompt": "soft keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        480,
+        628,
+        64,
+        696,
+        539,
+        320,
+        944,
+        84,
+        655,
+        416,
+        482
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.05,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.531,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 227,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 5,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1448.686,
+       "frame_p95_ms": 31.294
+      },
+      {
+       "bar": 14,
+       "plan_id": null,
+       "style_prompt": "soft keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        480,
+        628,
+        64,
+        696,
+        539,
+        320,
+        944,
+        84,
+        655,
+        416,
+        482
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.301,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 34.603,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 169,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2334.086,
+       "frame_p95_ms": 33.185
+      },
+      {
+       "bar": 15,
+       "plan_id": null,
+       "style_prompt": "soft keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        480,
+        628,
+        64,
+        696,
+        539,
+        320,
+        944,
+        84,
+        655,
+        416,
+        482
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.046,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 19.491,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 154,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2224.102,
+       "frame_p95_ms": 33.175
+      },
+      {
+       "bar": 16,
+       "plan_id": "plan_04e582ef528342488352ed6a4fb5461f",
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 70.776,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 93.725,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 154,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2461.017,
+       "frame_p95_ms": 33.571
+      },
+      {
+       "bar": 17,
+       "plan_id": "plan_04e582ef528342488352ed6a4fb5461f",
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.057,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 23.082,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 173,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1575.179,
+       "frame_p95_ms": 32.964
+      },
+      {
+       "bar": 18,
+       "plan_id": "plan_04e582ef528342488352ed6a4fb5461f",
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.228,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 36.392,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 84,
+        "pitch_cells": 171,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 84,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1699.464,
+       "frame_p95_ms": 32.767
+      },
+      {
+       "bar": 19,
+       "plan_id": "plan_04e582ef528342488352ed6a4fb5461f",
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.257,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 38.057,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 154,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2262.912,
+       "frame_p95_ms": 35.368
+      },
+      {
+       "bar": 20,
+       "plan_id": null,
+       "style_prompt": "keyboards, acoustic guitar, soothing, guitar-led, piano accompaniment",
+       "style_tokens": [
+        611,
+        769,
+        997,
+        64,
+        696,
+        519,
+        823,
+        40,
+        736,
+        711,
+        276,
+        381
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.052,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 20.216,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 83,
+        "pitch_cells": 158,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 83,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 2081.779,
+       "frame_p95_ms": 32.731
+      }
+     ],
+     "generated_frames": 1750,
+     "frames_over_40ms": 1,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 3,
+     "plan_count": 2,
+     "turn_count": 3
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2543,
+      "completion_tokens": 215,
+      "total_tokens": 2758
+     },
+     "reply": "{\n  \"tempo_bpm\": 72,\n  \"rhythm_steps\": [],\n  \"tonic\": 0,\n  \"mode\": \"major\",\n  \"chords\": [\n    {\"offset\": 0, \"quality\": \"maj\"},\n    {\"offset\": 5, \"quality\": \"maj\"},\n    {\"offset\": 9, \"quality\": \"min\"},\n    {\"offset\": 7, \"quality\": \"maj\"}\n  ],\n  \"instruments\": [\"guitar\", \"keys\"],\n  \"reason\": \"选择吉他为主奏、钢琴（keys）为伴奏，符合文本要求。舒缓音乐对应慢速，设为72 BPM。用户未指定调性，选C大调（tonic=0, mode=major）以便自然演奏。未提供哼唱或节奏锁定，故不设节奏网格，并用常见和弦进行I-V-vi-IV（C-G-Am-F）提供和声。未加入鼓、贝斯或其他乐器，以免偏离要求的编制。\"\n}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "guitar",
+       "label": "木吉他"
+      },
+      {
+       "name": "keys",
+       "label": "键盘"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 72,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以木吉他、键盘开场，72 BPM，C major。和弦依次为C、F、Am、G。",
+     "model_reason": "选择吉他为主奏、钢琴（keys）为伴奏，符合文本要求。舒缓音乐对应慢速，设为72 BPM。用户未指定调性，选C大调（tonic=0, mode=major）以便自然演奏。未提供哼唱或节奏锁定，故不设节奏网格，并用常见和弦进行I-V-vi-IV（C-G-Am-F）提供和声。未加入鼓、贝斯或其他乐器，以免偏离要求的编制。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_ef1a6d6712144a309ecb61c6d2bbc962",
+       "event_type": "speech",
+       "payload": {
+        "text": "创作由吉他主奏、钢琴伴奏的舒缓音乐。"
+       },
+       "provenance": {
+        "original_text": "创作由吉他主奏、钢琴伴奏的舒缓音乐。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "c207b4b2ec1b40d0a31c7cc2b57f614e",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  }
+ ],
+ "capture_errors": [],
+ "error": null,
+ "captured_bars": {
+  "0": "bar_000.ogg",
+  "1": "bar_001.ogg",
+  "2": "bar_002.ogg",
+  "3": "bar_003.ogg",
+  "4": "bar_004.ogg",
+  "5": "bar_005.ogg",
+  "6": "bar_006.ogg",
+  "7": "bar_007.ogg",
+  "8": "bar_008.ogg",
+  "9": "bar_009.ogg",
+  "10": "bar_010.ogg",
+  "11": "bar_011.ogg",
+  "12": "bar_012.ogg",
+  "13": "bar_013.ogg",
+  "14": "bar_014.ogg",
+  "15": "bar_015.ogg",
+  "16": "bar_016.ogg",
+  "17": "bar_017.ogg",
+  "18": "bar_018.ogg",
+  "19": "bar_019.ogg",
+  "20": "bar_020.ogg"
+ }
+}

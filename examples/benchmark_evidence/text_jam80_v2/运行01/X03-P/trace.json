@@ -1,0 +1,5116 @@
+{
+ "session": "e6547617c68a49eea556d7512823f4b1",
+ "steps": [
+  {
+   "turn": 1,
+   "text": "创作轻力度、稀疏鼓点配贝斯的音乐。",
+   "request": {
+    "opening": {
+     "target": "band",
+     "text": "创作轻力度、稀疏鼓点配贝斯的音乐。",
+     "rhythm_timing": "feel"
+    },
+    "opening_mode": "warm",
+    "bpm": null,
+    "tempo_hint": null,
+    "meter": "4/4",
+    "agent": "llm",
+    "arranger": "llm_all",
+    "llm_backend": "deepseek",
+    "renderer": "mrt2_stream",
+    "stream_lookahead": true
+   },
+   "http": 200,
+   "reply": {
+    "session": "e6547617c68a49eea556d7512823f4b1",
+    "sample_rate": 22050,
+    "current_bar": null,
+    "bpm": 76,
+    "playing": true,
+    "feedback": null,
+    "meter": "4/4",
+    "key": "D minor",
+    "chord": null,
+    "progression": [
+     "Dm7",
+     "Gm7",
+     "A#maj7",
+     "Fmaj7"
+    ],
+    "progression_index": null,
+    "last_applied": null,
+    "renderer": "mrt2_stream",
+    "preview_id": null,
+    "timbres": null,
+    "auto_preview_id": null,
+    "preview_status": null,
+    "opening_preview": null,
+    "layers": [
+     {
+      "name": "drums",
+      "active": true,
+      "density": 1.0
+     },
+     {
+      "name": "bass",
+      "active": true,
+      "density": 1.0
+     }
+    ],
+    "next": {
+     "bar": 0,
+     "start": 0,
+     "end": 69632,
+     "bpm": 76,
+     "pcm_frames": 151580,
+     "following": {
+      "bar": 1,
+      "start": 69632,
+      "end": 139263,
+      "bpm": 76,
+      "pcm_frames": 151578
+     }
+    },
+    "llm_backend": "deepseek",
+    "llm_model": "deepseek-flash",
+    "opening": {
+     "mode": "warm",
+     "instruments": [
+      {
+       "name": "drums",
+       "label": "鼓组"
+      },
+      {
+       "name": "bass",
+       "label": "贝斯"
+      }
+     ],
+     "model": "deepseek-flash",
+     "reason": "以鼓组、贝斯开场，76 BPM，D minor。和弦依次为Dm7、Gm7、A#maj7、Fmaj7。",
+     "key": "D minor",
+     "settings": {
+      "tempo_bpm": 76,
+      "tempo_source": "model",
+      "key": "D minor",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       2.0
+      ],
+      "beats_per_bar": 4
+     },
+     "progression": [
+      "Dm7",
+      "Gm7",
+      "A#maj7",
+      "Fmaj7"
+     ]
+    }
+   },
+   "observed_score_bars": {
+    "0": {
+     "bar_index": 0,
+     "start_sample": 0,
+     "end_sample": 69632,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151580,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "1": {
+     "bar_index": 1,
+     "start_sample": 69632,
+     "end_sample": 139263,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151578,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 50,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "2": {
+     "bar_index": 2,
+     "start_sample": 139263,
+     "end_sample": 208895,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151579,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 46,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 53,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "3": {
+     "bar_index": 3,
+     "start_sample": 208895,
+     "end_sample": 278526,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151578,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 48,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "audio": [
+    "bar_000.ogg",
+    "bar_001.ogg",
+    "bar_002.ogg",
+    "bar_003.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "e6547617c68a49eea556d7512823f4b1",
+     "state_version": 1,
+     "transport": {
+      "bar": 3,
+      "beat": 0.053941491577027476,
+      "next_bar": 4,
+      "beats_per_bar": 4,
+      "tempo_bpm": 76,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 2,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "min7"
+        },
+        {
+         "offset": 5,
+         "quality": "min7"
+        },
+        {
+         "offset": 8,
+         "quality": "maj7"
+        },
+        {
+         "offset": 3,
+         "quality": "maj7"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 3
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       }
+      ],
+      "style": "light intensity, sparse drums, bass"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "创作轻力度、稀疏鼓点配贝斯的音乐。"
+     },
+     "rhythm": {
+      "tempo_bpm": 76.0,
+      "onset_beats": [
+       0.0,
+       2.0
+      ],
+      "accents": [
+       1.0,
+       1.0
+      ],
+      "beat_origin_s": 0.0,
+      "beats_per_bar": 4,
+      "confidence": 1.0
+     },
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 76,
+    "key": "D minor",
+    "chord": "Fmaj7",
+    "progression": [
+     "Dm7",
+     "Gm7",
+     "A#maj7",
+     "Fmaj7"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 3,
+     "start_sample": 208895,
+     "end_sample": 278526,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151578,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 48,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 4,
+     "start_sample": 278526,
+     "end_sample": 348158,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151580,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "turns": [],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 209834,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 68.438,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 93.431,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1427.534,
+       "frame_p95_ms": 18.613
+      },
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.055,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 18.094,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1333.745,
+       "frame_p95_ms": 17.848
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.228,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.79,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 1
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1357.822,
+       "frame_p95_ms": 19.501
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.244,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.801,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1355.439,
+       "frame_p95_ms": 19.441
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.258,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.042,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 1
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1363.123,
+       "frame_p95_ms": 20.039
+      }
+     ],
+     "generated_frames": 395,
+     "frames_over_40ms": 3,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 1,
+     "plan_count": 0,
+     "turn_count": 1
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2543,
+      "completion_tokens": 265,
+      "total_tokens": 2808
+     },
+     "reply": "{\"tempo_bpm\": 76, \"rhythm_steps\": [0, 8], \"tonic\": 2, \"mode\": \"minor\", \"chords\": [{\"offset\": 0, \"quality\": \"min7\"}, {\"offset\": 5, \"quality\": \"min7\"}, {\"offset\": 8, \"quality\": \"maj7\"}, {\"offset\": 3, \"quality\": \"maj7\"}], \"instruments\": [\"drums\", \"bass\"], \"reason\": \"用户要求“轻力度、稀疏鼓点配贝斯”，因此只选用鼓组与贝斯，不加入键盘、吉他等其他声部。速度未指定，取偏慢的76 BPM以贴合轻力度氛围；四四拍下鼓点只落在第1拍与第3拍（步0、8），形成稀疏律动。贝斯为有音高声部，故指定D小调（tonic=2，mode=minor），和弦取Dm7–Gm7–A♭maj7–E♭maj7的柔和进行，供贝斯按根音与和弦音铺底。未提供哼唱，故不设lead，节奏网格仅用于稀疏鼓点。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "drums",
+       "label": "鼓组"
+      },
+      {
+       "name": "bass",
+       "label": "贝斯"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 76,
+      "tempo_source": "model",
+      "key": "D minor",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       2.0
+      ],
+      "beats_per_bar": 4
+     },
+     "reason": "以鼓组、贝斯开场，76 BPM，D minor。和弦依次为Dm7、Gm7、A#maj7、Fmaj7。",
+     "model_reason": "用户要求“轻力度、稀疏鼓点配贝斯”，因此只选用鼓组与贝斯，不加入键盘、吉他等其他声部。速度未指定，取偏慢的76 BPM以贴合轻力度氛围；四四拍下鼓点只落在第1拍与第3拍（步0、8），形成稀疏律动。贝斯为有音高声部，故指定D小调（tonic=2，mode=minor），和弦取Dm7–Gm7–A♭maj7–E♭maj7的柔和进行，供贝斯按根音与和弦音铺底。未提供哼唱，故不设lead，节奏网格仅用于稀疏鼓点。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_67e0ff40f3cd46a58ca149b26244c5f2",
+       "event_type": "speech",
+       "payload": {
+        "text": "创作轻力度、稀疏鼓点配贝斯的音乐。"
+       },
+       "provenance": {
+        "original_text": "创作轻力度、稀疏鼓点配贝斯的音乐。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "鼓起音加密，同时降低贝斯电平。",
+   "request": {
+    "session": "e6547617c68a49eea556d7512823f4b1",
+    "input": {
+     "target": "band",
+     "text": "鼓起音加密，同时降低贝斯电平。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_6fe1a443b2214ff1b047944747b47644",
+     "text": "鼓起音加密，同时降低贝斯电平。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "3": {
+     "bar_index": 3,
+     "start_sample": 208895,
+     "end_sample": 278526,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151578,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 48,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "4": {
+     "bar_index": 4,
+     "start_sample": 278526,
+     "end_sample": 348158,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151580,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "5": {
+     "bar_index": 5,
+     "start_sample": 348158,
+     "end_sample": 417789,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151578,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 50,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "6": {
+     "bar_index": 6,
+     "start_sample": 417789,
+     "end_sample": 487421,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151580,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0
+        },
+        "scope": "drums",
+        "strength": 0.3
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "bass",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 6,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "layer:keys",
+       "layer:lead"
+      ],
+      "reason": "鼓组已交给编曲器在现有节奏上加密鼓点（整体音量不变），贝斯电平下调约0.2。鼓点音符会变化，所以保留不了原来的律动；速度、调性和和弦进行保持不变。",
+      "schema_version": "1.0.0",
+      "session_id": "e6547617c68a49eea556d7512823f4b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_6fe1a443b2214ff1b047944747b47644"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 46,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 53,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "7": {
+     "bar_index": 7,
+     "start_sample": 487421,
+     "end_sample": 557053,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151579,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0
+        },
+        "scope": "drums",
+        "strength": 0.3
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "bass",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 6,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "layer:keys",
+       "layer:lead"
+      ],
+      "reason": "鼓组已交给编曲器在现有节奏上加密鼓点（整体音量不变），贝斯电平下调约0.2。鼓点音符会变化，所以保留不了原来的律动；速度、调性和和弦进行保持不变。",
+      "schema_version": "1.0.0",
+      "session_id": "e6547617c68a49eea556d7512823f4b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_6fe1a443b2214ff1b047944747b47644"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 48,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "8": {
+     "bar_index": 8,
+     "start_sample": 557053,
+     "end_sample": 626684,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151578,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0
+        },
+        "scope": "drums",
+        "strength": 0.3
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "bass",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 6,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "layer:keys",
+       "layer:lead"
+      ],
+      "reason": "鼓组已交给编曲器在现有节奏上加密鼓点（整体音量不变），贝斯电平下调约0.2。鼓点音符会变化，所以保留不了原来的律动；速度、调性和和弦进行保持不变。",
+      "schema_version": "1.0.0",
+      "session_id": "e6547617c68a49eea556d7512823f4b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_6fe1a443b2214ff1b047944747b47644"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "9": {
+     "bar_index": 9,
+     "start_sample": 626684,
+     "end_sample": 696316,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151580,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0
+        },
+        "scope": "drums",
+        "strength": 0.3
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "bass",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 6,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "layer:keys",
+       "layer:lead"
+      ],
+      "reason": "鼓组已交给编曲器在现有节奏上加密鼓点（整体音量不变），贝斯电平下调约0.2。鼓点音符会变化，所以保留不了原来的律动；速度、调性和和弦进行保持不变。",
+      "schema_version": "1.0.0",
+      "session_id": "e6547617c68a49eea556d7512823f4b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_6fe1a443b2214ff1b047944747b47644"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 50,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "audio": [
+    "bar_006.ogg",
+    "bar_007.ogg",
+    "bar_008.ogg",
+    "bar_009.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "e6547617c68a49eea556d7512823f4b1",
+     "state_version": 3,
+     "transport": {
+      "bar": 9,
+      "beat": 0.05411305147058824,
+      "next_bar": 10,
+      "beats_per_bar": 4,
+      "tempo_bpm": 76,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 2,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "min7"
+        },
+        {
+         "offset": 5,
+         "quality": "min7"
+        },
+        {
+         "offset": 8,
+         "quality": "maj7"
+        },
+        {
+         "offset": 3,
+         "quality": "maj7"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 9
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": true,
+        "level": 0.3,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       }
+      ],
+      "style": "light intensity, sparse drums, bass"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "鼓起音加密，同时降低贝斯电平。"
+     },
+     "rhythm": {
+      "tempo_bpm": 76.0,
+      "onset_beats": [
+       0.0,
+       2.0
+      ],
+      "accents": [
+       1.0,
+       1.0
+      ],
+      "beat_origin_s": 0.0,
+      "beats_per_bar": 4,
+      "confidence": 1.0
+     },
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 76,
+    "key": "D minor",
+    "chord": "Gm7",
+    "progression": [
+     "Dm7",
+     "Gm7",
+     "A#maj7",
+     "Fmaj7"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 9,
+     "start_sample": 626684,
+     "end_sample": 696316,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151580,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0
+        },
+        "scope": "drums",
+        "strength": 0.3
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "bass",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 6,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "layer:keys",
+       "layer:lead"
+      ],
+      "reason": "鼓组已交给编曲器在现有节奏上加密鼓点（整体音量不变），贝斯电平下调约0.2。鼓点音符会变化，所以保留不了原来的律动；速度、调性和和弦进行保持不变。",
+      "schema_version": "1.0.0",
+      "session_id": "e6547617c68a49eea556d7512823f4b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_6fe1a443b2214ff1b047944747b47644"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 50,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 10,
+     "start_sample": 696316,
+     "end_sample": 765947,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151578,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 46,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 53,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_6fe1a443b2214ff1b047944747b47644",
+       "event_type": "speech",
+       "payload": {
+        "text": "鼓起音加密，同时降低贝斯电平。"
+       },
+       "provenance": {
+        "original_text": "鼓起音加密，同时降低贝斯电平。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_6fe1a443b2214ff1b047944747b47644",
+       "text": "鼓起音加密，同时降低贝斯电平。",
+       "source": "text",
+       "status": "applied",
+       "bar": 6,
+       "plan": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "keeps_material": false,
+       "partial_result": null,
+       "score_change": null,
+       "message": "正在播放按本轮编排生成的 MRT2 伴奏。",
+       "decision_source": "llm",
+       "timing": "prompt",
+       "playback": {
+        "bar": 6,
+        "sample": 417789,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "drums",
+         "strength": 0.3
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": -0.2
+         },
+         "scope": "bass",
+         "strength": 0.3
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "layer:keys",
+        "layer:lead"
+       ],
+       "reason": "鼓组已交给编曲器在现有节奏上加密鼓点（整体音量不变），贝斯电平下调约0.2。鼓点音符会变化，所以保留不了原来的律动；速度、调性和和弦进行保持不变。",
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_6fe1a443b2214ff1b047944747b47644"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 36542,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9699,
+          "completion_tokens": 191,
+          "total_tokens": 9890
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"layer:keys\",\"layer:lead\"],\"actions\":[{\"action\":\"ADJUST_FEEL\",\"scope\":\"drums\",\"strength\":0.3,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":0}},{\"action\":\"ADJUST_FEEL\",\"scope\":\"bass\",\"strength\":0.3,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":-0.2}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"鼓组已交给编曲器在现有节奏上加密鼓点（整体音量不变），贝斯电平下调约0.2。鼓点音符会变化，所以保留不了原来的律动；速度、调性和和弦进行保持不变。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 8977,
+       "schema_chars": 8972,
+       "request_chars": 36542,
+       "elapsed_ms": 1772.07,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "drums",
+         "strength": 0.3
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": -0.2
+         },
+         "scope": "bass",
+         "strength": 0.3
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 6,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "layer:keys",
+        "layer:lead"
+       ],
+       "reason": "鼓组已交给编曲器在现有节奏上加密鼓点（整体音量不变），贝斯电平下调约0.2。鼓点音符会变化，所以保留不了原来的律动；速度、调性和和弦进行保持不变。",
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_6fe1a443b2214ff1b047944747b47644"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 6,
+       "start_sample": 417789,
+       "enqueue_deadline_sample": 410071,
+       "decision_deadline_sample": 299821
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "rule",
+       "prepared_notes": 24,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 1781.07,
+      "playback_receipt": {
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "bar": 6,
+       "start_sample": 417789
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 0.053941491577027476,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 76,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 2,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min7"
+          },
+          {
+           "offset": 5,
+           "quality": "min7"
+          },
+          {
+           "offset": 8,
+           "quality": "maj7"
+          },
+          {
+           "offset": 3,
+           "quality": "maj7"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         }
+        ],
+        "style": "light intensity, sparse drums, bass"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "鼓起音加密，同时降低贝斯电平。"
+       },
+       "rhythm": {
+        "tempo_bpm": 76.0,
+        "onset_beats": [
+         0.0,
+         2.0
+        ],
+        "accents": [
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "state_version": 3,
+       "transport": {
+        "bar": 6,
+        "beat": 0.0,
+        "next_bar": 7,
+        "beats_per_bar": 4,
+        "tempo_bpm": 76,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 2,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min7"
+          },
+          {
+           "offset": 5,
+           "quality": "min7"
+          },
+          {
+           "offset": 8,
+           "quality": "maj7"
+          },
+          {
+           "offset": 3,
+           "quality": "maj7"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 6
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.3,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         }
+        ],
+        "style": "light intensity, sparse drums, bass"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "鼓起音加密，同时降低贝斯电平。"
+       },
+       "rhythm": {
+        "tempo_bpm": 76.0,
+        "onset_beats": [
+         0.0,
+         2.0
+        ],
+        "accents": [
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 627626,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 68.438,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 93.431,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1427.534,
+       "frame_p95_ms": 18.613
+      },
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.055,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 18.094,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1333.745,
+       "frame_p95_ms": 17.848
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.228,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.79,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 1
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1357.822,
+       "frame_p95_ms": 19.501
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.244,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.801,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1355.439,
+       "frame_p95_ms": 19.441
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.258,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.042,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 1
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1363.123,
+       "frame_p95_ms": 20.039
+      },
+      {
+       "bar": 5,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.26,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.816,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1362.388,
+       "frame_p95_ms": 19.499
+      },
+      {
+       "bar": 6,
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "style_prompt": "drum kit, soft bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        396,
+        343,
+        681,
+        249,
+        519,
+        244,
+        527,
+        790,
+        398,
+        502,
+        645,
+        687
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 69.243,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 97.235,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 1
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1380.203,
+       "frame_p95_ms": 18.476
+      },
+      {
+       "bar": 7,
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "style_prompt": "drum kit, soft bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        396,
+        343,
+        681,
+        249,
+        519,
+        244,
+        527,
+        790,
+        398,
+        502,
+        645,
+        687
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.25,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 59.196,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1356.025,
+       "frame_p95_ms": 19.365
+      },
+      {
+       "bar": 8,
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "style_prompt": "drum kit, soft bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        396,
+        343,
+        681,
+        249,
+        519,
+        244,
+        527,
+        790,
+        398,
+        502,
+        645,
+        687
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.255,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 57.876,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1356.111,
+       "frame_p95_ms": 19.142
+      },
+      {
+       "bar": 9,
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "style_prompt": "drum kit, soft bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        396,
+        343,
+        681,
+        249,
+        519,
+        244,
+        527,
+        790,
+        398,
+        502,
+        645,
+        687
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.189,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 45.627,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 56,
+        "drum_frames": 6,
+        "held_pitches": 1
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1403.748,
+       "frame_p95_ms": 19.266
+      },
+      {
+       "bar": 10,
+       "plan_id": null,
+       "style_prompt": "drum kit, soft bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        396,
+        343,
+        681,
+        249,
+        519,
+        244,
+        527,
+        790,
+        398,
+        502,
+        645,
+        687
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.255,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 58.821,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 56,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1360.23,
+       "frame_p95_ms": 19.193
+      }
+     ],
+     "generated_frames": 869,
+     "frames_over_40ms": 8,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 2,
+     "plan_count": 1,
+     "turn_count": 2
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2543,
+      "completion_tokens": 265,
+      "total_tokens": 2808
+     },
+     "reply": "{\"tempo_bpm\": 76, \"rhythm_steps\": [0, 8], \"tonic\": 2, \"mode\": \"minor\", \"chords\": [{\"offset\": 0, \"quality\": \"min7\"}, {\"offset\": 5, \"quality\": \"min7\"}, {\"offset\": 8, \"quality\": \"maj7\"}, {\"offset\": 3, \"quality\": \"maj7\"}], \"instruments\": [\"drums\", \"bass\"], \"reason\": \"用户要求“轻力度、稀疏鼓点配贝斯”，因此只选用鼓组与贝斯，不加入键盘、吉他等其他声部。速度未指定，取偏慢的76 BPM以贴合轻力度氛围；四四拍下鼓点只落在第1拍与第3拍（步0、8），形成稀疏律动。贝斯为有音高声部，故指定D小调（tonic=2，mode=minor），和弦取Dm7–Gm7–A♭maj7–E♭maj7的柔和进行，供贝斯按根音与和弦音铺底。未提供哼唱，故不设lead，节奏网格仅用于稀疏鼓点。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "drums",
+       "label": "鼓组"
+      },
+      {
+       "name": "bass",
+       "label": "贝斯"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 76,
+      "tempo_source": "model",
+      "key": "D minor",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       2.0
+      ],
+      "beats_per_bar": 4
+     },
+     "reason": "以鼓组、贝斯开场，76 BPM，D minor。和弦依次为Dm7、Gm7、A#maj7、Fmaj7。",
+     "model_reason": "用户要求“轻力度、稀疏鼓点配贝斯”，因此只选用鼓组与贝斯，不加入键盘、吉他等其他声部。速度未指定，取偏慢的76 BPM以贴合轻力度氛围；四四拍下鼓点只落在第1拍与第3拍（步0、8），形成稀疏律动。贝斯为有音高声部，故指定D小调（tonic=2，mode=minor），和弦取Dm7–Gm7–A♭maj7–E♭maj7的柔和进行，供贝斯按根音与和弦音铺底。未提供哼唱，故不设lead，节奏网格仅用于稀疏鼓点。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_67e0ff40f3cd46a58ca149b26244c5f2",
+       "event_type": "speech",
+       "payload": {
+        "text": "创作轻力度、稀疏鼓点配贝斯的音乐。"
+       },
+       "provenance": {
+        "original_text": "创作轻力度、稀疏鼓点配贝斯的音乐。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "鼓保留新密度，贝斯回到开场电平。",
+   "request": {
+    "session": "e6547617c68a49eea556d7512823f4b1",
+    "input": {
+     "target": "band",
+     "text": "鼓保留新密度，贝斯回到开场电平。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_5204c3566c384d2f995cd4b8d9bfa45d",
+     "text": "鼓保留新密度，贝斯回到开场电平。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "9": {
+     "bar_index": 9,
+     "start_sample": 626684,
+     "end_sample": 696316,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151580,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0
+        },
+        "scope": "drums",
+        "strength": 0.3
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "bass",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 6,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "layer:keys",
+       "layer:lead"
+      ],
+      "reason": "鼓组已交给编曲器在现有节奏上加密鼓点（整体音量不变），贝斯电平下调约0.2。鼓点音符会变化，所以保留不了原来的律动；速度、调性和和弦进行保持不变。",
+      "schema_version": "1.0.0",
+      "session_id": "e6547617c68a49eea556d7512823f4b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_6fe1a443b2214ff1b047944747b47644"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 50,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "10": {
+     "bar_index": 10,
+     "start_sample": 696316,
+     "end_sample": 765947,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151578,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 46,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 53,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "11": {
+     "bar_index": 11,
+     "start_sample": 765947,
+     "end_sample": 835579,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151579,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 48,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 42,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "12": {
+     "bar_index": 12,
+     "start_sample": 835579,
+     "end_sample": 905211,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151580,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0.2
+        },
+        "scope": "bass",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 12,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_8f56e4fa99194ff4b7d20d6033ec4f72",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:keys",
+       "layer:lead"
+      ],
+      "reason": "鼓组保持上一轮加密后的密度不动；贝斯电平从现在的0.3回升到开场的0.5（+0.2）。速度、调性和和弦进行不变。",
+      "schema_version": "1.0.0",
+      "session_id": "e6547617c68a49eea556d7512823f4b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_5204c3566c384d2f995cd4b8d9bfa45d"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "13": {
+     "bar_index": 13,
+     "start_sample": 905211,
+     "end_sample": 974842,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151578,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0.2
+        },
+        "scope": "bass",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 12,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_8f56e4fa99194ff4b7d20d6033ec4f72",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:keys",
+       "layer:lead"
+      ],
+      "reason": "鼓组保持上一轮加密后的密度不动；贝斯电平从现在的0.3回升到开场的0.5（+0.2）。速度、调性和和弦进行不变。",
+      "schema_version": "1.0.0",
+      "session_id": "e6547617c68a49eea556d7512823f4b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_5204c3566c384d2f995cd4b8d9bfa45d"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 50,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "14": {
+     "bar_index": 14,
+     "start_sample": 974842,
+     "end_sample": 1044474,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151580,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0.2
+        },
+        "scope": "bass",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 12,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_8f56e4fa99194ff4b7d20d6033ec4f72",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:keys",
+       "layer:lead"
+      ],
+      "reason": "鼓组保持上一轮加密后的密度不动；贝斯电平从现在的0.3回升到开场的0.5（+0.2）。速度、调性和和弦进行不变。",
+      "schema_version": "1.0.0",
+      "session_id": "e6547617c68a49eea556d7512823f4b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_5204c3566c384d2f995cd4b8d9bfa45d"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 46,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 53,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "15": {
+     "bar_index": 15,
+     "start_sample": 1044474,
+     "end_sample": 1114105,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151578,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0.2
+        },
+        "scope": "bass",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 12,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_8f56e4fa99194ff4b7d20d6033ec4f72",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:keys",
+       "layer:lead"
+      ],
+      "reason": "鼓组保持上一轮加密后的密度不动；贝斯电平从现在的0.3回升到开场的0.5（+0.2）。速度、调性和和弦进行不变。",
+      "schema_version": "1.0.0",
+      "session_id": "e6547617c68a49eea556d7512823f4b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_5204c3566c384d2f995cd4b8d9bfa45d"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 48,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "audio": [
+    "bar_012.ogg",
+    "bar_013.ogg",
+    "bar_014.ogg",
+    "bar_015.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "e6547617c68a49eea556d7512823f4b1",
+     "state_version": 5,
+     "transport": {
+      "bar": 15,
+      "beat": 0.08364090706725452,
+      "next_bar": 16,
+      "beats_per_bar": 4,
+      "tempo_bpm": 76,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 2,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "min7"
+        },
+        {
+         "offset": 5,
+         "quality": "min7"
+        },
+        {
+         "offset": 8,
+         "quality": "maj7"
+        },
+        {
+         "offset": 3,
+         "quality": "maj7"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 15
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       }
+      ],
+      "style": "light intensity, sparse drums, bass"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "鼓保留新密度，贝斯回到开场电平。"
+     },
+     "rhythm": {
+      "tempo_bpm": 76.0,
+      "onset_beats": [
+       0.0,
+       2.0
+      ],
+      "accents": [
+       1.0,
+       1.0
+      ],
+      "beat_origin_s": 0.0,
+      "beats_per_bar": 4,
+      "confidence": 1.0
+     },
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 76,
+    "key": "D minor",
+    "chord": "Fmaj7",
+    "progression": [
+     "Dm7",
+     "Gm7",
+     "A#maj7",
+     "Fmaj7"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 15,
+     "start_sample": 1044474,
+     "end_sample": 1114105,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151578,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": 0.2
+        },
+        "scope": "bass",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 12,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_8f56e4fa99194ff4b7d20d6033ec4f72",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:keys",
+       "layer:lead"
+      ],
+      "reason": "鼓组保持上一轮加密后的密度不动；贝斯电平从现在的0.3回升到开场的0.5（+0.2）。速度、调性和和弦进行不变。",
+      "schema_version": "1.0.0",
+      "session_id": "e6547617c68a49eea556d7512823f4b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_5204c3566c384d2f995cd4b8d9bfa45d"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 48,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 16,
+     "start_sample": 1114105,
+     "end_sample": 1183737,
+     "tempo_bpm": 76,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 151579,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_5204c3566c384d2f995cd4b8d9bfa45d",
+       "event_type": "speech",
+       "payload": {
+        "text": "鼓保留新密度，贝斯回到开场电平。"
+       },
+       "provenance": {
+        "original_text": "鼓保留新密度，贝斯回到开场电平。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_5204c3566c384d2f995cd4b8d9bfa45d",
+       "text": "鼓保留新密度，贝斯回到开场电平。",
+       "source": "text",
+       "status": "applied",
+       "bar": 12,
+       "plan": "plan_8f56e4fa99194ff4b7d20d6033ec4f72",
+       "keeps_material": false,
+       "partial_result": null,
+       "score_change": null,
+       "message": "正在播放按本轮编排生成的 MRT2 伴奏。",
+       "decision_source": "llm",
+       "timing": "prompt",
+       "playback": {
+        "bar": 12,
+        "sample": 835579,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0.2
+         },
+         "scope": "bass",
+         "strength": 0.3
+        }
+       ],
+       "based_on_state_version": 4,
+       "effective_at": {
+        "bar": 10,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_8f56e4fa99194ff4b7d20d6033ec4f72",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "layer:keys",
+        "layer:lead"
+       ],
+       "reason": "鼓组保持上一轮加密后的密度不动；贝斯电平从现在的0.3回升到开场的0.5（+0.2）。速度、调性和和弦进行不变。",
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_5204c3566c384d2f995cd4b8d9bfa45d"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_8f56e4fa99194ff4b7d20d6033ec4f72",
+       "based_on_state_version": 4,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 40206,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 10997,
+          "completion_tokens": 146,
+          "total_tokens": 11143
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"layer:keys\",\"layer:lead\"],\"actions\":[{\"action\":\"ADJUST_FEEL\",\"scope\":\"bass\",\"strength\":0.3,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":0.2}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"鼓组保持上一轮加密后的密度不动；贝斯电平从现在的0.3回升到开场的0.5（+0.2）。速度、调性和和弦进行不变。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 12203,
+       "schema_chars": 8972,
+       "request_chars": 40206,
+       "elapsed_ms": 1272.98,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0.2
+         },
+         "scope": "bass",
+         "strength": 0.3
+        }
+       ],
+       "based_on_state_version": 4,
+       "effective_at": {
+        "bar": 12,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_8f56e4fa99194ff4b7d20d6033ec4f72",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "layer:keys",
+        "layer:lead"
+       ],
+       "reason": "鼓组保持上一轮加密后的密度不动；贝斯电平从现在的0.3回升到开场的0.5（+0.2）。速度、调性和和弦进行不变。",
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_5204c3566c384d2f995cd4b8d9bfa45d"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 12,
+       "start_sample": 835579,
+       "enqueue_deadline_sample": 827861,
+       "decision_deadline_sample": 717611
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "rule",
+       "prepared_notes": 24,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 1281.65,
+      "playback_receipt": {
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "plan_id": "plan_8f56e4fa99194ff4b7d20d6033ec4f72",
+       "bar": 12,
+       "start_sample": 835579
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "state_version": 4,
+       "transport": {
+        "bar": 9,
+        "beat": 0.05411305147058824,
+        "next_bar": 10,
+        "beats_per_bar": 4,
+        "tempo_bpm": 76,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 2,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min7"
+          },
+          {
+           "offset": 5,
+           "quality": "min7"
+          },
+          {
+           "offset": 8,
+           "quality": "maj7"
+          },
+          {
+           "offset": 3,
+           "quality": "maj7"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 9
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.3,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         }
+        ],
+        "style": "light intensity, sparse drums, bass"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "鼓保留新密度，贝斯回到开场电平。"
+       },
+       "rhythm": {
+        "tempo_bpm": 76.0,
+        "onset_beats": [
+         0.0,
+         2.0
+        ],
+        "accents": [
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "state_version": 5,
+       "transport": {
+        "bar": 12,
+        "beat": 0.0,
+        "next_bar": 13,
+        "beats_per_bar": 4,
+        "tempo_bpm": 76,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 2,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min7"
+          },
+          {
+           "offset": 5,
+           "quality": "min7"
+          },
+          {
+           "offset": 8,
+           "quality": "maj7"
+          },
+          {
+           "offset": 3,
+           "quality": "maj7"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 12
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         }
+        ],
+        "style": "light intensity, sparse drums, bass"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "鼓保留新密度，贝斯回到开场电平。"
+       },
+       "rhythm": {
+        "tempo_bpm": 76.0,
+        "onset_beats": [
+         0.0,
+         2.0
+        ],
+        "accents": [
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     },
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_6fe1a443b2214ff1b047944747b47644",
+       "event_type": "speech",
+       "payload": {
+        "text": "鼓起音加密，同时降低贝斯电平。"
+       },
+       "provenance": {
+        "original_text": "鼓起音加密，同时降低贝斯电平。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_6fe1a443b2214ff1b047944747b47644",
+       "text": "鼓起音加密，同时降低贝斯电平。",
+       "source": "text",
+       "status": "applied",
+       "bar": 6,
+       "plan": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "keeps_material": false,
+       "partial_result": null,
+       "score_change": null,
+       "message": "正在播放按本轮编排生成的 MRT2 伴奏。",
+       "decision_source": "llm",
+       "timing": "prompt",
+       "playback": {
+        "bar": 6,
+        "sample": 417789,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "drums",
+         "strength": 0.3
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": -0.2
+         },
+         "scope": "bass",
+         "strength": 0.3
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "layer:keys",
+        "layer:lead"
+       ],
+       "reason": "鼓组已交给编曲器在现有节奏上加密鼓点（整体音量不变），贝斯电平下调约0.2。鼓点音符会变化，所以保留不了原来的律动；速度、调性和和弦进行保持不变。",
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_6fe1a443b2214ff1b047944747b47644"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 36542,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9699,
+          "completion_tokens": 191,
+          "total_tokens": 9890
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"layer:keys\",\"layer:lead\"],\"actions\":[{\"action\":\"ADJUST_FEEL\",\"scope\":\"drums\",\"strength\":0.3,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":0}},{\"action\":\"ADJUST_FEEL\",\"scope\":\"bass\",\"strength\":0.3,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":-0.2}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"鼓组已交给编曲器在现有节奏上加密鼓点（整体音量不变），贝斯电平下调约0.2。鼓点音符会变化，所以保留不了原来的律动；速度、调性和和弦进行保持不变。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 8977,
+       "schema_chars": 8972,
+       "request_chars": 36542,
+       "elapsed_ms": 1772.07,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "drums",
+         "strength": 0.3
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": -0.2
+         },
+         "scope": "bass",
+         "strength": 0.3
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 6,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "layer:keys",
+        "layer:lead"
+       ],
+       "reason": "鼓组已交给编曲器在现有节奏上加密鼓点（整体音量不变），贝斯电平下调约0.2。鼓点音符会变化，所以保留不了原来的律动；速度、调性和和弦进行保持不变。",
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_6fe1a443b2214ff1b047944747b47644"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 6,
+       "start_sample": 417789,
+       "enqueue_deadline_sample": 410071,
+       "decision_deadline_sample": 299821
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "rule",
+       "prepared_notes": 24,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 1781.07,
+      "playback_receipt": {
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "bar": 6,
+       "start_sample": 417789
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 0.053941491577027476,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 76,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 2,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min7"
+          },
+          {
+           "offset": 5,
+           "quality": "min7"
+          },
+          {
+           "offset": 8,
+           "quality": "maj7"
+          },
+          {
+           "offset": 3,
+           "quality": "maj7"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         }
+        ],
+        "style": "light intensity, sparse drums, bass"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "鼓起音加密，同时降低贝斯电平。"
+       },
+       "rhythm": {
+        "tempo_bpm": 76.0,
+        "onset_beats": [
+         0.0,
+         2.0
+        ],
+        "accents": [
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "state_version": 3,
+       "transport": {
+        "bar": 6,
+        "beat": 0.0,
+        "next_bar": 7,
+        "beats_per_bar": 4,
+        "tempo_bpm": 76,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 2,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min7"
+          },
+          {
+           "offset": 5,
+           "quality": "min7"
+          },
+          {
+           "offset": 8,
+           "quality": "maj7"
+          },
+          {
+           "offset": 3,
+           "quality": "maj7"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 6
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.3,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         }
+        ],
+        "style": "light intensity, sparse drums, bass"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "鼓起音加密，同时降低贝斯电平。"
+       },
+       "rhythm": {
+        "tempo_bpm": 76.0,
+        "onset_beats": [
+         0.0,
+         2.0
+        ],
+        "accents": [
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 1045930,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 5,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.26,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.816,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1362.388,
+       "frame_p95_ms": 19.499
+      },
+      {
+       "bar": 6,
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "style_prompt": "drum kit, soft bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        396,
+        343,
+        681,
+        249,
+        519,
+        244,
+        527,
+        790,
+        398,
+        502,
+        645,
+        687
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 69.243,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 97.235,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 1
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1380.203,
+       "frame_p95_ms": 18.476
+      },
+      {
+       "bar": 7,
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "style_prompt": "drum kit, soft bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        396,
+        343,
+        681,
+        249,
+        519,
+        244,
+        527,
+        790,
+        398,
+        502,
+        645,
+        687
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.25,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 59.196,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1356.025,
+       "frame_p95_ms": 19.365
+      },
+      {
+       "bar": 8,
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "style_prompt": "drum kit, soft bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        396,
+        343,
+        681,
+        249,
+        519,
+        244,
+        527,
+        790,
+        398,
+        502,
+        645,
+        687
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.255,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 57.876,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1356.111,
+       "frame_p95_ms": 19.142
+      },
+      {
+       "bar": 9,
+       "plan_id": "plan_0c09806e05bb430f9f9ba936c75152af",
+       "style_prompt": "drum kit, soft bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        396,
+        343,
+        681,
+        249,
+        519,
+        244,
+        527,
+        790,
+        398,
+        502,
+        645,
+        687
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.189,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 45.627,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 56,
+        "drum_frames": 6,
+        "held_pitches": 1
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1403.748,
+       "frame_p95_ms": 19.266
+      },
+      {
+       "bar": 10,
+       "plan_id": null,
+       "style_prompt": "drum kit, soft bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        396,
+        343,
+        681,
+        249,
+        519,
+        244,
+        527,
+        790,
+        398,
+        502,
+        645,
+        687
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.255,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 58.821,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 56,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1360.23,
+       "frame_p95_ms": 19.193
+      },
+      {
+       "bar": 11,
+       "plan_id": null,
+       "style_prompt": "drum kit, soft bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        396,
+        343,
+        681,
+        249,
+        519,
+        244,
+        527,
+        790,
+        398,
+        502,
+        645,
+        687
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.248,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.401,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 56,
+        "drum_frames": 6,
+        "held_pitches": 1
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1357.49,
+       "frame_p95_ms": 19.426
+      },
+      {
+       "bar": 12,
+       "plan_id": "plan_8f56e4fa99194ff4b7d20d6033ec4f72",
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 67.359,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 95.222,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 56,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1382.617,
+       "frame_p95_ms": 18.879
+      },
+      {
+       "bar": 13,
+       "plan_id": "plan_8f56e4fa99194ff4b7d20d6033ec4f72",
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.246,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 59.419,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 56,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1364.106,
+       "frame_p95_ms": 19.966
+      },
+      {
+       "bar": 14,
+       "plan_id": "plan_8f56e4fa99194ff4b7d20d6033ec4f72",
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.254,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.444,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 56,
+        "drum_frames": 6,
+        "held_pitches": 1
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1390.293,
+       "frame_p95_ms": 23.66
+      },
+      {
+       "bar": 15,
+       "plan_id": "plan_8f56e4fa99194ff4b7d20d6033ec4f72",
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.245,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 53.422,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 56,
+        "drum_frames": 6,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1356.092,
+       "frame_p95_ms": 19.328
+      },
+      {
+       "bar": 16,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, light intensity, sparse drums, bass",
+       "style_tokens": [
+        393,
+        398,
+        920,
+        249,
+        466,
+        69,
+        244,
+        625,
+        50,
+        502,
+        812,
+        337
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.25,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 53.226,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 79,
+        "pitch_cells": 55,
+        "drum_frames": 6,
+        "held_pitches": 1
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 4
+       },
+       "frames": 79,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1377.909,
+       "frame_p95_ms": 23.623
+      }
+     ],
+     "generated_frames": 1343,
+     "frames_over_40ms": 13,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 3,
+     "plan_count": 2,
+     "turn_count": 3
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2543,
+      "completion_tokens": 265,
+      "total_tokens": 2808
+     },
+     "reply": "{\"tempo_bpm\": 76, \"rhythm_steps\": [0, 8], \"tonic\": 2, \"mode\": \"minor\", \"chords\": [{\"offset\": 0, \"quality\": \"min7\"}, {\"offset\": 5, \"quality\": \"min7\"}, {\"offset\": 8, \"quality\": \"maj7\"}, {\"offset\": 3, \"quality\": \"maj7\"}], \"instruments\": [\"drums\", \"bass\"], \"reason\": \"用户要求“轻力度、稀疏鼓点配贝斯”，因此只选用鼓组与贝斯，不加入键盘、吉他等其他声部。速度未指定，取偏慢的76 BPM以贴合轻力度氛围；四四拍下鼓点只落在第1拍与第3拍（步0、8），形成稀疏律动。贝斯为有音高声部，故指定D小调（tonic=2，mode=minor），和弦取Dm7–Gm7–A♭maj7–E♭maj7的柔和进行，供贝斯按根音与和弦音铺底。未提供哼唱，故不设lead，节奏网格仅用于稀疏鼓点。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "drums",
+       "label": "鼓组"
+      },
+      {
+       "name": "bass",
+       "label": "贝斯"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 76,
+      "tempo_source": "model",
+      "key": "D minor",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       2.0
+      ],
+      "beats_per_bar": 4
+     },
+     "reason": "以鼓组、贝斯开场，76 BPM，D minor。和弦依次为Dm7、Gm7、A#maj7、Fmaj7。",
+     "model_reason": "用户要求“轻力度、稀疏鼓点配贝斯”，因此只选用鼓组与贝斯，不加入键盘、吉他等其他声部。速度未指定，取偏慢的76 BPM以贴合轻力度氛围；四四拍下鼓点只落在第1拍与第3拍（步0、8），形成稀疏律动。贝斯为有音高声部，故指定D小调（tonic=2，mode=minor），和弦取Dm7–Gm7–A♭maj7–E♭maj7的柔和进行，供贝斯按根音与和弦音铺底。未提供哼唱，故不设lead，节奏网格仅用于稀疏鼓点。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_67e0ff40f3cd46a58ca149b26244c5f2",
+       "event_type": "speech",
+       "payload": {
+        "text": "创作轻力度、稀疏鼓点配贝斯的音乐。"
+       },
+       "provenance": {
+        "original_text": "创作轻力度、稀疏鼓点配贝斯的音乐。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "e6547617c68a49eea556d7512823f4b1",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  }
+ ],
+ "capture_errors": [],
+ "error": null,
+ "captured_bars": {
+  "0": "bar_000.ogg",
+  "1": "bar_001.ogg",
+  "2": "bar_002.ogg",
+  "3": "bar_003.ogg",
+  "4": "bar_004.ogg",
+  "5": "bar_005.ogg",
+  "6": "bar_006.ogg",
+  "7": "bar_007.ogg",
+  "8": "bar_008.ogg",
+  "9": "bar_009.ogg",
+  "10": "bar_010.ogg",
+  "11": "bar_011.ogg",
+  "12": "bar_012.ogg",
+  "13": "bar_013.ogg",
+  "14": "bar_014.ogg",
+  "15": "bar_015.ogg",
+  "16": "bar_016.ogg"
+ }
+}

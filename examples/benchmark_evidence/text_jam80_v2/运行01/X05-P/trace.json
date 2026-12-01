@@ -1,0 +1,137 @@
+{
+ "session": "0797dd9ec8ca4ce3a8ae9c1856cf35b6",
+ "steps": [
+  {
+   "turn": 1,
+   "text": "以钢琴断奏写一段轻快的四拍音乐。",
+   "request": {
+    "opening": {
+     "target": "band",
+     "text": "以钢琴断奏写一段轻快的四拍音乐。",
+     "rhythm_timing": "feel"
+    },
+    "opening_mode": "warm",
+    "bpm": null,
+    "tempo_hint": null,
+    "meter": "4/4",
+    "agent": "llm",
+    "arranger": "llm_all",
+    "llm_backend": "deepseek",
+    "renderer": "mrt2_stream",
+    "stream_lookahead": true
+   },
+   "http": 200,
+   "reply": {
+    "session": "0797dd9ec8ca4ce3a8ae9c1856cf35b6",
+    "sample_rate": 22050,
+    "current_bar": null,
+    "bpm": 120,
+    "playing": true,
+    "feedback": null,
+    "meter": "4/4",
+    "key": "C major",
+    "chord": null,
+    "progression": [
+     "C",
+     "F",
+     "G",
+     "F"
+    ],
+    "progression_index": null,
+    "last_applied": null,
+    "renderer": "mrt2_stream",
+    "preview_id": null,
+    "timbres": null,
+    "auto_preview_id": null,
+    "preview_status": null,
+    "opening_preview": null,
+    "layers": [
+     {
+      "name": "drums",
+      "active": true,
+      "density": 1.0
+     },
+     {
+      "name": "bass",
+      "active": true,
+      "density": 1.0
+     },
+     {
+      "name": "gm_0",
+      "active": true,
+      "density": 1.0,
+      "label": "Piano 1"
+     }
+    ],
+    "next": {
+     "bar": 0,
+     "start": 0,
+     "end": 44100,
+     "bpm": 120,
+     "pcm_frames": 96000,
+     "following": {
+      "bar": 1,
+      "start": 44100,
+      "end": 88200,
+      "bpm": 120,
+      "pcm_frames": 96000
+     }
+    },
+    "llm_backend": "deepseek",
+    "llm_model": "deepseek-flash",
+    "opening": {
+     "mode": "warm",
+     "instruments": [
+      {
+       "name": "gm_0",
+       "label": "Piano 1"
+      },
+      {
+       "name": "bass",
+       "label": "贝斯"
+      },
+      {
+       "name": "drums",
+       "label": "鼓组"
+      }
+     ],
+     "model": "deepseek-flash",
+     "reason": "以Piano 1、贝斯、鼓组开场，120 BPM，C major。和弦依次为C、F、G、F。",
+     "key": "C major",
+     "settings": {
+      "tempo_bpm": 120,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       0.5,
+       1.0,
+       1.5,
+       2.0,
+       2.5,
+       3.0,
+       3.5
+      ],
+      "beats_per_bar": 4
+     },
+     "progression": [
+      "C",
+      "F",
+      "G",
+      "F"
+     ]
+    }
+   },
+   "observed_score_bars": {},
+   "error": "ProxyError: HTTPSConnectionPool(host='studio-host', port=443): Max retries exceeded with url: /api/jam/debug (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))"
+  }
+ ],
+ "capture_errors": [],
+ "error": "ProxyError: HTTPSConnectionPool(host='studio-host', port=443): Max retries exceeded with url: /api/jam/debug (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))",
+ "captured_bars": {
+  "0": "bar_000.ogg",
+  "1": "bar_001.ogg"
+ }
+}

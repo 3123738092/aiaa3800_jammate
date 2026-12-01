@@ -1,0 +1,4989 @@
+{
+ "session": "562114f7a3754bb79543bcf6a494256b",
+ "steps": [
+  {
+   "turn": 1,
+   "text": "想听下面一个长长的低音托住，上面有曲子在走。",
+   "request": {
+    "opening": {
+     "target": "band",
+     "text": "想听下面一个长长的低音托住，上面有曲子在走。",
+     "rhythm_timing": "feel"
+    },
+    "opening_mode": "warm",
+    "bpm": null,
+    "tempo_hint": null,
+    "meter": "4/4",
+    "agent": "llm",
+    "arranger": "llm_all",
+    "llm_backend": "deepseek",
+    "renderer": "mrt2_stream",
+    "stream_lookahead": true
+   },
+   "http": 200,
+   "reply": {
+    "session": "562114f7a3754bb79543bcf6a494256b",
+    "sample_rate": 22050,
+    "current_bar": null,
+    "bpm": 84,
+    "playing": true,
+    "feedback": null,
+    "meter": "4/4",
+    "key": "D minor",
+    "chord": null,
+    "progression": [
+     "Dm",
+     "Gm",
+     "C",
+     "A"
+    ],
+    "progression_index": null,
+    "last_applied": null,
+    "renderer": "mrt2_stream",
+    "preview_id": null,
+    "timbres": null,
+    "auto_preview_id": null,
+    "preview_status": null,
+    "opening_preview": null,
+    "layers": [
+     {
+      "name": "bass",
+      "active": true,
+      "density": 1.0
+     },
+     {
+      "name": "strings",
+      "active": true,
+      "density": 1.0
+     },
+     {
+      "name": "flute",
+      "active": true,
+      "density": 1.0
+     }
+    ],
+    "next": {
+     "bar": 0,
+     "start": 0,
+     "end": 63000,
+     "bpm": 84,
+     "pcm_frames": 137143,
+     "following": {
+      "bar": 1,
+      "start": 63000,
+      "end": 126000,
+      "bpm": 84,
+      "pcm_frames": 137143
+     }
+    },
+    "llm_backend": "deepseek",
+    "llm_model": "deepseek-flash",
+    "opening": {
+     "mode": "warm",
+     "instruments": [
+      {
+       "name": "bass",
+       "label": "贝斯"
+      },
+      {
+       "name": "strings",
+       "label": "弦乐"
+      },
+      {
+       "name": "flute",
+       "label": "长笛"
+      }
+     ],
+     "model": "deepseek-flash",
+     "reason": "以贝斯、弦乐、长笛开场，84 BPM，D minor。和弦依次为Dm、Gm、C、A。",
+     "key": "D minor",
+     "settings": {
+      "tempo_bpm": 84,
+      "tempo_source": "model",
+      "key": "D minor",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "progression": [
+      "Dm",
+      "Gm",
+      "C",
+      "A"
+     ]
+    }
+   },
+   "observed_score_bars": {
+    "0": {
+     "bar_index": 0,
+     "start_sample": 0,
+     "end_sample": 63000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 74,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 81,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "1": {
+     "bar_index": 1,
+     "start_sample": 63000,
+     "end_sample": 126000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 55,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 86,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 43,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 82,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 79,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "2": {
+     "bar_index": 2,
+     "start_sample": 126000,
+     "end_sample": 189000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 105,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 105,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 79,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "3": {
+     "bar_index": 3,
+     "start_sample": 189000,
+     "end_sample": 252000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137142,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 88,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 85,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 81,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "audio": [
+    "bar_000.ogg",
+    "bar_001.ogg",
+    "bar_002.ogg",
+    "bar_003.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "562114f7a3754bb79543bcf6a494256b",
+     "state_version": 1,
+     "transport": {
+      "bar": 3,
+      "beat": 0.3474920634920635,
+      "next_bar": 4,
+      "beats_per_bar": 4,
+      "tempo_bpm": 84,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 2,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "min"
+        },
+        {
+         "offset": 5,
+         "quality": "min"
+        },
+        {
+         "offset": 10,
+         "quality": "maj"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 3
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "strings",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "flute",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "electronic, deep sustained bassline, melody floating above, warm production"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "想听下面一个长长的低音托住，上面有曲子在走。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 84,
+    "key": "D minor",
+    "chord": "A",
+    "progression": [
+     "Dm",
+     "Gm",
+     "C",
+     "A"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 3,
+     "start_sample": 189000,
+     "end_sample": 252000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137142,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 88,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 85,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 81,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 4,
+     "start_sample": 252000,
+     "end_sample": 315000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 104,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 74,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 104,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 81,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "turns": [],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 194473,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 71.447,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 94.397,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 226,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1239.96,
+       "frame_p95_ms": 16.536
+      },
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.049,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.445,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 229,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 3,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1144.927,
+       "frame_p95_ms": 16.421
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.255,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.375,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 227,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1302.577,
+       "frame_p95_ms": 25.058
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.28,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 48.277,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 229,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 3,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1210.356,
+       "frame_p95_ms": 19.554
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.27,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.323,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 226,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1233.289,
+       "frame_p95_ms": 19.232
+      }
+     ],
+     "generated_frames": 358,
+     "frames_over_40ms": 3,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 1,
+     "plan_count": 0,
+     "turn_count": 1
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2547,
+      "completion_tokens": 278,
+      "total_tokens": 2825
+     },
+     "reply": "{\"tempo_bpm\":84,\"rhythm_steps\":[],\"tonic\":2,\"mode\":\"minor\",\"chords\":[{\"offset\":0,\"quality\":\"min\"},{\"offset\":5,\"quality\":\"min\"},{\"offset\":10,\"quality\":\"maj\"},{\"offset\":7,\"quality\":\"maj\"}],\"instruments\":[\"bass\",\"strings\",\"flute\"],\"reason\":\"按你“长长的低音托住、上面有曲子在走”的意象，选了一个小型三部编制：贝斯负责长音低音床，弦乐（Slow Strings 风格）铺宽和声垫，长笛在上一层流动旋律。没有明确调性，取 D 小调（tonic=2, minor）——小调更贴合“托住”的沉稳感，同时留给长笛叙事空间；和声走 i–iv–VI–V 的循环，让低音长期停留、上方有推进。你未指定速度，取中慢板 84 BPM，既不拖沓又保留厚重感。未提供节奏型/鼓组，故 rhythm_steps 留空，鼓不加入，避免打断“长低音+上方曲子”的连续氛围。所有未指定参数（速度、调式、和声进行、配器）均由我根据文本意象补齐。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "bass",
+       "label": "贝斯"
+      },
+      {
+       "name": "strings",
+       "label": "弦乐"
+      },
+      {
+       "name": "flute",
+       "label": "长笛"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 84,
+      "tempo_source": "model",
+      "key": "D minor",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以贝斯、弦乐、长笛开场，84 BPM，D minor。和弦依次为Dm、Gm、C、A。",
+     "model_reason": "按你“长长的低音托住、上面有曲子在走”的意象，选了一个小型三部编制：贝斯负责长音低音床，弦乐（Slow Strings 风格）铺宽和声垫，长笛在上一层流动旋律。没有明确调性，取 D 小调（tonic=2, minor）——小调更贴合“托住”的沉稳感，同时留给长笛叙事空间；和声走 i–iv–VI–V 的循环，让低音长期停留、上方有推进。你未指定速度，取中慢板 84 BPM，既不拖沓又保留厚重感。未提供节奏型/鼓组，故 rhythm_steps 留空，鼓不加入，避免打断“长低音+上方曲子”的连续氛围。所有未指定参数（速度、调式、和声进行、配器）均由我根据文本意象补齐。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_c6e6d9bf42914a62bc62b0b38a895439",
+       "event_type": "speech",
+       "payload": {
+        "text": "想听下面一个长长的低音托住，上面有曲子在走。"
+       },
+       "provenance": {
+        "original_text": "想听下面一个长长的低音托住，上面有曲子在走。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "现在让下面那层也跟着每次背景换音走一走。",
+   "request": {
+    "session": "562114f7a3754bb79543bcf6a494256b",
+    "input": {
+     "target": "band",
+     "text": "现在让下面那层也跟着每次背景换音走一走。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_e2ba671999614210b6999326deba0ab6",
+     "text": "现在让下面那层也跟着每次背景换音走一走。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "3": {
+     "bar_index": 3,
+     "start_sample": 189000,
+     "end_sample": 252000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137142,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 88,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 85,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 81,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "4": {
+     "bar_index": 4,
+     "start_sample": 252000,
+     "end_sample": 315000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 104,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 74,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 104,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 81,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "5": {
+     "bar_index": 5,
+     "start_sample": 315000,
+     "end_sample": 378000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 55,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 86,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 43,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 82,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 79,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "6": {
+     "bar_index": 6,
+     "start_sample": 378000,
+     "end_sample": 441000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 107,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 107,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 79,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "7": {
+     "bar_index": 7,
+     "start_sample": 441000,
+     "end_sample": 504000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 99,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 88,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 99,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 85,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 81,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "8": {
+     "bar_index": 8,
+     "start_sample": 504000,
+     "end_sample": 567000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 74,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 81,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "9": {
+     "bar_index": 9,
+     "start_sample": 567000,
+     "end_sample": 630000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 55,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 86,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 43,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 82,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 79,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      }
+     ]
+    }
+   },
+   "status": "heard_existing_after_hold",
+   "sample_bars": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "audio": [
+    "bar_006.ogg",
+    "bar_007.ogg",
+    "bar_008.ogg",
+    "bar_009.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "562114f7a3754bb79543bcf6a494256b",
+     "state_version": 2,
+     "transport": {
+      "bar": 9,
+      "beat": 0.3384126984126984,
+      "next_bar": 10,
+      "beats_per_bar": 4,
+      "tempo_bpm": 84,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 2,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "min"
+        },
+        {
+         "offset": 5,
+         "quality": "min"
+        },
+        {
+         "offset": 10,
+         "quality": "maj"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 9
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "strings",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "flute",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "electronic, deep sustained bassline, melody floating above, warm production"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "现在让下面那层也跟着每次背景换音走一走。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 84,
+    "key": "D minor",
+    "chord": "Gm",
+    "progression": [
+     "Dm",
+     "Gm",
+     "C",
+     "A"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 9,
+     "start_sample": 567000,
+     "end_sample": 630000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 55,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 86,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 43,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 82,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 79,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 10,
+     "start_sample": 630000,
+     "end_sample": 693000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137142,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 105,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 105,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 79,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_e2ba671999614210b6999326deba0ab6",
+       "event_type": "speech",
+       "payload": {
+        "text": "现在让下面那层也跟着每次背景换音走一走。"
+       },
+       "provenance": {
+        "original_text": "现在让下面那层也跟着每次背景换音走一走。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_e2ba671999614210b6999326deba0ab6",
+       "text": "现在让下面那层也跟着每次背景换音走一走。",
+       "source": "text",
+       "status": "held",
+       "message": "synth 编排失败：bass pitch 39 at beat 9.5 is outside the target scale and chord"
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "bass",
+         "strength": 0.4
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_840744644b984881825908952ed502bf",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "layer:strings",
+        "layer:flute"
+       ],
+       "reason": "让低音跟随和弦循环（Dm–Gm–C–A）在每次换和弦时走动，而不是一直托长音。这是低音声部的局部走法调整（把持续音改为随和声移动的律动），整体音量保持不变，选择留白给上层旋律漂浮。鼓、键盘保持静音，弦乐与长笛保持原样。",
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_e2ba671999614210b6999326deba0ab6"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_840744644b984881825908952ed502bf",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 36890,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9747,
+          "completion_tokens": 183,
+          "total_tokens": 9930
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"layer:strings\",\"layer:flute\"],\"actions\":[{\"action\":\"ADJUST_FEEL\",\"scope\":\"bass\",\"strength\":0.4,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":0}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"让低音跟随和弦循环（Dm–Gm–C–A）在每次换和弦时走动，而不是一直托长音。这是低音声部的局部走法调整（把持续音改为随和声移动的律动），整体音量保持不变，选择留白给上层旋律漂浮。鼓、键盘保持静音，弦乐与长笛保持原样。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 9181,
+       "schema_chars": 9088,
+       "request_chars": 36890,
+       "elapsed_ms": 2205.41,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "bass",
+         "strength": 0.4
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 7,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_840744644b984881825908952ed502bf",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "layer:strings",
+        "layer:flute"
+       ],
+       "reason": "让低音跟随和弦循环（Dm–Gm–C–A）在每次换和弦时走动，而不是一直托长音。这是低音声部的局部走法调整（把持续音改为随和声移动的律动），整体音量保持不变，选择留白给上层旋律漂浮。鼓、键盘保持静音，弦乐与长笛保持原样。",
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_e2ba671999614210b6999326deba0ab6"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 7,
+       "start_sample": 441000,
+       "enqueue_deadline_sample": 433282,
+       "decision_deadline_sample": 323032
+      },
+      "error": {
+       "type": "PlanError",
+       "message": "synth 编排失败：bass pitch 39 at beat 9.5 is outside the target scale and chord"
+      },
+      "elapsed_ms": 5949.99,
+      "arrangement": {
+       "plan_id": "plan_840744644b984881825908952ed502bf",
+       "backend": "synth",
+       "source": "llm",
+       "requested_model": "deepseek-flash",
+       "status": "failed",
+       "model": "deepseek-flash",
+       "usage": {
+        "prompt_tokens": 2051,
+        "completion_tokens": 309,
+        "total_tokens": 2360
+       },
+       "reply": "{\"notes\":[{\"instrument\":\"bass\",\"pitch\":33,\"start\":0,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"bass\",\"pitch\":36,\"start\":1.5,\"duration\":1.0,\"velocity\":68},{\"instrument\":\"bass\",\"pitch\":40,\"start\":2.5,\"duration\":1.5,\"velocity\":70},{\"instrument\":\"bass\",\"pitch\":31,\"start\":4,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"bass\",\"pitch\":34,\"start\":5.5,\"duration\":1.0,\"velocity\":68},{\"instrument\":\"bass\",\"pitch\":38,\"start\":6.5,\"duration\":1.5,\"velocity\":70},{\"instrument\":\"bass\",\"pitch\":36,\"start\":8,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"bass\",\"pitch\":39,\"start\":9.5,\"duration\":1.0,\"velocity\":68},{\"instrument\":\"bass\",\"pitch\":43,\"start\":10.5,\"duration\":1.5,\"velocity\":70},{\"instrument\":\"bass\",\"pitch\":45,\"start\":12,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"bass\",\"pitch\":37,\"start\":13.5,\"duration\":1.0,\"velocity\":68},{\"instrument\":\"bass\",\"pitch\":40,\"start\":14.5,\"duration\":1.5,\"velocity\":70}]}",
+       "reply_truncated": false,
+       "retry_reason": "$.notes[0].start failed maximum validation",
+       "output": {
+        "notes": [
+         {
+          "instrument": "bass",
+          "pitch": 33,
+          "start": 0,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "bass",
+          "pitch": 36,
+          "start": 1.5,
+          "duration": 1.0,
+          "velocity": 68
+         },
+         {
+          "instrument": "bass",
+          "pitch": 40,
+          "start": 2.5,
+          "duration": 1.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "bass",
+          "pitch": 31,
+          "start": 4,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "bass",
+          "pitch": 34,
+          "start": 5.5,
+          "duration": 1.0,
+          "velocity": 68
+         },
+         {
+          "instrument": "bass",
+          "pitch": 38,
+          "start": 6.5,
+          "duration": 1.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "bass",
+          "pitch": 36,
+          "start": 8,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "bass",
+          "pitch": 39,
+          "start": 9.5,
+          "duration": 1.0,
+          "velocity": 68
+         },
+         {
+          "instrument": "bass",
+          "pitch": 43,
+          "start": 10.5,
+          "duration": 1.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "bass",
+          "pitch": 45,
+          "start": 12,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "bass",
+          "pitch": 37,
+          "start": 13.5,
+          "duration": 1.0,
+          "velocity": 68
+         },
+         {
+          "instrument": "bass",
+          "pitch": 40,
+          "start": 14.5,
+          "duration": 1.5,
+          "velocity": 70
+         }
+        ]
+       },
+       "failure": "bass pitch 39 at beat 9.5 is outside the target scale and chord",
+       "validation_context": {
+        "writable_instruments": [
+         "bass"
+        ],
+        "clip_beats": 16,
+        "beats_per_bar": 4,
+        "chords_by_bar": [
+         "A",
+         "Dm",
+         "Gm",
+         "C"
+        ],
+        "chord_pitch_classes_by_bar": [
+         [
+          9,
+          1,
+          4
+         ],
+         [
+          2,
+          5,
+          9
+         ],
+         [
+          7,
+          10,
+          2
+         ],
+         [
+          0,
+          4,
+          7
+         ]
+        ],
+        "target_key": "D minor",
+        "scale_pitch_classes": [
+         2,
+         4,
+         5,
+         7,
+         9,
+         10,
+         0
+        ]
+       },
+       "elapsed_ms": 3736.69
+      },
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 0.3474920634920635,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 84,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 2,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 10,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "strings",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "flute",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "electronic, deep sustained bassline, melody floating above, warm production"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "现在让下面那层也跟着每次背景换音走一走。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 572330,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 71.447,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 94.397,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 226,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1239.96,
+       "frame_p95_ms": 16.536
+      },
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.049,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.445,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 229,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 3,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1144.927,
+       "frame_p95_ms": 16.421
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.255,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.375,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 227,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1302.577,
+       "frame_p95_ms": 25.058
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.28,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 48.277,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 229,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 3,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1210.356,
+       "frame_p95_ms": 19.554
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.27,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.323,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 226,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1233.289,
+       "frame_p95_ms": 19.232
+      },
+      {
+       "bar": 5,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.269,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 57.956,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 227,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 3,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1244.69,
+       "frame_p95_ms": 20.088
+      },
+      {
+       "bar": 6,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.257,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 59.7,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 224,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1232.497,
+       "frame_p95_ms": 19.288
+      },
+      {
+       "bar": 7,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.262,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.073,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 230,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 3,
+        "strings": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1233.49,
+       "frame_p95_ms": 18.893
+      },
+      {
+       "bar": 8,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.172,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 57.735,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 224,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1242.845,
+       "frame_p95_ms": 20.274
+      },
+      {
+       "bar": 9,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.274,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.86,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 230,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 3,
+        "strings": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1318.411,
+       "frame_p95_ms": 27.032
+      },
+      {
+       "bar": 10,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.276,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 58.161,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 223,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1268.379,
+       "frame_p95_ms": 24.106
+      }
+     ],
+     "generated_frames": 786,
+     "frames_over_40ms": 9,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 2,
+     "plan_count": 0,
+     "turn_count": 2
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2547,
+      "completion_tokens": 278,
+      "total_tokens": 2825
+     },
+     "reply": "{\"tempo_bpm\":84,\"rhythm_steps\":[],\"tonic\":2,\"mode\":\"minor\",\"chords\":[{\"offset\":0,\"quality\":\"min\"},{\"offset\":5,\"quality\":\"min\"},{\"offset\":10,\"quality\":\"maj\"},{\"offset\":7,\"quality\":\"maj\"}],\"instruments\":[\"bass\",\"strings\",\"flute\"],\"reason\":\"按你“长长的低音托住、上面有曲子在走”的意象，选了一个小型三部编制：贝斯负责长音低音床，弦乐（Slow Strings 风格）铺宽和声垫，长笛在上一层流动旋律。没有明确调性，取 D 小调（tonic=2, minor）——小调更贴合“托住”的沉稳感，同时留给长笛叙事空间；和声走 i–iv–VI–V 的循环，让低音长期停留、上方有推进。你未指定速度，取中慢板 84 BPM，既不拖沓又保留厚重感。未提供节奏型/鼓组，故 rhythm_steps 留空，鼓不加入，避免打断“长低音+上方曲子”的连续氛围。所有未指定参数（速度、调式、和声进行、配器）均由我根据文本意象补齐。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "bass",
+       "label": "贝斯"
+      },
+      {
+       "name": "strings",
+       "label": "弦乐"
+      },
+      {
+       "name": "flute",
+       "label": "长笛"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 84,
+      "tempo_source": "model",
+      "key": "D minor",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以贝斯、弦乐、长笛开场，84 BPM，D minor。和弦依次为Dm、Gm、C、A。",
+     "model_reason": "按你“长长的低音托住、上面有曲子在走”的意象，选了一个小型三部编制：贝斯负责长音低音床，弦乐（Slow Strings 风格）铺宽和声垫，长笛在上一层流动旋律。没有明确调性，取 D 小调（tonic=2, minor）——小调更贴合“托住”的沉稳感，同时留给长笛叙事空间；和声走 i–iv–VI–V 的循环，让低音长期停留、上方有推进。你未指定速度，取中慢板 84 BPM，既不拖沓又保留厚重感。未提供节奏型/鼓组，故 rhythm_steps 留空，鼓不加入，避免打断“长低音+上方曲子”的连续氛围。所有未指定参数（速度、调式、和声进行、配器）均由我根据文本意象补齐。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_c6e6d9bf42914a62bc62b0b38a895439",
+       "event_type": "speech",
+       "payload": {
+        "text": "想听下面一个长长的低音托住，上面有曲子在走。"
+       },
+       "provenance": {
+        "original_text": "想听下面一个长长的低音托住，上面有曲子在走。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "低处又拉回开头那个长音，上面继续唱。",
+   "request": {
+    "session": "562114f7a3754bb79543bcf6a494256b",
+    "input": {
+     "target": "band",
+     "text": "低处又拉回开头那个长音，上面继续唱。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_d0d589da52364815b94a9211221588cc",
+     "text": "低处又拉回开头那个长音，上面继续唱。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "9": {
+     "bar_index": 9,
+     "start_sample": 567000,
+     "end_sample": 630000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 55,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 86,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 43,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 82,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 79,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "10": {
+     "bar_index": 10,
+     "start_sample": 630000,
+     "end_sample": 693000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137142,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 105,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 105,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 79,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "11": {
+     "bar_index": 11,
+     "start_sample": 693000,
+     "end_sample": 756000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 88,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 85,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 81,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "12": {
+     "bar_index": 12,
+     "start_sample": 756000,
+     "end_sample": 819000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 104,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 74,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 104,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 81,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "13": {
+     "bar_index": 13,
+     "start_sample": 819000,
+     "end_sample": 882000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SIMPLIFY",
+        "parameters": {
+         "duration_bars": 4
+        },
+        "scope": "bass",
+        "strength": 0.6
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 13,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_b96bdda0211b407e955e1402d3e0437d",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:strings",
+       "layer:flute"
+      ],
+      "reason": "把低音简化回更稀疏、更长的持续音型，回到开头那种“长音托底”的感觉；和声进行、速度都不动，弦乐与长笛在上层继续走旋律。",
+      "schema_version": "1.0.0",
+      "session_id": "562114f7a3754bb79543bcf6a494256b",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_d0d589da52364815b94a9211221588cc"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 55,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 86,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 82,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 79,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "14": {
+     "bar_index": 14,
+     "start_sample": 882000,
+     "end_sample": 945000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SIMPLIFY",
+        "parameters": {
+         "duration_bars": 4
+        },
+        "scope": "bass",
+        "strength": 0.6
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 13,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_b96bdda0211b407e955e1402d3e0437d",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:strings",
+       "layer:flute"
+      ],
+      "reason": "把低音简化回更稀疏、更长的持续音型，回到开头那种“长音托底”的感觉；和声进行、速度都不动，弦乐与长笛在上层继续走旋律。",
+      "schema_version": "1.0.0",
+      "session_id": "562114f7a3754bb79543bcf6a494256b",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_d0d589da52364815b94a9211221588cc"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 107,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 79,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "15": {
+     "bar_index": 15,
+     "start_sample": 945000,
+     "end_sample": 1008000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SIMPLIFY",
+        "parameters": {
+         "duration_bars": 4
+        },
+        "scope": "bass",
+        "strength": 0.6
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 13,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_b96bdda0211b407e955e1402d3e0437d",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:strings",
+       "layer:flute"
+      ],
+      "reason": "把低音简化回更稀疏、更长的持续音型，回到开头那种“长音托底”的感觉；和声进行、速度都不动，弦乐与长笛在上层继续走旋律。",
+      "schema_version": "1.0.0",
+      "session_id": "562114f7a3754bb79543bcf6a494256b",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_d0d589da52364815b94a9211221588cc"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 99,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 88,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 85,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 81,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "16": {
+     "bar_index": 16,
+     "start_sample": 1008000,
+     "end_sample": 1071000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SIMPLIFY",
+        "parameters": {
+         "duration_bars": 4
+        },
+        "scope": "bass",
+        "strength": 0.6
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 13,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_b96bdda0211b407e955e1402d3e0437d",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:strings",
+       "layer:flute"
+      ],
+      "reason": "把低音简化回更稀疏、更长的持续音型，回到开头那种“长音托底”的感觉；和声进行、速度都不动，弦乐与长笛在上层继续走旋律。",
+      "schema_version": "1.0.0",
+      "session_id": "562114f7a3754bb79543bcf6a494256b",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_d0d589da52364815b94a9211221588cc"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 74,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 81,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    13,
+    14,
+    15,
+    16
+   ],
+   "audio": [
+    "bar_013.ogg",
+    "bar_014.ogg",
+    "bar_015.ogg",
+    "bar_016.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "562114f7a3754bb79543bcf6a494256b",
+     "state_version": 4,
+     "transport": {
+      "bar": 16,
+      "beat": 0.36025396825396827,
+      "next_bar": 17,
+      "beats_per_bar": 4,
+      "tempo_bpm": 84,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 2,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "min"
+        },
+        {
+         "offset": 5,
+         "quality": "min"
+        },
+        {
+         "offset": 10,
+         "quality": "maj"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "space",
+      "bars_elapsed": 3
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": true,
+        "level": 0.5,
+        "density": 0.7,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "strings",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "flute",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "electronic, deep sustained bassline, melody floating above, warm production"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "低处又拉回开头那个长音，上面继续唱。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 84,
+    "key": "D minor",
+    "chord": "Dm",
+    "progression": [
+     "Dm",
+     "Gm",
+     "C",
+     "A"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 16,
+     "start_sample": 1008000,
+     "end_sample": 1071000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SIMPLIFY",
+        "parameters": {
+         "duration_bars": 4
+        },
+        "scope": "bass",
+        "strength": 0.6
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 13,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_b96bdda0211b407e955e1402d3e0437d",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:strings",
+       "layer:flute"
+      ],
+      "reason": "把低音简化回更稀疏、更长的持续音型，回到开头那种“长音托底”的感觉；和声进行、速度都不动，弦乐与长笛在上层继续走旋律。",
+      "schema_version": "1.0.0",
+      "session_id": "562114f7a3754bb79543bcf6a494256b",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_d0d589da52364815b94a9211221588cc"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 74,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 81,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 17,
+     "start_sample": 1071000,
+     "end_sample": 1134000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137142,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 55,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "strings"
+      },
+      {
+       "pitch": 86,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 82,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 79,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_d0d589da52364815b94a9211221588cc",
+       "event_type": "speech",
+       "payload": {
+        "text": "低处又拉回开头那个长音，上面继续唱。"
+       },
+       "provenance": {
+        "original_text": "低处又拉回开头那个长音，上面继续唱。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_d0d589da52364815b94a9211221588cc",
+       "text": "低处又拉回开头那个长音，上面继续唱。",
+       "source": "text",
+       "status": "applied",
+       "bar": 13,
+       "plan": "plan_b96bdda0211b407e955e1402d3e0437d",
+       "keeps_material": false,
+       "partial_result": null,
+       "score_change": null,
+       "message": "正在播放按本轮编排生成的 MRT2 伴奏。",
+       "decision_source": "llm",
+       "timing": "when_ready",
+       "playback": {
+        "bar": 13,
+        "sample": 819000,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "SIMPLIFY",
+         "parameters": {
+          "duration_bars": 4
+         },
+         "scope": "bass",
+         "strength": 0.6
+        }
+       ],
+       "based_on_state_version": 3,
+       "effective_at": {
+        "bar": 10,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_b96bdda0211b407e955e1402d3e0437d",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "layer:strings",
+        "layer:flute"
+       ],
+       "reason": "把低音简化回更稀疏、更长的持续音型，回到开头那种“长音托底”的感觉；和声进行、速度都不动，弦乐与长笛在上层继续走旋律。",
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_d0d589da52364815b94a9211221588cc"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_b96bdda0211b407e955e1402d3e0437d",
+       "based_on_state_version": 3,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 38699,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 10373,
+          "completion_tokens": 140,
+          "total_tokens": 10513
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"layer:strings\",\"layer:flute\"],\"actions\":[{\"action\":\"SIMPLIFY\",\"scope\":\"bass\",\"strength\":0.6,\"parameters\":{\"duration_bars\":4}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"把低音简化回更稀疏、更长的持续音型，回到开头那种“长音托底”的感觉；和声进行、速度都不动，弦乐与长笛在上层继续走旋律。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 10770,
+       "schema_chars": 9088,
+       "request_chars": 38699,
+       "elapsed_ms": 1923.52,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "SIMPLIFY",
+         "parameters": {
+          "duration_bars": 4
+         },
+         "scope": "bass",
+         "strength": 0.6
+        }
+       ],
+       "based_on_state_version": 3,
+       "effective_at": {
+        "bar": 13,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_b96bdda0211b407e955e1402d3e0437d",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "layer:strings",
+        "layer:flute"
+       ],
+       "reason": "把低音简化回更稀疏、更长的持续音型，回到开头那种“长音托底”的感觉；和声进行、速度都不动，弦乐与长笛在上层继续走旋律。",
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_d0d589da52364815b94a9211221588cc"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 13,
+       "start_sample": 819000,
+       "enqueue_deadline_sample": 811282,
+       "decision_deadline_sample": 701032
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "rule",
+       "prepared_notes": 22,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 1934.44,
+      "playback_receipt": {
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "plan_id": "plan_b96bdda0211b407e955e1402d3e0437d",
+       "bar": 13,
+       "start_sample": 819000
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "state_version": 3,
+       "transport": {
+        "bar": 9,
+        "beat": 0.3384126984126984,
+        "next_bar": 10,
+        "beats_per_bar": 4,
+        "tempo_bpm": 84,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 2,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 10,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 9
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "strings",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "flute",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "electronic, deep sustained bassline, melody floating above, warm production"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "低处又拉回开头那个长音，上面继续唱。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "state_version": 4,
+       "transport": {
+        "bar": 13,
+        "beat": 0.0,
+        "next_bar": 14,
+        "beats_per_bar": 4,
+        "tempo_bpm": 84,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 2,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 10,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "space",
+        "bars_elapsed": 0
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 0.7,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "strings",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "flute",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "electronic, deep sustained bassline, melody floating above, warm production"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "低处又拉回开头那个长音，上面继续唱。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     },
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_e2ba671999614210b6999326deba0ab6",
+       "event_type": "speech",
+       "payload": {
+        "text": "现在让下面那层也跟着每次背景换音走一走。"
+       },
+       "provenance": {
+        "original_text": "现在让下面那层也跟着每次背景换音走一走。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_e2ba671999614210b6999326deba0ab6",
+       "text": "现在让下面那层也跟着每次背景换音走一走。",
+       "source": "text",
+       "status": "held",
+       "message": "synth 编排失败：bass pitch 39 at beat 9.5 is outside the target scale and chord"
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "bass",
+         "strength": 0.4
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_840744644b984881825908952ed502bf",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "layer:strings",
+        "layer:flute"
+       ],
+       "reason": "让低音跟随和弦循环（Dm–Gm–C–A）在每次换和弦时走动，而不是一直托长音。这是低音声部的局部走法调整（把持续音改为随和声移动的律动），整体音量保持不变，选择留白给上层旋律漂浮。鼓、键盘保持静音，弦乐与长笛保持原样。",
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_e2ba671999614210b6999326deba0ab6"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_840744644b984881825908952ed502bf",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 36890,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9747,
+          "completion_tokens": 183,
+          "total_tokens": 9930
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"layer:strings\",\"layer:flute\"],\"actions\":[{\"action\":\"ADJUST_FEEL\",\"scope\":\"bass\",\"strength\":0.4,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":0}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"让低音跟随和弦循环（Dm–Gm–C–A）在每次换和弦时走动，而不是一直托长音。这是低音声部的局部走法调整（把持续音改为随和声移动的律动），整体音量保持不变，选择留白给上层旋律漂浮。鼓、键盘保持静音，弦乐与长笛保持原样。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 9181,
+       "schema_chars": 9088,
+       "request_chars": 36890,
+       "elapsed_ms": 2205.41,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": 0
+         },
+         "scope": "bass",
+         "strength": 0.4
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 7,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_840744644b984881825908952ed502bf",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "layer:strings",
+        "layer:flute"
+       ],
+       "reason": "让低音跟随和弦循环（Dm–Gm–C–A）在每次换和弦时走动，而不是一直托长音。这是低音声部的局部走法调整（把持续音改为随和声移动的律动），整体音量保持不变，选择留白给上层旋律漂浮。鼓、键盘保持静音，弦乐与长笛保持原样。",
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_e2ba671999614210b6999326deba0ab6"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 7,
+       "start_sample": 441000,
+       "enqueue_deadline_sample": 433282,
+       "decision_deadline_sample": 323032
+      },
+      "error": {
+       "type": "PlanError",
+       "message": "synth 编排失败：bass pitch 39 at beat 9.5 is outside the target scale and chord"
+      },
+      "elapsed_ms": 5949.99,
+      "arrangement": {
+       "plan_id": "plan_840744644b984881825908952ed502bf",
+       "backend": "synth",
+       "source": "llm",
+       "requested_model": "deepseek-flash",
+       "status": "failed",
+       "model": "deepseek-flash",
+       "usage": {
+        "prompt_tokens": 2051,
+        "completion_tokens": 309,
+        "total_tokens": 2360
+       },
+       "reply": "{\"notes\":[{\"instrument\":\"bass\",\"pitch\":33,\"start\":0,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"bass\",\"pitch\":36,\"start\":1.5,\"duration\":1.0,\"velocity\":68},{\"instrument\":\"bass\",\"pitch\":40,\"start\":2.5,\"duration\":1.5,\"velocity\":70},{\"instrument\":\"bass\",\"pitch\":31,\"start\":4,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"bass\",\"pitch\":34,\"start\":5.5,\"duration\":1.0,\"velocity\":68},{\"instrument\":\"bass\",\"pitch\":38,\"start\":6.5,\"duration\":1.5,\"velocity\":70},{\"instrument\":\"bass\",\"pitch\":36,\"start\":8,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"bass\",\"pitch\":39,\"start\":9.5,\"duration\":1.0,\"velocity\":68},{\"instrument\":\"bass\",\"pitch\":43,\"start\":10.5,\"duration\":1.5,\"velocity\":70},{\"instrument\":\"bass\",\"pitch\":45,\"start\":12,\"duration\":1.5,\"velocity\":72},{\"instrument\":\"bass\",\"pitch\":37,\"start\":13.5,\"duration\":1.0,\"velocity\":68},{\"instrument\":\"bass\",\"pitch\":40,\"start\":14.5,\"duration\":1.5,\"velocity\":70}]}",
+       "reply_truncated": false,
+       "retry_reason": "$.notes[0].start failed maximum validation",
+       "output": {
+        "notes": [
+         {
+          "instrument": "bass",
+          "pitch": 33,
+          "start": 0,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "bass",
+          "pitch": 36,
+          "start": 1.5,
+          "duration": 1.0,
+          "velocity": 68
+         },
+         {
+          "instrument": "bass",
+          "pitch": 40,
+          "start": 2.5,
+          "duration": 1.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "bass",
+          "pitch": 31,
+          "start": 4,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "bass",
+          "pitch": 34,
+          "start": 5.5,
+          "duration": 1.0,
+          "velocity": 68
+         },
+         {
+          "instrument": "bass",
+          "pitch": 38,
+          "start": 6.5,
+          "duration": 1.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "bass",
+          "pitch": 36,
+          "start": 8,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "bass",
+          "pitch": 39,
+          "start": 9.5,
+          "duration": 1.0,
+          "velocity": 68
+         },
+         {
+          "instrument": "bass",
+          "pitch": 43,
+          "start": 10.5,
+          "duration": 1.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "bass",
+          "pitch": 45,
+          "start": 12,
+          "duration": 1.5,
+          "velocity": 72
+         },
+         {
+          "instrument": "bass",
+          "pitch": 37,
+          "start": 13.5,
+          "duration": 1.0,
+          "velocity": 68
+         },
+         {
+          "instrument": "bass",
+          "pitch": 40,
+          "start": 14.5,
+          "duration": 1.5,
+          "velocity": 70
+         }
+        ]
+       },
+       "failure": "bass pitch 39 at beat 9.5 is outside the target scale and chord",
+       "validation_context": {
+        "writable_instruments": [
+         "bass"
+        ],
+        "clip_beats": 16,
+        "beats_per_bar": 4,
+        "chords_by_bar": [
+         "A",
+         "Dm",
+         "Gm",
+         "C"
+        ],
+        "chord_pitch_classes_by_bar": [
+         [
+          9,
+          1,
+          4
+         ],
+         [
+          2,
+          5,
+          9
+         ],
+         [
+          7,
+          10,
+          2
+         ],
+         [
+          0,
+          4,
+          7
+         ]
+        ],
+        "target_key": "D minor",
+        "scale_pitch_classes": [
+         2,
+         4,
+         5,
+         7,
+         9,
+         10,
+         0
+        ]
+       },
+       "elapsed_ms": 3736.69
+      },
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 0.3474920634920635,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 84,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 2,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 10,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "strings",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "flute",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "electronic, deep sustained bassline, melody floating above, warm production"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "现在让下面那层也跟着每次背景换音走一走。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 1013674,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 6,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.257,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 59.7,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 224,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1232.497,
+       "frame_p95_ms": 19.288
+      },
+      {
+       "bar": 7,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.262,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.073,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 230,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 3,
+        "strings": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1233.49,
+       "frame_p95_ms": 18.893
+      },
+      {
+       "bar": 8,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.172,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 57.735,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 224,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1242.845,
+       "frame_p95_ms": 20.274
+      },
+      {
+       "bar": 9,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.274,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.86,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 230,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 3,
+        "strings": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1318.411,
+       "frame_p95_ms": 27.032
+      },
+      {
+       "bar": 10,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.276,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 58.161,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 223,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1268.379,
+       "frame_p95_ms": 24.106
+      },
+      {
+       "bar": 11,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.278,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 58.133,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 230,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 3,
+        "strings": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1270.793,
+       "frame_p95_ms": 22.961
+      },
+      {
+       "bar": 12,
+       "plan_id": null,
+       "style_prompt": "bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        710,
+        241,
+        471,
+        715,
+        262,
+        408,
+        484,
+        564,
+        373,
+        597,
+        744,
+        184
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.274,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.575,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 223,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1239.024,
+       "frame_p95_ms": 20.276
+      },
+      {
+       "bar": 13,
+       "plan_id": "plan_b96bdda0211b407e955e1402d3e0437d",
+       "style_prompt": "sparse bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        854,
+        826,
+        878,
+        692,
+        459,
+        182,
+        484,
+        353,
+        175,
+        202,
+        987,
+        107
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 71.454,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 100.025,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 199,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 1,
+        "flute": 3,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1254.585,
+       "frame_p95_ms": 18.928
+      },
+      {
+       "bar": 14,
+       "plan_id": "plan_b96bdda0211b407e955e1402d3e0437d",
+       "style_prompt": "sparse bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        854,
+        826,
+        878,
+        692,
+        459,
+        182,
+        484,
+        353,
+        175,
+        202,
+        987,
+        107
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.271,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.651,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 195,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 1,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1247.503,
+       "frame_p95_ms": 19.931
+      },
+      {
+       "bar": 15,
+       "plan_id": "plan_b96bdda0211b407e955e1402d3e0437d",
+       "style_prompt": "sparse bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        854,
+        826,
+        878,
+        692,
+        459,
+        182,
+        484,
+        353,
+        175,
+        202,
+        987,
+        107
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.262,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 57.027,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 199,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 1,
+        "flute": 3,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1256.117,
+       "frame_p95_ms": 24.263
+      },
+      {
+       "bar": 16,
+       "plan_id": "plan_b96bdda0211b407e955e1402d3e0437d",
+       "style_prompt": "sparse bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        854,
+        826,
+        878,
+        692,
+        459,
+        182,
+        484,
+        353,
+        175,
+        202,
+        987,
+        107
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.236,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.723,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 196,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 1,
+        "flute": 2,
+        "strings": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1251.955,
+       "frame_p95_ms": 20.237
+      },
+      {
+       "bar": 17,
+       "plan_id": null,
+       "style_prompt": "sparse bass, strings, flute, electronic, deep sustained bassline, warm production",
+       "style_tokens": [
+        854,
+        826,
+        878,
+        692,
+        459,
+        182,
+        484,
+        353,
+        175,
+        202,
+        987,
+        107
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.285,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 58.227,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 199,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 1,
+        "flute": 3,
+        "strings": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1229.407,
+       "frame_p95_ms": 19.747
+      }
+     ],
+     "generated_frames": 1286,
+     "frames_over_40ms": 15,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 3,
+     "plan_count": 1,
+     "turn_count": 3
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2547,
+      "completion_tokens": 278,
+      "total_tokens": 2825
+     },
+     "reply": "{\"tempo_bpm\":84,\"rhythm_steps\":[],\"tonic\":2,\"mode\":\"minor\",\"chords\":[{\"offset\":0,\"quality\":\"min\"},{\"offset\":5,\"quality\":\"min\"},{\"offset\":10,\"quality\":\"maj\"},{\"offset\":7,\"quality\":\"maj\"}],\"instruments\":[\"bass\",\"strings\",\"flute\"],\"reason\":\"按你“长长的低音托住、上面有曲子在走”的意象，选了一个小型三部编制：贝斯负责长音低音床，弦乐（Slow Strings 风格）铺宽和声垫，长笛在上一层流动旋律。没有明确调性，取 D 小调（tonic=2, minor）——小调更贴合“托住”的沉稳感，同时留给长笛叙事空间；和声走 i–iv–VI–V 的循环，让低音长期停留、上方有推进。你未指定速度，取中慢板 84 BPM，既不拖沓又保留厚重感。未提供节奏型/鼓组，故 rhythm_steps 留空，鼓不加入，避免打断“长低音+上方曲子”的连续氛围。所有未指定参数（速度、调式、和声进行、配器）均由我根据文本意象补齐。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "bass",
+       "label": "贝斯"
+      },
+      {
+       "name": "strings",
+       "label": "弦乐"
+      },
+      {
+       "name": "flute",
+       "label": "长笛"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 84,
+      "tempo_source": "model",
+      "key": "D minor",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以贝斯、弦乐、长笛开场，84 BPM，D minor。和弦依次为Dm、Gm、C、A。",
+     "model_reason": "按你“长长的低音托住、上面有曲子在走”的意象，选了一个小型三部编制：贝斯负责长音低音床，弦乐（Slow Strings 风格）铺宽和声垫，长笛在上一层流动旋律。没有明确调性，取 D 小调（tonic=2, minor）——小调更贴合“托住”的沉稳感，同时留给长笛叙事空间；和声走 i–iv–VI–V 的循环，让低音长期停留、上方有推进。你未指定速度，取中慢板 84 BPM，既不拖沓又保留厚重感。未提供节奏型/鼓组，故 rhythm_steps 留空，鼓不加入，避免打断“长低音+上方曲子”的连续氛围。所有未指定参数（速度、调式、和声进行、配器）均由我根据文本意象补齐。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_c6e6d9bf42914a62bc62b0b38a895439",
+       "event_type": "speech",
+       "payload": {
+        "text": "想听下面一个长长的低音托住，上面有曲子在走。"
+       },
+       "provenance": {
+        "original_text": "想听下面一个长长的低音托住，上面有曲子在走。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "562114f7a3754bb79543bcf6a494256b",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  }
+ ],
+ "capture_errors": [],
+ "error": null,
+ "captured_bars": {
+  "0": "bar_000.ogg",
+  "1": "bar_001.ogg",
+  "2": "bar_002.ogg",
+  "3": "bar_003.ogg",
+  "4": "bar_004.ogg",
+  "5": "bar_005.ogg",
+  "6": "bar_006.ogg",
+  "7": "bar_007.ogg",
+  "8": "bar_008.ogg",
+  "9": "bar_009.ogg",
+  "10": "bar_010.ogg",
+  "11": "bar_011.ogg",
+  "12": "bar_012.ogg",
+  "13": "bar_013.ogg",
+  "14": "bar_014.ogg",
+  "15": "bar_015.ogg",
+  "16": "bar_016.ogg",
+  "17": "bar_017.ogg"
+ }
+}

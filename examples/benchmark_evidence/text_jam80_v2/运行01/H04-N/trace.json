@@ -1,0 +1,33 @@
+{
+ "session": null,
+ "steps": [
+  {
+   "turn": 1,
+   "text": "给我四句音乐，每句换一下底色：开头亮，第二句有点伤感，第三句打开，第四句像还想接回开头。",
+   "request": {
+    "opening": {
+     "target": "band",
+     "text": "给我四句音乐，每句换一下底色：开头亮，第二句有点伤感，第三句打开，第四句像还想接回开头。",
+     "rhythm_timing": "feel"
+    },
+    "opening_mode": "warm",
+    "bpm": null,
+    "tempo_hint": null,
+    "meter": "4/4",
+    "agent": "llm",
+    "arranger": "llm_all",
+    "llm_backend": "deepseek",
+    "renderer": "mrt2_stream",
+    "stream_lookahead": true
+   },
+   "http": 400,
+   "reply": {
+    "error": "风格转换失败。请重试，或填写简短的英文音乐描述。"
+   },
+   "error": "ValueError: 风格转换失败。请重试，或填写简短的英文音乐描述。"
+  }
+ ],
+ "capture_errors": [],
+ "error": "ValueError: 风格转换失败。请重试，或填写简短的英文音乐描述。",
+ "captured_bars": {}
+}

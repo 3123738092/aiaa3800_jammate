@@ -1,0 +1,6875 @@
+{
+ "session": "efbbae19b6dd40709b91670198d2c510",
+ "steps": [
+  {
+   "turn": 1,
+   "text": "来段鼓配低音的音乐，一分钟走一百下。",
+   "request": {
+    "opening": {
+     "target": "band",
+     "text": "来段鼓配低音的音乐，一分钟走一百下。",
+     "rhythm_timing": "feel"
+    },
+    "opening_mode": "warm",
+    "bpm": null,
+    "tempo_hint": null,
+    "meter": "4/4",
+    "agent": "llm",
+    "arranger": "llm_all",
+    "llm_backend": "deepseek",
+    "renderer": "mrt2_stream",
+    "stream_lookahead": true
+   },
+   "http": 200,
+   "reply": {
+    "session": "efbbae19b6dd40709b91670198d2c510",
+    "sample_rate": 22050,
+    "current_bar": null,
+    "bpm": 100,
+    "playing": true,
+    "feedback": null,
+    "meter": "4/4",
+    "key": "A minor",
+    "chord": null,
+    "progression": [
+     "Am",
+     "Dm",
+     "Em",
+     "C"
+    ],
+    "progression_index": null,
+    "last_applied": null,
+    "renderer": "mrt2_stream",
+    "preview_id": null,
+    "timbres": null,
+    "auto_preview_id": null,
+    "preview_status": null,
+    "opening_preview": null,
+    "layers": [
+     {
+      "name": "drums",
+      "active": true,
+      "density": 1.0
+     },
+     {
+      "name": "bass",
+      "active": true,
+      "density": 1.0
+     }
+    ],
+    "next": {
+     "bar": 0,
+     "start": 0,
+     "end": 52920,
+     "bpm": 100,
+     "pcm_frames": 115200,
+     "following": {
+      "bar": 1,
+      "start": 52920,
+      "end": 105840,
+      "bpm": 100,
+      "pcm_frames": 115200
+     }
+    },
+    "llm_backend": "deepseek",
+    "llm_model": "deepseek-flash",
+    "opening": {
+     "mode": "warm",
+     "instruments": [
+      {
+       "name": "drums",
+       "label": "鼓组"
+      },
+      {
+       "name": "bass",
+       "label": "贝斯"
+      }
+     ],
+     "model": "deepseek-flash",
+     "reason": "以鼓组、贝斯开场，100 BPM，A minor。和弦依次为Am、Dm、Em、C。",
+     "key": "A minor",
+     "settings": {
+      "tempo_bpm": 100,
+      "tempo_source": "model",
+      "key": "A minor",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       1.0,
+       2.0,
+       3.0
+      ],
+      "beats_per_bar": 4
+     },
+     "progression": [
+      "Am",
+      "Dm",
+      "Em",
+      "C"
+     ]
+    }
+   },
+   "observed_score_bars": {
+    "0": {
+     "bar_index": 0,
+     "start_sample": 0,
+     "end_sample": 52920,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 52,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 52,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "1": {
+     "bar_index": 1,
+     "start_sample": 52920,
+     "end_sample": 105840,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "2": {
+     "bar_index": 2,
+     "start_sample": 105840,
+     "end_sample": 158760,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 40,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 47,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 40,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 47,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "3": {
+     "bar_index": 3,
+     "start_sample": 158760,
+     "end_sample": 211680,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 43,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 43,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "audio": [
+    "bar_000.ogg",
+    "bar_001.ogg",
+    "bar_002.ogg",
+    "bar_003.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "efbbae19b6dd40709b91670198d2c510",
+     "state_version": 1,
+     "transport": {
+      "bar": 3,
+      "beat": 0.10650037792894936,
+      "next_bar": 4,
+      "beats_per_bar": 4,
+      "tempo_bpm": 100,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 9,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "min"
+        },
+        {
+         "offset": 5,
+         "quality": "min"
+        },
+        {
+         "offset": 7,
+         "quality": "min"
+        },
+        {
+         "offset": 3,
+         "quality": "maj"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 3
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       }
+      ],
+      "style": "drum and bass, percussion, bass"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "来段鼓配低音的音乐，一分钟走一百下。"
+     },
+     "rhythm": {
+      "tempo_bpm": 100.0,
+      "onset_beats": [
+       0.0,
+       1.0,
+       2.0,
+       3.0
+      ],
+      "accents": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "beat_origin_s": 0.0,
+      "beats_per_bar": 4,
+      "confidence": 1.0
+     },
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 100,
+    "key": "A minor",
+    "chord": "C",
+    "progression": [
+     "Am",
+     "Dm",
+     "Em",
+     "C"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 3,
+     "start_sample": 158760,
+     "end_sample": 211680,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 43,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 43,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 4,
+     "start_sample": 211680,
+     "end_sample": 264600,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 52,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 52,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "turns": [],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 160169,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, drum and bass, percussion, bass",
+       "style_tokens": [
+        268,
+        788,
+        160,
+        425,
+        1018,
+        575,
+        251,
+        858,
+        258,
+        483,
+        670,
+        905
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 68.722,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 93.876,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 51,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8
+       },
+       "frames": 60,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1068.985,
+       "frame_p95_ms": 18.488
+      },
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, drum and bass, percussion, bass",
+       "style_tokens": [
+        268,
+        788,
+        160,
+        425,
+        1018,
+        575,
+        251,
+        858,
+        258,
+        483,
+        670,
+        905
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.047,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.088,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 51,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8
+       },
+       "frames": 60,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 967.464,
+       "frame_p95_ms": 16.498
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, drum and bass, percussion, bass",
+       "style_tokens": [
+        268,
+        788,
+        160,
+        425,
+        1018,
+        575,
+        251,
+        858,
+        258,
+        483,
+        670,
+        905
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.237,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 52.619,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 51,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8
+       },
+       "frames": 60,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1043.744,
+       "frame_p95_ms": 19.482
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, drum and bass, percussion, bass",
+       "style_tokens": [
+        268,
+        788,
+        160,
+        425,
+        1018,
+        575,
+        251,
+        858,
+        258,
+        483,
+        670,
+        905
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.248,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.307,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 51,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8
+       },
+       "frames": 60,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1045.804,
+       "frame_p95_ms": 20.144
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, drum and bass, percussion, bass",
+       "style_tokens": [
+        268,
+        788,
+        160,
+        425,
+        1018,
+        575,
+        251,
+        858,
+        258,
+        483,
+        670,
+        905
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.236,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.759,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 51,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8
+       },
+       "frames": 60,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1049.453,
+       "frame_p95_ms": 19.839
+      }
+     ],
+     "generated_frames": 300,
+     "frames_over_40ms": 3,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 1,
+     "plan_count": 0,
+     "turn_count": 1
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2544,
+      "completion_tokens": 246,
+      "total_tokens": 2790
+     },
+     "reply": "{\"tempo_bpm\":100,\"rhythm_steps\":[0,4,8,12],\"tonic\":9,\"mode\":\"minor\",\"chords\":[{\"offset\":0,\"quality\":\"min\"},{\"offset\":5,\"quality\":\"min\"},{\"offset\":7,\"quality\":\"min\"},{\"offset\":3,\"quality\":\"maj\"}],\"instruments\":[\"drums\",\"bass\"],\"reason\":\"用户明确要求“鼓配低音”，所以编配只加入鼓组和贝斯，不添加键盘、吉他等其他声部；速度按“一分钟走一百下”设为100 BPM。未指定拍号时采用4/4拍，并为鼓组给出稳定的四分音符反拍网格（第0、4、8、12步），让鼓与贝斯在律动上保持简洁一致。用户没有指定调性，但贝斯属于有音高声部且需要伴奏，因此选择A小调（tonic=9），和声采用Am–Dm–Em–C的循环，既贴合小调色彩，也便于贝斯在低音区平稳进行。输入中没有实际哼唱，因此不生成主旋律声部。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "drums",
+       "label": "鼓组"
+      },
+      {
+       "name": "bass",
+       "label": "贝斯"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 100,
+      "tempo_source": "model",
+      "key": "A minor",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       1.0,
+       2.0,
+       3.0
+      ],
+      "beats_per_bar": 4
+     },
+     "reason": "以鼓组、贝斯开场，100 BPM，A minor。和弦依次为Am、Dm、Em、C。",
+     "model_reason": "用户明确要求“鼓配低音”，所以编配只加入鼓组和贝斯，不添加键盘、吉他等其他声部；速度按“一分钟走一百下”设为100 BPM。未指定拍号时采用4/4拍，并为鼓组给出稳定的四分音符反拍网格（第0、4、8、12步），让鼓与贝斯在律动上保持简洁一致。用户没有指定调性，但贝斯属于有音高声部且需要伴奏，因此选择A小调（tonic=9），和声采用Am–Dm–Em–C的循环，既贴合小调色彩，也便于贝斯在低音区平稳进行。输入中没有实际哼唱，因此不生成主旋律声部。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_d0d2bfc88add402c86e9705d04b81c2c",
+       "event_type": "speech",
+       "payload": {
+        "text": "来段鼓配低音的音乐，一分钟走一百下。"
+       },
+       "provenance": {
+        "original_text": "来段鼓配低音的音乐，一分钟走一百下。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "再走快到一分钟一百一十二下，让钢琴也进来垫一垫。",
+   "request": {
+    "session": "efbbae19b6dd40709b91670198d2c510",
+    "input": {
+     "target": "band",
+     "text": "再走快到一分钟一百一十二下，让钢琴也进来垫一垫。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_f351f53985b94f5f847bbd95845f085a",
+     "text": "再走快到一分钟一百一十二下，让钢琴也进来垫一垫。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "4": {
+     "bar_index": 4,
+     "start_sample": 211680,
+     "end_sample": 264600,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 52,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 52,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "5": {
+     "bar_index": 5,
+     "start_sample": 264600,
+     "end_sample": 317520,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "6": {
+     "bar_index": 6,
+     "start_sample": 317520,
+     "end_sample": 370440,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 40,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 47,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 40,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 47,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "7": {
+     "bar_index": 7,
+     "start_sample": 370440,
+     "end_sample": 423360,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 43,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 43,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "8": {
+     "bar_index": 8,
+     "start_sample": 423360,
+     "end_sample": 470610,
+     "tempo_bpm": 112,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 102857,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SET_KEY",
+        "parameters": {
+         "mode": "minor",
+         "tonic": 9
+        },
+        "scope": "band",
+        "strength": 0.5
+       },
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_0",
+        "strength": 0.5
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "gm_0",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 8,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+      "preserve": [
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass"
+      ],
+      "reason": "把速度从100提到每分钟112拍，鼓和低音继续按原样走；加入钢琴1作为铺底，音量压到0.3左右，只是垫和弦不抢戏。调性保持A小调、原和弦循环不变。",
+      "schema_version": "1.0.0",
+      "session_id": "efbbae19b6dd40709b91670198d2c510",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true,
+       "tempo_bpm": 112
+      },
+      "trigger_event_ids": [
+       "evt_f351f53985b94f5f847bbd95845f085a"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 57,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 31,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 60,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 52,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 52,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "9": {
+     "bar_index": 9,
+     "start_sample": 470610,
+     "end_sample": 517860,
+     "tempo_bpm": 112,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 102857,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SET_KEY",
+        "parameters": {
+         "mode": "minor",
+         "tonic": 9
+        },
+        "scope": "band",
+        "strength": 0.5
+       },
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_0",
+        "strength": 0.5
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "gm_0",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 8,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+      "preserve": [
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass"
+      ],
+      "reason": "把速度从100提到每分钟112拍，鼓和低音继续按原样走；加入钢琴1作为铺底，音量压到0.3左右，只是垫和弦不抢戏。调性保持A小调、原和弦循环不变。",
+      "schema_version": "1.0.0",
+      "session_id": "efbbae19b6dd40709b91670198d2c510",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true,
+       "tempo_bpm": 112
+      },
+      "trigger_event_ids": [
+       "evt_f351f53985b94f5f847bbd95845f085a"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 50,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 53,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 45,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "10": {
+     "bar_index": 10,
+     "start_sample": 517860,
+     "end_sample": 565110,
+     "tempo_bpm": 112,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 102857,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SET_KEY",
+        "parameters": {
+         "mode": "minor",
+         "tonic": 9
+        },
+        "scope": "band",
+        "strength": 0.5
+       },
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_0",
+        "strength": 0.5
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "gm_0",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 8,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+      "preserve": [
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass"
+      ],
+      "reason": "把速度从100提到每分钟112拍，鼓和低音继续按原样走；加入钢琴1作为铺底，音量压到0.3左右，只是垫和弦不抢戏。调性保持A小调、原和弦循环不变。",
+      "schema_version": "1.0.0",
+      "session_id": "efbbae19b6dd40709b91670198d2c510",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true,
+       "tempo_bpm": 112
+      },
+      "trigger_event_ids": [
+       "evt_f351f53985b94f5f847bbd95845f085a"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 40,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 52,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 55,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 47,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 40,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 47,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "11": {
+     "bar_index": 11,
+     "start_sample": 565110,
+     "end_sample": 612360,
+     "tempo_bpm": 112,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 102858,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SET_KEY",
+        "parameters": {
+         "mode": "minor",
+         "tonic": 9
+        },
+        "scope": "band",
+        "strength": 0.5
+       },
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_0",
+        "strength": 0.5
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "gm_0",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 8,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+      "preserve": [
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass"
+      ],
+      "reason": "把速度从100提到每分钟112拍，鼓和低音继续按原样走；加入钢琴1作为铺底，音量压到0.3左右，只是垫和弦不抢戏。调性保持A小调、原和弦循环不变。",
+      "schema_version": "1.0.0",
+      "session_id": "efbbae19b6dd40709b91670198d2c510",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true,
+       "tempo_bpm": 112
+      },
+      "trigger_event_ids": [
+       "evt_f351f53985b94f5f847bbd95845f085a"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 48,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 52,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 55,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 43,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 43,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "audio": [
+    "bar_008.ogg",
+    "bar_009.ogg",
+    "bar_010.ogg",
+    "bar_011.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "efbbae19b6dd40709b91670198d2c510",
+     "state_version": 3,
+     "transport": {
+      "bar": 11,
+      "beat": 0.06764021164021164,
+      "next_bar": 12,
+      "beats_per_bar": 4,
+      "tempo_bpm": 112,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 9,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "min"
+        },
+        {
+         "offset": 5,
+         "quality": "min"
+        },
+        {
+         "offset": 7,
+         "quality": "min"
+        },
+        {
+         "offset": 3,
+         "quality": "maj"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 11
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_0",
+        "active": true,
+        "level": 0.3,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "drum and bass, percussion, bass"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "再走快到一分钟一百一十二下，让钢琴也进来垫一垫。"
+     },
+     "rhythm": {
+      "tempo_bpm": 100.0,
+      "onset_beats": [
+       0.0,
+       1.0,
+       2.0,
+       3.0
+      ],
+      "accents": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "beat_origin_s": 0.0,
+      "beats_per_bar": 4,
+      "confidence": 1.0
+     },
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 112,
+    "key": "A minor",
+    "chord": "C",
+    "progression": [
+     "Am",
+     "Dm",
+     "Em",
+     "C"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 11,
+     "start_sample": 565110,
+     "end_sample": 612360,
+     "tempo_bpm": 112,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 102858,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SET_KEY",
+        "parameters": {
+         "mode": "minor",
+         "tonic": 9
+        },
+        "scope": "band",
+        "strength": 0.5
+       },
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_0",
+        "strength": 0.5
+       },
+       {
+        "action": "ADJUST_FEEL",
+        "parameters": {
+         "level_delta": -0.2
+        },
+        "scope": "gm_0",
+        "strength": 0.3
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 8,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+      "preserve": [
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:bass"
+      ],
+      "reason": "把速度从100提到每分钟112拍，鼓和低音继续按原样走；加入钢琴1作为铺底，音量压到0.3左右，只是垫和弦不抢戏。调性保持A小调、原和弦循环不变。",
+      "schema_version": "1.0.0",
+      "session_id": "efbbae19b6dd40709b91670198d2c510",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true,
+       "tempo_bpm": 112
+      },
+      "trigger_event_ids": [
+       "evt_f351f53985b94f5f847bbd95845f085a"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 48,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 52,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 55,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 43,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 43,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 12,
+     "start_sample": 612360,
+     "end_sample": 659610,
+     "tempo_bpm": 112,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 102857,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 57,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 31,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 60,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 52,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 52,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_f351f53985b94f5f847bbd95845f085a",
+       "event_type": "speech",
+       "payload": {
+        "text": "再走快到一分钟一百一十二下，让钢琴也进来垫一垫。"
+       },
+       "provenance": {
+        "original_text": "再走快到一分钟一百一十二下，让钢琴也进来垫一垫。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_f351f53985b94f5f847bbd95845f085a",
+       "text": "再走快到一分钟一百一十二下，让钢琴也进来垫一垫。",
+       "source": "text",
+       "status": "applied",
+       "bar": 8,
+       "plan": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "keeps_material": false,
+       "partial_result": null,
+       "score_change": null,
+       "message": "正在播放按本轮编排生成的 MRT2 伴奏。",
+       "decision_source": "llm",
+       "timing": "when_ready",
+       "playback": {
+        "bar": 8,
+        "sample": 423360,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "SET_KEY",
+         "parameters": {
+          "mode": "minor",
+          "tonic": 9
+         },
+         "scope": "band",
+         "strength": 0.5
+        },
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_0",
+         "strength": 0.5
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": -0.2
+         },
+         "scope": "gm_0",
+         "strength": 0.3
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 5,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "preserve": [
+        "key",
+        "progression",
+        "groove",
+        "layer:drums",
+        "layer:bass"
+       ],
+       "reason": "把速度从100提到每分钟112拍，鼓和低音继续按原样走；加入钢琴1作为铺底，音量压到0.3左右，只是垫和弦不抢戏。调性保持A小调、原和弦循环不变。",
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true,
+        "tempo_bpm": 112
+       },
+       "trigger_event_ids": [
+        "evt_f351f53985b94f5f847bbd95845f085a"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 36548,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9705,
+          "completion_tokens": 216,
+          "total_tokens": 9921
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"key\",\"progression\",\"groove\",\"layer:drums\",\"layer:bass\"],\"actions\":[{\"action\":\"SET_KEY\",\"scope\":\"band\",\"strength\":0.5,\"parameters\":{\"tonic\":9,\"mode\":\"minor\"}},{\"action\":\"INTRODUCE_LAYER\",\"scope\":\"gm_0\",\"strength\":0.5,\"parameters\":{}},{\"action\":\"ADJUST_FEEL\",\"scope\":\"gm_0\",\"strength\":0.3,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":-0.2}}],\"transport\":{\"playing\":true,\"tempo_bpm\":112},\"reason\":\"把速度从100提到每分钟112拍，鼓和低音继续按原样走；加入钢琴1作为铺底，音量压到0.3左右，只是垫和弦不抢戏。调性保持A小调、原和弦循环不变。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 8983,
+       "schema_chars": 8972,
+       "request_chars": 36548,
+       "elapsed_ms": 2563.39,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "SET_KEY",
+         "parameters": {
+          "mode": "minor",
+          "tonic": 9
+         },
+         "scope": "band",
+         "strength": 0.5
+        },
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_0",
+         "strength": 0.5
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": -0.2
+         },
+         "scope": "gm_0",
+         "strength": 0.3
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 8,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "preserve": [
+        "key",
+        "progression",
+        "groove",
+        "layer:drums",
+        "layer:bass"
+       ],
+       "reason": "把速度从100提到每分钟112拍，鼓和低音继续按原样走；加入钢琴1作为铺底，音量压到0.3左右，只是垫和弦不抢戏。调性保持A小调、原和弦循环不变。",
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true,
+        "tempo_bpm": 112
+       },
+       "trigger_event_ids": [
+        "evt_f351f53985b94f5f847bbd95845f085a"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 8,
+       "start_sample": 423360,
+       "enqueue_deadline_sample": 415642,
+       "decision_deadline_sample": 305392
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "llm",
+       "prepared_notes": 60,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 4744.84,
+      "arrangement": {
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "backend": "synth",
+       "source": "llm",
+       "requested_model": "deepseek-flash",
+       "status": "accepted",
+       "model": "deepseek-flash",
+       "usage": {
+        "prompt_tokens": 2142,
+        "completion_tokens": 305,
+        "total_tokens": 2447
+       },
+       "reply": "{\"notes\":[{\"instrument\":\"gm_0\",\"pitch\":57,\"start\":0,\"duration\":3.5,\"velocity\":52},{\"instrument\":\"gm_0\",\"pitch\":60,\"start\":0,\"duration\":3.5,\"velocity\":50},{\"instrument\":\"gm_0\",\"pitch\":64,\"start\":0,\"duration\":3.5,\"velocity\":50},{\"instrument\":\"gm_0\",\"pitch\":50,\"start\":4,\"duration\":3.5,\"velocity\":50},{\"instrument\":\"gm_0\",\"pitch\":53,\"start\":4,\"duration\":3.5,\"velocity\":48},{\"instrument\":\"gm_0\",\"pitch\":57,\"start\":4,\"duration\":3.5,\"velocity\":48},{\"instrument\":\"gm_0\",\"pitch\":52,\"start\":8,\"duration\":3.5,\"velocity\":50},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":8,\"duration\":3.5,\"velocity\":48},{\"instrument\":\"gm_0\",\"pitch\":59,\"start\":8,\"duration\":3.5,\"velocity\":48},{\"instrument\":\"gm_0\",\"pitch\":48,\"start\":12,\"duration\":3.5,\"velocity\":50},{\"instrument\":\"gm_0\",\"pitch\":52,\"start\":12,\"duration\":3.5,\"velocity\":48},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":12,\"duration\":3.5,\"velocity\":48}]}",
+       "reply_truncated": false,
+       "output": {
+        "notes": [
+         {
+          "instrument": "gm_0",
+          "pitch": 57,
+          "start": 0,
+          "duration": 3.5,
+          "velocity": 52
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 60,
+          "start": 0,
+          "duration": 3.5,
+          "velocity": 50
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 64,
+          "start": 0,
+          "duration": 3.5,
+          "velocity": 50
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 50,
+          "start": 4,
+          "duration": 3.5,
+          "velocity": 50
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 53,
+          "start": 4,
+          "duration": 3.5,
+          "velocity": 48
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 57,
+          "start": 4,
+          "duration": 3.5,
+          "velocity": 48
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 52,
+          "start": 8,
+          "duration": 3.5,
+          "velocity": 50
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 8,
+          "duration": 3.5,
+          "velocity": 48
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 59,
+          "start": 8,
+          "duration": 3.5,
+          "velocity": 48
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 48,
+          "start": 12,
+          "duration": 3.5,
+          "velocity": 50
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 52,
+          "start": 12,
+          "duration": 3.5,
+          "velocity": 48
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 12,
+          "duration": 3.5,
+          "velocity": 48
+         }
+        ]
+       },
+       "elapsed_ms": 2152.04
+      },
+      "playback_receipt": {
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "bar": 8,
+       "start_sample": 423360
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "state_version": 2,
+       "transport": {
+        "bar": 4,
+        "beat": 0.17006802721088435,
+        "next_bar": 5,
+        "beats_per_bar": 4,
+        "tempo_bpm": 100,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 9,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "min"
+          },
+          {
+           "offset": 3,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 4
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         }
+        ],
+        "style": "drum and bass, percussion, bass"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "再走快到一分钟一百一十二下，让钢琴也进来垫一垫。"
+       },
+       "rhythm": {
+        "tempo_bpm": 100.0,
+        "onset_beats": [
+         0.0,
+         1.0,
+         2.0,
+         3.0
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "state_version": 3,
+       "transport": {
+        "bar": 8,
+        "beat": 0.0,
+        "next_bar": 9,
+        "beats_per_bar": 4,
+        "tempo_bpm": 112,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 9,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "min"
+          },
+          {
+           "offset": 3,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 8
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.3,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "drum and bass, percussion, bass"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "再走快到一分钟一百一十二下，让钢琴也进来垫一垫。"
+       },
+       "rhythm": {
+        "tempo_bpm": 100.0,
+        "onset_beats": [
+         0.0,
+         1.0,
+         2.0,
+         3.0
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 565909,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, drum and bass, percussion, bass",
+       "style_tokens": [
+        268,
+        788,
+        160,
+        425,
+        1018,
+        575,
+        251,
+        858,
+        258,
+        483,
+        670,
+        905
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.047,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.088,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 51,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8
+       },
+       "frames": 60,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 967.464,
+       "frame_p95_ms": 16.498
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, drum and bass, percussion, bass",
+       "style_tokens": [
+        268,
+        788,
+        160,
+        425,
+        1018,
+        575,
+        251,
+        858,
+        258,
+        483,
+        670,
+        905
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.237,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 52.619,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 51,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8
+       },
+       "frames": 60,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1043.744,
+       "frame_p95_ms": 19.482
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, drum and bass, percussion, bass",
+       "style_tokens": [
+        268,
+        788,
+        160,
+        425,
+        1018,
+        575,
+        251,
+        858,
+        258,
+        483,
+        670,
+        905
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.248,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.307,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 51,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8
+       },
+       "frames": 60,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1045.804,
+       "frame_p95_ms": 20.144
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, drum and bass, percussion, bass",
+       "style_tokens": [
+        268,
+        788,
+        160,
+        425,
+        1018,
+        575,
+        251,
+        858,
+        258,
+        483,
+        670,
+        905
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.236,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.759,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 51,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8
+       },
+       "frames": 60,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1049.453,
+       "frame_p95_ms": 19.839
+      },
+      {
+       "bar": 5,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, drum and bass, percussion, bass",
+       "style_tokens": [
+        268,
+        788,
+        160,
+        425,
+        1018,
+        575,
+        251,
+        858,
+        258,
+        483,
+        670,
+        905
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.165,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.78,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 51,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8
+       },
+       "frames": 60,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1050.997,
+       "frame_p95_ms": 20.292
+      },
+      {
+       "bar": 6,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, drum and bass, percussion, bass",
+       "style_tokens": [
+        268,
+        788,
+        160,
+        425,
+        1018,
+        575,
+        251,
+        858,
+        258,
+        483,
+        670,
+        905
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.241,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.566,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 51,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8
+       },
+       "frames": 60,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1054.322,
+       "frame_p95_ms": 20.339
+      },
+      {
+       "bar": 7,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, drum and bass, percussion, bass",
+       "style_tokens": [
+        268,
+        788,
+        160,
+        425,
+        1018,
+        575,
+        251,
+        858,
+        258,
+        483,
+        670,
+        905
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.233,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.685,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 51,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8
+       },
+       "frames": 60,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1091.498,
+       "frame_p95_ms": 25.39
+      },
+      {
+       "bar": 8,
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 54.659,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 83.085,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 54,
+        "pitch_cells": 188,
+        "drum_frames": 10,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 54,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1031.132,
+       "frame_p95_ms": 19.629
+      },
+      {
+       "bar": 9,
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.289,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 53.326,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 54,
+        "pitch_cells": 189,
+        "drum_frames": 11,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 54,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 943.466,
+       "frame_p95_ms": 20.31
+      },
+      {
+       "bar": 10,
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.248,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 52.813,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 53,
+        "pitch_cells": 187,
+        "drum_frames": 9,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 53,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 972.997,
+       "frame_p95_ms": 25.925
+      },
+      {
+       "bar": 11,
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.074,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 20.743,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 54,
+        "pitch_cells": 188,
+        "drum_frames": 10,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 54,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 901.838,
+       "frame_p95_ms": 19.282
+      },
+      {
+       "bar": 12,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.177,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.676,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 53,
+        "pitch_cells": 187,
+        "drum_frames": 9,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 53,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 946.289,
+       "frame_p95_ms": 20.252
+      }
+     ],
+     "generated_frames": 748,
+     "frames_over_40ms": 9,
+     "replayed_bars": 4
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 2,
+     "plan_count": 1,
+     "turn_count": 2
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2544,
+      "completion_tokens": 246,
+      "total_tokens": 2790
+     },
+     "reply": "{\"tempo_bpm\":100,\"rhythm_steps\":[0,4,8,12],\"tonic\":9,\"mode\":\"minor\",\"chords\":[{\"offset\":0,\"quality\":\"min\"},{\"offset\":5,\"quality\":\"min\"},{\"offset\":7,\"quality\":\"min\"},{\"offset\":3,\"quality\":\"maj\"}],\"instruments\":[\"drums\",\"bass\"],\"reason\":\"用户明确要求“鼓配低音”，所以编配只加入鼓组和贝斯，不添加键盘、吉他等其他声部；速度按“一分钟走一百下”设为100 BPM。未指定拍号时采用4/4拍，并为鼓组给出稳定的四分音符反拍网格（第0、4、8、12步），让鼓与贝斯在律动上保持简洁一致。用户没有指定调性，但贝斯属于有音高声部且需要伴奏，因此选择A小调（tonic=9），和声采用Am–Dm–Em–C的循环，既贴合小调色彩，也便于贝斯在低音区平稳进行。输入中没有实际哼唱，因此不生成主旋律声部。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "drums",
+       "label": "鼓组"
+      },
+      {
+       "name": "bass",
+       "label": "贝斯"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 100,
+      "tempo_source": "model",
+      "key": "A minor",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       1.0,
+       2.0,
+       3.0
+      ],
+      "beats_per_bar": 4
+     },
+     "reason": "以鼓组、贝斯开场，100 BPM，A minor。和弦依次为Am、Dm、Em、C。",
+     "model_reason": "用户明确要求“鼓配低音”，所以编配只加入鼓组和贝斯，不添加键盘、吉他等其他声部；速度按“一分钟走一百下”设为100 BPM。未指定拍号时采用4/4拍，并为鼓组给出稳定的四分音符反拍网格（第0、4、8、12步），让鼓与贝斯在律动上保持简洁一致。用户没有指定调性，但贝斯属于有音高声部且需要伴奏，因此选择A小调（tonic=9），和声采用Am–Dm–Em–C的循环，既贴合小调色彩，也便于贝斯在低音区平稳进行。输入中没有实际哼唱，因此不生成主旋律声部。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_d0d2bfc88add402c86e9705d04b81c2c",
+       "event_type": "speech",
+       "payload": {
+        "text": "来段鼓配低音的音乐，一分钟走一百下。"
+       },
+       "provenance": {
+        "original_text": "来段鼓配低音的音乐，一分钟走一百下。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "只把快慢退回开头，刚请进来的钢琴别走。",
+   "request": {
+    "session": "efbbae19b6dd40709b91670198d2c510",
+    "input": {
+     "target": "band",
+     "text": "只把快慢退回开头，刚请进来的钢琴别走。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_bde04e706f7d43178df644b322f5fe92",
+     "text": "只把快慢退回开头，刚请进来的钢琴别走。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "12": {
+     "bar_index": 12,
+     "start_sample": 612360,
+     "end_sample": 659610,
+     "tempo_bpm": 112,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 102857,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 57,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 31,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 60,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 52,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 52,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "13": {
+     "bar_index": 13,
+     "start_sample": 659610,
+     "end_sample": 706860,
+     "tempo_bpm": 112,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 102857,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 50,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 53,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 45,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "14": {
+     "bar_index": 14,
+     "start_sample": 706860,
+     "end_sample": 754110,
+     "tempo_bpm": 112,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 102857,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 40,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 52,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 55,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 47,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 40,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 47,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "15": {
+     "bar_index": 15,
+     "start_sample": 754110,
+     "end_sample": 807030,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 15,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_8fc388e48fa449a09a948f49d14c5c4d",
+      "preserve": [
+       "key",
+       "progression",
+       "groove",
+       "playing",
+       "layer:drums",
+       "layer:bass",
+       "layer:gm_0"
+      ],
+      "reason": "把速度退回开头的一分钟100拍，其余不动：鼓、低音的原律动保留，刚进来的钢琴（Piano 1，gm_0）继续留在0.3的垫音量上，不撤不调。",
+      "schema_version": "1.0.0",
+      "session_id": "efbbae19b6dd40709b91670198d2c510",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true,
+       "tempo_bpm": 100
+      },
+      "trigger_event_ids": [
+       "evt_bde04e706f7d43178df644b322f5fe92"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 48,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 52,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 55,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 43,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 43,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "16": {
+     "bar_index": 16,
+     "start_sample": 807030,
+     "end_sample": 859950,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 15,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_8fc388e48fa449a09a948f49d14c5c4d",
+      "preserve": [
+       "key",
+       "progression",
+       "groove",
+       "playing",
+       "layer:drums",
+       "layer:bass",
+       "layer:gm_0"
+      ],
+      "reason": "把速度退回开头的一分钟100拍，其余不动：鼓、低音的原律动保留，刚进来的钢琴（Piano 1，gm_0）继续留在0.3的垫音量上，不撤不调。",
+      "schema_version": "1.0.0",
+      "session_id": "efbbae19b6dd40709b91670198d2c510",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true,
+       "tempo_bpm": 100
+      },
+      "trigger_event_ids": [
+       "evt_bde04e706f7d43178df644b322f5fe92"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 57,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 31,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 60,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 52,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 52,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "17": {
+     "bar_index": 17,
+     "start_sample": 859950,
+     "end_sample": 912870,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 15,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_8fc388e48fa449a09a948f49d14c5c4d",
+      "preserve": [
+       "key",
+       "progression",
+       "groove",
+       "playing",
+       "layer:drums",
+       "layer:bass",
+       "layer:gm_0"
+      ],
+      "reason": "把速度退回开头的一分钟100拍，其余不动：鼓、低音的原律动保留，刚进来的钢琴（Piano 1，gm_0）继续留在0.3的垫音量上，不撤不调。",
+      "schema_version": "1.0.0",
+      "session_id": "efbbae19b6dd40709b91670198d2c510",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true,
+       "tempo_bpm": 100
+      },
+      "trigger_event_ids": [
+       "evt_bde04e706f7d43178df644b322f5fe92"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 50,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 53,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 57,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 45,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 38,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "18": {
+     "bar_index": 18,
+     "start_sample": 912870,
+     "end_sample": 965790,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 15,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_8fc388e48fa449a09a948f49d14c5c4d",
+      "preserve": [
+       "key",
+       "progression",
+       "groove",
+       "playing",
+       "layer:drums",
+       "layer:bass",
+       "layer:gm_0"
+      ],
+      "reason": "把速度退回开头的一分钟100拍，其余不动：鼓、低音的原律动保留，刚进来的钢琴（Piano 1，gm_0）继续留在0.3的垫音量上，不撤不调。",
+      "schema_version": "1.0.0",
+      "session_id": "efbbae19b6dd40709b91670198d2c510",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true,
+       "tempo_bpm": 100
+      },
+      "trigger_event_ids": [
+       "evt_bde04e706f7d43178df644b322f5fe92"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 40,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 52,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 55,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 47,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 40,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 47,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "audio": [
+    "bar_015.ogg",
+    "bar_016.ogg",
+    "bar_017.ogg",
+    "bar_018.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "efbbae19b6dd40709b91670198d2c510",
+     "state_version": 5,
+     "transport": {
+      "bar": 18,
+      "beat": 0.18450491307634165,
+      "next_bar": 19,
+      "beats_per_bar": 4,
+      "tempo_bpm": 100,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 9,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "min"
+        },
+        {
+         "offset": 5,
+         "quality": "min"
+        },
+        {
+         "offset": 7,
+         "quality": "min"
+        },
+        {
+         "offset": 3,
+         "quality": "maj"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 18
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_0",
+        "active": true,
+        "level": 0.3,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "drum and bass, percussion, bass"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "只把快慢退回开头，刚请进来的钢琴别走。"
+     },
+     "rhythm": {
+      "tempo_bpm": 100.0,
+      "onset_beats": [
+       0.0,
+       1.0,
+       2.0,
+       3.0
+      ],
+      "accents": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "beat_origin_s": 0.0,
+      "beats_per_bar": 4,
+      "confidence": 1.0
+     },
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 100,
+    "key": "A minor",
+    "chord": "Em",
+    "progression": [
+     "Am",
+     "Dm",
+     "Em",
+     "C"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 18,
+     "start_sample": 912870,
+     "end_sample": 965790,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [],
+      "based_on_state_version": 4,
+      "effective_at": {
+       "bar": 15,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_8fc388e48fa449a09a948f49d14c5c4d",
+      "preserve": [
+       "key",
+       "progression",
+       "groove",
+       "playing",
+       "layer:drums",
+       "layer:bass",
+       "layer:gm_0"
+      ],
+      "reason": "把速度退回开头的一分钟100拍，其余不动：鼓、低音的原律动保留，刚进来的钢琴（Piano 1，gm_0）继续留在0.3的垫音量上，不撤不调。",
+      "schema_version": "1.0.0",
+      "session_id": "efbbae19b6dd40709b91670198d2c510",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true,
+       "tempo_bpm": 100
+      },
+      "trigger_event_ids": [
+       "evt_bde04e706f7d43178df644b322f5fe92"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 40,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 52,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 55,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 59,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 47,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 40,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 47,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 19,
+     "start_sample": 965790,
+     "end_sample": 1018710,
+     "tempo_bpm": 100,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 115200,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 48,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 30,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 52,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 55,
+       "start": 0,
+       "duration": 3.5,
+       "velocity": 29,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 43,
+       "start": 1.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.75,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 43,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 38,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 70,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.125,
+       "velocity": 45,
+       "instrument": "drums"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_bde04e706f7d43178df644b322f5fe92",
+       "event_type": "speech",
+       "payload": {
+        "text": "只把快慢退回开头，刚请进来的钢琴别走。"
+       },
+       "provenance": {
+        "original_text": "只把快慢退回开头，刚请进来的钢琴别走。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_bde04e706f7d43178df644b322f5fe92",
+       "text": "只把快慢退回开头，刚请进来的钢琴别走。",
+       "source": "text",
+       "status": "applied",
+       "bar": 15,
+       "plan": "plan_8fc388e48fa449a09a948f49d14c5c4d",
+       "keeps_material": false,
+       "partial_result": null,
+       "score_change": null,
+       "message": "正在播放按本轮编排生成的 MRT2 伴奏。",
+       "decision_source": "llm",
+       "timing": "when_ready",
+       "playback": {
+        "bar": 15,
+        "sample": 754110,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [],
+       "based_on_state_version": 4,
+       "effective_at": {
+        "bar": 12,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_8fc388e48fa449a09a948f49d14c5c4d",
+       "preserve": [
+        "key",
+        "progression",
+        "groove",
+        "playing",
+        "layer:drums",
+        "layer:bass",
+        "layer:gm_0"
+       ],
+       "reason": "把速度退回开头的一分钟100拍，其余不动：鼓、低音的原律动保留，刚进来的钢琴（Piano 1，gm_0）继续留在0.3的垫音量上，不撤不调。",
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true,
+        "tempo_bpm": 100
+       },
+       "trigger_event_ids": [
+        "evt_bde04e706f7d43178df644b322f5fe92"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_8fc388e48fa449a09a948f49d14c5c4d",
+       "based_on_state_version": 4,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 40555,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 11133,
+          "completion_tokens": 124,
+          "total_tokens": 11257
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"key\",\"progression\",\"groove\",\"playing\",\"layer:drums\",\"layer:bass\",\"layer:gm_0\"],\"actions\":[],\"transport\":{\"playing\":true,\"tempo_bpm\":100},\"reason\":\"把速度退回开头的一分钟100拍，其余不动：鼓、低音的原律动保留，刚进来的钢琴（Piano 1，gm_0）继续留在0.3的垫音量上，不撤不调。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 12464,
+       "schema_chars": 9018,
+       "request_chars": 40555,
+       "elapsed_ms": 1766.02,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [],
+       "based_on_state_version": 4,
+       "effective_at": {
+        "bar": 15,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_8fc388e48fa449a09a948f49d14c5c4d",
+       "preserve": [
+        "key",
+        "progression",
+        "groove",
+        "playing",
+        "layer:drums",
+        "layer:bass",
+        "layer:gm_0"
+       ],
+       "reason": "把速度退回开头的一分钟100拍，其余不动：鼓、低音的原律动保留，刚进来的钢琴（Piano 1，gm_0）继续留在0.3的垫音量上，不撤不调。",
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true,
+        "tempo_bpm": 100
+       },
+       "trigger_event_ids": [
+        "evt_bde04e706f7d43178df644b322f5fe92"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 15,
+       "start_sample": 754110,
+       "enqueue_deadline_sample": 746392,
+       "decision_deadline_sample": 636142
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "rule",
+       "prepared_notes": 64,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 1770.24,
+      "playback_receipt": {
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "plan_id": "plan_8fc388e48fa449a09a948f49d14c5c4d",
+       "bar": 15,
+       "start_sample": 754110
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "state_version": 4,
+       "transport": {
+        "bar": 11,
+        "beat": 0.06764021164021164,
+        "next_bar": 12,
+        "beats_per_bar": 4,
+        "tempo_bpm": 112,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 9,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "min"
+          },
+          {
+           "offset": 3,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 11
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.3,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "drum and bass, percussion, bass"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "只把快慢退回开头，刚请进来的钢琴别走。"
+       },
+       "rhythm": {
+        "tempo_bpm": 100.0,
+        "onset_beats": [
+         0.0,
+         1.0,
+         2.0,
+         3.0
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "state_version": 5,
+       "transport": {
+        "bar": 15,
+        "beat": 0.0,
+        "next_bar": 16,
+        "beats_per_bar": 4,
+        "tempo_bpm": 100,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 9,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "min"
+          },
+          {
+           "offset": 3,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 15
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.3,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "drum and bass, percussion, bass"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "只把快慢退回开头，刚请进来的钢琴别走。"
+       },
+       "rhythm": {
+        "tempo_bpm": 100.0,
+        "onset_beats": [
+         0.0,
+         1.0,
+         2.0,
+         3.0
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     },
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_f351f53985b94f5f847bbd95845f085a",
+       "event_type": "speech",
+       "payload": {
+        "text": "再走快到一分钟一百一十二下，让钢琴也进来垫一垫。"
+       },
+       "provenance": {
+        "original_text": "再走快到一分钟一百一十二下，让钢琴也进来垫一垫。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_f351f53985b94f5f847bbd95845f085a",
+       "text": "再走快到一分钟一百一十二下，让钢琴也进来垫一垫。",
+       "source": "text",
+       "status": "applied",
+       "bar": 8,
+       "plan": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "keeps_material": false,
+       "partial_result": null,
+       "score_change": null,
+       "message": "正在播放按本轮编排生成的 MRT2 伴奏。",
+       "decision_source": "llm",
+       "timing": "when_ready",
+       "playback": {
+        "bar": 8,
+        "sample": 423360,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "SET_KEY",
+         "parameters": {
+          "mode": "minor",
+          "tonic": 9
+         },
+         "scope": "band",
+         "strength": 0.5
+        },
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_0",
+         "strength": 0.5
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": -0.2
+         },
+         "scope": "gm_0",
+         "strength": 0.3
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 5,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "preserve": [
+        "key",
+        "progression",
+        "groove",
+        "layer:drums",
+        "layer:bass"
+       ],
+       "reason": "把速度从100提到每分钟112拍，鼓和低音继续按原样走；加入钢琴1作为铺底，音量压到0.3左右，只是垫和弦不抢戏。调性保持A小调、原和弦循环不变。",
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true,
+        "tempo_bpm": 112
+       },
+       "trigger_event_ids": [
+        "evt_f351f53985b94f5f847bbd95845f085a"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 36548,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9705,
+          "completion_tokens": 216,
+          "total_tokens": 9921
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"key\",\"progression\",\"groove\",\"layer:drums\",\"layer:bass\"],\"actions\":[{\"action\":\"SET_KEY\",\"scope\":\"band\",\"strength\":0.5,\"parameters\":{\"tonic\":9,\"mode\":\"minor\"}},{\"action\":\"INTRODUCE_LAYER\",\"scope\":\"gm_0\",\"strength\":0.5,\"parameters\":{}},{\"action\":\"ADJUST_FEEL\",\"scope\":\"gm_0\",\"strength\":0.3,\"parameters\":{\"rhythm_event_id\":null,\"level_delta\":-0.2}}],\"transport\":{\"playing\":true,\"tempo_bpm\":112},\"reason\":\"把速度从100提到每分钟112拍，鼓和低音继续按原样走；加入钢琴1作为铺底，音量压到0.3左右，只是垫和弦不抢戏。调性保持A小调、原和弦循环不变。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 8983,
+       "schema_chars": 8972,
+       "request_chars": 36548,
+       "elapsed_ms": 2563.39,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "SET_KEY",
+         "parameters": {
+          "mode": "minor",
+          "tonic": 9
+         },
+         "scope": "band",
+         "strength": 0.5
+        },
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_0",
+         "strength": 0.5
+        },
+        {
+         "action": "ADJUST_FEEL",
+         "parameters": {
+          "level_delta": -0.2
+         },
+         "scope": "gm_0",
+         "strength": 0.3
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 8,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "preserve": [
+        "key",
+        "progression",
+        "groove",
+        "layer:drums",
+        "layer:bass"
+       ],
+       "reason": "把速度从100提到每分钟112拍，鼓和低音继续按原样走；加入钢琴1作为铺底，音量压到0.3左右，只是垫和弦不抢戏。调性保持A小调、原和弦循环不变。",
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true,
+        "tempo_bpm": 112
+       },
+       "trigger_event_ids": [
+        "evt_f351f53985b94f5f847bbd95845f085a"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 8,
+       "start_sample": 423360,
+       "enqueue_deadline_sample": 415642,
+       "decision_deadline_sample": 305392
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "llm",
+       "prepared_notes": 60,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 4744.84,
+      "arrangement": {
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "backend": "synth",
+       "source": "llm",
+       "requested_model": "deepseek-flash",
+       "status": "accepted",
+       "model": "deepseek-flash",
+       "usage": {
+        "prompt_tokens": 2142,
+        "completion_tokens": 305,
+        "total_tokens": 2447
+       },
+       "reply": "{\"notes\":[{\"instrument\":\"gm_0\",\"pitch\":57,\"start\":0,\"duration\":3.5,\"velocity\":52},{\"instrument\":\"gm_0\",\"pitch\":60,\"start\":0,\"duration\":3.5,\"velocity\":50},{\"instrument\":\"gm_0\",\"pitch\":64,\"start\":0,\"duration\":3.5,\"velocity\":50},{\"instrument\":\"gm_0\",\"pitch\":50,\"start\":4,\"duration\":3.5,\"velocity\":50},{\"instrument\":\"gm_0\",\"pitch\":53,\"start\":4,\"duration\":3.5,\"velocity\":48},{\"instrument\":\"gm_0\",\"pitch\":57,\"start\":4,\"duration\":3.5,\"velocity\":48},{\"instrument\":\"gm_0\",\"pitch\":52,\"start\":8,\"duration\":3.5,\"velocity\":50},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":8,\"duration\":3.5,\"velocity\":48},{\"instrument\":\"gm_0\",\"pitch\":59,\"start\":8,\"duration\":3.5,\"velocity\":48},{\"instrument\":\"gm_0\",\"pitch\":48,\"start\":12,\"duration\":3.5,\"velocity\":50},{\"instrument\":\"gm_0\",\"pitch\":52,\"start\":12,\"duration\":3.5,\"velocity\":48},{\"instrument\":\"gm_0\",\"pitch\":55,\"start\":12,\"duration\":3.5,\"velocity\":48}]}",
+       "reply_truncated": false,
+       "output": {
+        "notes": [
+         {
+          "instrument": "gm_0",
+          "pitch": 57,
+          "start": 0,
+          "duration": 3.5,
+          "velocity": 52
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 60,
+          "start": 0,
+          "duration": 3.5,
+          "velocity": 50
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 64,
+          "start": 0,
+          "duration": 3.5,
+          "velocity": 50
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 50,
+          "start": 4,
+          "duration": 3.5,
+          "velocity": 50
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 53,
+          "start": 4,
+          "duration": 3.5,
+          "velocity": 48
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 57,
+          "start": 4,
+          "duration": 3.5,
+          "velocity": 48
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 52,
+          "start": 8,
+          "duration": 3.5,
+          "velocity": 50
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 8,
+          "duration": 3.5,
+          "velocity": 48
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 59,
+          "start": 8,
+          "duration": 3.5,
+          "velocity": 48
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 48,
+          "start": 12,
+          "duration": 3.5,
+          "velocity": 50
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 52,
+          "start": 12,
+          "duration": 3.5,
+          "velocity": 48
+         },
+         {
+          "instrument": "gm_0",
+          "pitch": 55,
+          "start": 12,
+          "duration": 3.5,
+          "velocity": 48
+         }
+        ]
+       },
+       "elapsed_ms": 2152.04
+      },
+      "playback_receipt": {
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "bar": 8,
+       "start_sample": 423360
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "state_version": 2,
+       "transport": {
+        "bar": 4,
+        "beat": 0.17006802721088435,
+        "next_bar": 5,
+        "beats_per_bar": 4,
+        "tempo_bpm": 100,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 9,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "min"
+          },
+          {
+           "offset": 3,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 4
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         }
+        ],
+        "style": "drum and bass, percussion, bass"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "再走快到一分钟一百一十二下，让钢琴也进来垫一垫。"
+       },
+       "rhythm": {
+        "tempo_bpm": 100.0,
+        "onset_beats": [
+         0.0,
+         1.0,
+         2.0,
+         3.0
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "state_version": 3,
+       "transport": {
+        "bar": 8,
+        "beat": 0.0,
+        "next_bar": 9,
+        "beats_per_bar": 4,
+        "tempo_bpm": 112,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 9,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "min"
+          },
+          {
+           "offset": 3,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 8
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.3,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "drum and bass, percussion, bass"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "再走快到一分钟一百一十二下，让钢琴也进来垫一垫。"
+       },
+       "rhythm": {
+        "tempo_bpm": 100.0,
+        "onset_beats": [
+         0.0,
+         1.0,
+         2.0,
+         3.0
+        ],
+        "accents": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "beat_origin_s": 0.0,
+        "beats_per_bar": 4,
+        "confidence": 1.0
+       },
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 915311,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 9,
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.289,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 53.326,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 54,
+        "pitch_cells": 189,
+        "drum_frames": 11,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 54,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 943.466,
+       "frame_p95_ms": 20.31
+      },
+      {
+       "bar": 10,
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.248,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 52.813,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 53,
+        "pitch_cells": 187,
+        "drum_frames": 9,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 53,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 972.997,
+       "frame_p95_ms": 25.925
+      },
+      {
+       "bar": 11,
+       "plan_id": "plan_1d87bab86d25402ab128ba41b1d73863",
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.074,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 20.743,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 54,
+        "pitch_cells": 188,
+        "drum_frames": 10,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 54,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 901.838,
+       "frame_p95_ms": 19.282
+      },
+      {
+       "bar": 12,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.177,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.676,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 53,
+        "pitch_cells": 187,
+        "drum_frames": 9,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 53,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 946.289,
+       "frame_p95_ms": 20.252
+      },
+      {
+       "bar": 13,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.076,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 20.45,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 54,
+        "pitch_cells": 187,
+        "drum_frames": 9,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 54,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 893.535,
+       "frame_p95_ms": 17.849
+      },
+      {
+       "bar": 14,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.267,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 35.688,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 53,
+        "pitch_cells": 187,
+        "drum_frames": 10,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 53,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 910.446,
+       "frame_p95_ms": 19.682
+      },
+      {
+       "bar": 15,
+       "plan_id": "plan_8fc388e48fa449a09a948f49d14c5c4d",
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.278,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 51.23,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 210,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 60,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1040.988,
+       "frame_p95_ms": 19.989
+      },
+      {
+       "bar": 16,
+       "plan_id": "plan_8fc388e48fa449a09a948f49d14c5c4d",
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.107,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 25.103,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 210,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 60,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1004.33,
+       "frame_p95_ms": 19.228
+      },
+      {
+       "bar": 17,
+       "plan_id": "plan_8fc388e48fa449a09a948f49d14c5c4d",
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.205,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 47.223,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 210,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 60,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1116.726,
+       "frame_p95_ms": 22.318
+      },
+      {
+       "bar": 18,
+       "plan_id": "plan_8fc388e48fa449a09a948f49d14c5c4d",
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.236,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 36.416,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 210,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 60,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1033.261,
+       "frame_p95_ms": 20.359
+      },
+      {
+       "bar": 19,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.252,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.857,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 210,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 60,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1059.423,
+       "frame_p95_ms": 20.375
+      },
+      {
+       "bar": 20,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, soft acoustic grand piano, drum and bass, percussion, bass",
+       "style_tokens": [
+        418,
+        599,
+        568,
+        468,
+        197,
+        967,
+        627,
+        884,
+        437,
+        781,
+        460,
+        725
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.255,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 35.809,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 60,
+        "pitch_cells": 210,
+        "drum_frames": 8,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 4,
+        "drums": 8,
+        "gm_0": 3
+       },
+       "frames": 60,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1028.661,
+       "frame_p95_ms": 20.08
+      }
+     ],
+     "generated_frames": 1215,
+     "frames_over_40ms": 12,
+     "replayed_bars": 9
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 3,
+     "plan_count": 2,
+     "turn_count": 3
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2544,
+      "completion_tokens": 246,
+      "total_tokens": 2790
+     },
+     "reply": "{\"tempo_bpm\":100,\"rhythm_steps\":[0,4,8,12],\"tonic\":9,\"mode\":\"minor\",\"chords\":[{\"offset\":0,\"quality\":\"min\"},{\"offset\":5,\"quality\":\"min\"},{\"offset\":7,\"quality\":\"min\"},{\"offset\":3,\"quality\":\"maj\"}],\"instruments\":[\"drums\",\"bass\"],\"reason\":\"用户明确要求“鼓配低音”，所以编配只加入鼓组和贝斯，不添加键盘、吉他等其他声部；速度按“一分钟走一百下”设为100 BPM。未指定拍号时采用4/4拍，并为鼓组给出稳定的四分音符反拍网格（第0、4、8、12步），让鼓与贝斯在律动上保持简洁一致。用户没有指定调性，但贝斯属于有音高声部且需要伴奏，因此选择A小调（tonic=9），和声采用Am–Dm–Em–C的循环，既贴合小调色彩，也便于贝斯在低音区平稳进行。输入中没有实际哼唱，因此不生成主旋律声部。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "drums",
+       "label": "鼓组"
+      },
+      {
+       "name": "bass",
+       "label": "贝斯"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 100,
+      "tempo_source": "model",
+      "key": "A minor",
+      "key_source": "model",
+      "rhythm_source": "text_interpreted",
+      "rhythm_beats_zero_based": [
+       0.0,
+       1.0,
+       2.0,
+       3.0
+      ],
+      "beats_per_bar": 4
+     },
+     "reason": "以鼓组、贝斯开场，100 BPM，A minor。和弦依次为Am、Dm、Em、C。",
+     "model_reason": "用户明确要求“鼓配低音”，所以编配只加入鼓组和贝斯，不添加键盘、吉他等其他声部；速度按“一分钟走一百下”设为100 BPM。未指定拍号时采用4/4拍，并为鼓组给出稳定的四分音符反拍网格（第0、4、8、12步），让鼓与贝斯在律动上保持简洁一致。用户没有指定调性，但贝斯属于有音高声部且需要伴奏，因此选择A小调（tonic=9），和声采用Am–Dm–Em–C的循环，既贴合小调色彩，也便于贝斯在低音区平稳进行。输入中没有实际哼唱，因此不生成主旋律声部。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_d0d2bfc88add402c86e9705d04b81c2c",
+       "event_type": "speech",
+       "payload": {
+        "text": "来段鼓配低音的音乐，一分钟走一百下。"
+       },
+       "provenance": {
+        "original_text": "来段鼓配低音的音乐，一分钟走一百下。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "efbbae19b6dd40709b91670198d2c510",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  }
+ ],
+ "capture_errors": [
+  "Error"
+ ],
+ "error": null,
+ "captured_bars": {
+  "0": "bar_000.ogg",
+  "1": "bar_001.ogg",
+  "2": "bar_002.ogg",
+  "3": "bar_003.ogg",
+  "4": "bar_004.ogg",
+  "5": "bar_005.ogg",
+  "6": "bar_006.ogg",
+  "7": "bar_007.ogg",
+  "8": "bar_008.ogg",
+  "9": "bar_009.ogg",
+  "10": "bar_010.ogg",
+  "11": "bar_011.ogg",
+  "12": "bar_012.ogg",
+  "13": "bar_013.ogg",
+  "14": "bar_014.ogg",
+  "15": "bar_015.ogg",
+  "16": "bar_016.ogg",
+  "17": "bar_017.ogg",
+  "18": "bar_018.ogg",
+  "19": "bar_019.ogg",
+  "20": "bar_020.ogg"
+ }
+}

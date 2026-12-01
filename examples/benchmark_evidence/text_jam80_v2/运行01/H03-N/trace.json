@@ -1,0 +1,7196 @@
+{
+ "session": "0b464bb4884a4ff78a220b7b63443e0f",
+ "steps": [
+  {
+   "turn": 1,
+   "text": "写段明亮的音乐，唱到“哆”就像回到家。",
+   "request": {
+    "opening": {
+     "target": "band",
+     "text": "写段明亮的音乐，唱到“哆”就像回到家。",
+     "rhythm_timing": "feel"
+    },
+    "opening_mode": "warm",
+    "bpm": null,
+    "tempo_hint": null,
+    "meter": "4/4",
+    "agent": "llm",
+    "arranger": "llm_all",
+    "llm_backend": "deepseek",
+    "renderer": "mrt2_stream",
+    "stream_lookahead": true
+   },
+   "http": 200,
+   "reply": {
+    "session": "0b464bb4884a4ff78a220b7b63443e0f",
+    "sample_rate": 22050,
+    "current_bar": null,
+    "bpm": 108,
+    "playing": true,
+    "feedback": null,
+    "meter": "4/4",
+    "key": "C major",
+    "chord": null,
+    "progression": [
+     "C",
+     "G",
+     "Am",
+     "F"
+    ],
+    "progression_index": null,
+    "last_applied": null,
+    "renderer": "mrt2_stream",
+    "preview_id": null,
+    "timbres": null,
+    "auto_preview_id": null,
+    "preview_status": null,
+    "opening_preview": null,
+    "layers": [
+     {
+      "name": "drums",
+      "active": true,
+      "density": 1.0
+     },
+     {
+      "name": "bass",
+      "active": true,
+      "density": 1.0
+     },
+     {
+      "name": "keys",
+      "active": true,
+      "density": 1.0
+     },
+     {
+      "name": "guitar",
+      "active": true,
+      "density": 1.0
+     },
+     {
+      "name": "flute",
+      "active": true,
+      "density": 1.0
+     }
+    ],
+    "next": {
+     "bar": 0,
+     "start": 0,
+     "end": 49000,
+     "bpm": 108,
+     "pcm_frames": 106667,
+     "following": {
+      "bar": 1,
+      "start": 49000,
+      "end": 98000,
+      "bpm": 108,
+      "pcm_frames": 106666
+     }
+    },
+    "llm_backend": "deepseek",
+    "llm_model": "deepseek-flash",
+    "opening": {
+     "mode": "warm",
+     "instruments": [
+      {
+       "name": "drums",
+       "label": "鼓组"
+      },
+      {
+       "name": "bass",
+       "label": "贝斯"
+      },
+      {
+       "name": "keys",
+       "label": "键盘"
+      },
+      {
+       "name": "guitar",
+       "label": "木吉他"
+      },
+      {
+       "name": "flute",
+       "label": "长笛"
+      }
+     ],
+     "model": "deepseek-flash",
+     "reason": "以鼓组、贝斯、键盘、木吉他、长笛开场，108 BPM，C major。和弦依次为C、G、Am、F。",
+     "key": "C major",
+     "settings": {
+      "tempo_bpm": 108,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "progression": [
+      "C",
+      "G",
+      "Am",
+      "F"
+     ]
+    }
+   },
+   "observed_score_bars": {
+    "0": {
+     "bar_index": 0,
+     "start_sample": 0,
+     "end_sample": 49000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 1.003,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.006,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 2.493,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.493,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.493,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 79,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 2.993,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 67,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "1": {
+     "bar_index": 1,
+     "start_sample": 49000,
+     "end_sample": 98000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106666,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0030000000000001137,
+       "duration": 0.23,
+       "velocity": 67,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 55,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 0.5060000000000002,
+       "duration": 1.5,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 0.5060000000000002,
+       "duration": 1.5,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.5060000000000002,
+       "duration": 1.5,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0060000000000002,
+       "duration": 0.23,
+       "velocity": 67,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 62,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 86,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 1.9930000000000003,
+       "duration": 0.23,
+       "velocity": 67,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 43,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 83,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 59,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 2.9960000000000004,
+       "duration": 0.23,
+       "velocity": 67,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 79,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 59,
+       "start": 3.0060000000000002,
+       "duration": 0.65,
+       "velocity": 56,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 3.0060000000000002,
+       "duration": 0.65,
+       "velocity": 56,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0060000000000002,
+       "duration": 0.65,
+       "velocity": 59,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "2": {
+     "bar_index": 2,
+     "start_sample": 98000,
+     "end_sample": 147000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 105,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 72,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 42,
+       "start": 0.006000000000000227,
+       "duration": 0.23,
+       "velocity": 74,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 57,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 0.9930000000000003,
+       "duration": 0.23,
+       "velocity": 74,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 81,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 1.9960000000000004,
+       "duration": 0.23,
+       "velocity": 74,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 105,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 88,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.23,
+       "velocity": 74,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 3.2560000000000002,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.2560000000000002,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 3.2560000000000002,
+       "duration": 0.65,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "3": {
+     "bar_index": 3,
+     "start_sample": 147000,
+     "end_sample": 196000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 67,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 0.9960000000000004,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 61,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 84,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 41,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 69,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 77,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 3.003,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "audio": [
+    "bar_000.ogg",
+    "bar_001.ogg",
+    "bar_002.ogg",
+    "bar_003.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+     "state_version": 1,
+     "transport": {
+      "bar": 3,
+      "beat": 0.030122448979591838,
+      "next_bar": 4,
+      "beats_per_bar": 4,
+      "tempo_bpm": 108,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "maj"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        },
+        {
+         "offset": 9,
+         "quality": "min"
+        },
+        {
+         "offset": 5,
+         "quality": "maj"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 3
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "guitar",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "flute",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "bright, vocal, uplifting, warm, homecoming feel"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "写段明亮的音乐，唱到“哆”就像回到家。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 108,
+    "key": "C major",
+    "chord": "F",
+    "progression": [
+     "C",
+     "G",
+     "Am",
+     "F"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 3,
+     "start_sample": 147000,
+     "end_sample": 196000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 67,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 0.9960000000000004,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 61,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 84,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 41,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 69,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 77,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 3.003,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 4,
+     "start_sample": 196000,
+     "end_sample": 245000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106666,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 104,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 73,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 71,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.23,
+       "velocity": 73,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 104,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.003,
+       "duration": 0.23,
+       "velocity": 73,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5060000000000002,
+       "duration": 0.65,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5060000000000002,
+       "duration": 0.65,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.5060000000000002,
+       "duration": 0.65,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 79,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0060000000000002,
+       "duration": 0.23,
+       "velocity": 73,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 67,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "turns": [],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 147369,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 30.858,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 48.073,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 178,
+        "drum_frames": 18,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 2,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 56,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 956.518,
+       "frame_p95_ms": 17.688
+      },
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.067,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 18.152,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 189,
+        "drum_frames": 16,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 3,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 56,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1629.151,
+       "frame_p95_ms": 35.724
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.312,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 39.891,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 55,
+        "pitch_cells": 182,
+        "drum_frames": 17,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 2,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 55,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1836.402,
+       "frame_p95_ms": 38.586
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.218,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.527,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 177,
+        "drum_frames": 16,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 3,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 56,
+       "frames_over_40ms": 4,
+       "generation_wall_ms": 1892.682,
+       "frame_p95_ms": 41.825
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.06,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 17.302,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 55,
+        "pitch_cells": 177,
+        "drum_frames": 16,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 2,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 55,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1519.442,
+       "frame_p95_ms": 32.764
+      }
+     ],
+     "generated_frames": 278,
+     "frames_over_40ms": 5,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 1,
+     "plan_count": 0,
+     "turn_count": 1
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2544,
+      "completion_tokens": 287,
+      "total_tokens": 2831
+     },
+     "reply": "{\"tempo_bpm\": 108, \"rhythm_steps\": [], \"tonic\": 0, \"mode\": \"major\", \"chords\": [{\"offset\": 0, \"quality\": \"maj\"}, {\"offset\": 7, \"quality\": \"maj\"}, {\"offset\": 9, \"quality\": \"min\"}, {\"offset\": 5, \"quality\": \"maj\"}], \"instruments\": [\"drums\", \"bass\", \"keys\", \"guitar\", \"flute\"], \"reason\": \"文本要求“明亮”，且“哆”呼应 C 大调主音，因此 tonic=0、mode=major，和弦用 I–V–vi–IV 这一温暖明亮的流行进行（C–G–Am–F），回家感落在主和弦。未指定速度，取中速偏欢快的 108 BPM、4/4 拍，便于现场乐队演奏。乐器按 band 目标选了鼓、贝斯、键盘、木吉他和长笛：鼓组提供现场律动，贝斯与键盘铺和声，木吉他增添明亮扫弦，长笛吹奏明亮的主旋律色彩。未提供节奏型或固定节奏网格，因此 rhythm_steps 留空，交由乐手即兴；没有真实哼唱，故不设 lead，也不虚构可回放旋律。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "drums",
+       "label": "鼓组"
+      },
+      {
+       "name": "bass",
+       "label": "贝斯"
+      },
+      {
+       "name": "keys",
+       "label": "键盘"
+      },
+      {
+       "name": "guitar",
+       "label": "木吉他"
+      },
+      {
+       "name": "flute",
+       "label": "长笛"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 108,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以鼓组、贝斯、键盘、木吉他、长笛开场，108 BPM，C major。和弦依次为C、G、Am、F。",
+     "model_reason": "文本要求“明亮”，且“哆”呼应 C 大调主音，因此 tonic=0、mode=major，和弦用 I–V–vi–IV 这一温暖明亮的流行进行（C–G–Am–F），回家感落在主和弦。未指定速度，取中速偏欢快的 108 BPM、4/4 拍，便于现场乐队演奏。乐器按 band 目标选了鼓、贝斯、键盘、木吉他和长笛：鼓组提供现场律动，贝斯与键盘铺和声，木吉他增添明亮扫弦，长笛吹奏明亮的主旋律色彩。未提供节奏型或固定节奏网格，因此 rhythm_steps 留空，交由乐手即兴；没有真实哼唱，故不设 lead，也不虚构可回放旋律。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_b2f144d888e34ff099937a89b5ce55fd",
+       "event_type": "speech",
+       "payload": {
+        "text": "写段明亮的音乐，唱到“哆”就像回到家。"
+       },
+       "provenance": {
+        "original_text": "写段明亮的音乐，唱到“哆”就像回到家。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "“家”先别搬，让同一个家听起来忧伤些。",
+   "request": {
+    "session": "0b464bb4884a4ff78a220b7b63443e0f",
+    "input": {
+     "target": "band",
+     "text": "“家”先别搬，让同一个家听起来忧伤些。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_3627ba8d7741462996c0bfefc2612401",
+     "text": "“家”先别搬，让同一个家听起来忧伤些。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "3": {
+     "bar_index": 3,
+     "start_sample": 147000,
+     "end_sample": 196000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.49600000000000044,
+       "duration": 1.225,
+       "velocity": 67,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 0.9960000000000004,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 1.7460000000000004,
+       "duration": 0.65,
+       "velocity": 61,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 84,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 41,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 69,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 77,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 3.003,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "4": {
+     "bar_index": 4,
+     "start_sample": 196000,
+     "end_sample": 245000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106666,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 104,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 73,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 71,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.23,
+       "velocity": 73,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 104,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.003,
+       "duration": 0.23,
+       "velocity": 73,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5060000000000002,
+       "duration": 0.65,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5060000000000002,
+       "duration": 0.65,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.5060000000000002,
+       "duration": 0.65,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 79,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0060000000000002,
+       "duration": 0.23,
+       "velocity": 73,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 67,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "5": {
+     "bar_index": 5,
+     "start_sample": 245000,
+     "end_sample": 294000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 55,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 0.5030000000000001,
+       "duration": 1.5,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 0.5030000000000001,
+       "duration": 1.5,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.5030000000000001,
+       "duration": 1.5,
+       "velocity": 67,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0030000000000001,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 62,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 86,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 43,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0060000000000002,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 83,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 59,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 2.9929999999999986,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 79,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 59,
+       "start": 3.003,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 3.003,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 3.003,
+       "duration": 0.65,
+       "velocity": 61,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "6": {
+     "bar_index": 6,
+     "start_sample": 294000,
+     "end_sample": 343000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 107,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 71,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 71,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 74,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0030000000000001137,
+       "duration": 0.23,
+       "velocity": 76,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 57,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0060000000000002,
+       "duration": 0.23,
+       "velocity": 76,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 81,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 1.9929999999999986,
+       "duration": 0.23,
+       "velocity": 76,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 107,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 88,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 2.9959999999999987,
+       "duration": 0.23,
+       "velocity": 76,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 3.253,
+       "duration": 0.65,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.253,
+       "duration": 0.65,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 3.253,
+       "duration": 0.65,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "7": {
+     "bar_index": 7,
+     "start_sample": 343000,
+     "end_sample": 392000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106666,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 99,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.006000000000000227,
+       "duration": 0.23,
+       "velocity": 68,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.49299999999999855,
+       "duration": 1.225,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.49299999999999855,
+       "duration": 1.225,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.49299999999999855,
+       "duration": 1.225,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 0.9929999999999986,
+       "duration": 0.23,
+       "velocity": 68,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 1.7429999999999986,
+       "duration": 0.65,
+       "velocity": 57,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 1.7429999999999986,
+       "duration": 0.65,
+       "velocity": 57,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 1.7429999999999986,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 84,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 1.9959999999999987,
+       "duration": 0.23,
+       "velocity": 68,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 41,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 99,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 69,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.23,
+       "velocity": 68,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 77,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 72,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "8": {
+     "bar_index": 8,
+     "start_sample": 392000,
+     "end_sample": 441000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 0.9960000000000022,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.503,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.503,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.503,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 79,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 3.003,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 67,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    }
+   },
+   "status": "heard_existing_after_hold",
+   "sample_bars": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "audio": [
+    "bar_005.ogg",
+    "bar_006.ogg",
+    "bar_007.ogg",
+    "bar_008.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+     "state_version": 2,
+     "transport": {
+      "bar": 8,
+      "beat": 0.13404081632653062,
+      "next_bar": 9,
+      "beats_per_bar": 4,
+      "tempo_bpm": 108,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "maj"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        },
+        {
+         "offset": 9,
+         "quality": "min"
+        },
+        {
+         "offset": 5,
+         "quality": "maj"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 8
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "guitar",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "flute",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "bright, vocal, uplifting, warm, homecoming feel"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "“家”先别搬，让同一个家听起来忧伤些。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 108,
+    "key": "C major",
+    "chord": "C",
+    "progression": [
+     "C",
+     "G",
+     "Am",
+     "F"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 8,
+     "start_sample": 392000,
+     "end_sample": 441000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 0.9960000000000022,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.503,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.503,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.503,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 79,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 3.003,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 67,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 9,
+     "start_sample": 441000,
+     "end_sample": 490000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 67,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 55,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 0.5,
+       "duration": 1.5,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 0.5,
+       "duration": 1.5,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.5,
+       "duration": 1.5,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.23,
+       "velocity": 67,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 62,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 86,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 43,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.003,
+       "duration": 0.23,
+       "velocity": 67,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 83,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 59,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 79,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 59,
+       "start": 3.0,
+       "duration": 0.65,
+       "velocity": 56,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 3.0,
+       "duration": 0.65,
+       "velocity": 56,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.65,
+       "velocity": 59,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0060000000000002,
+       "duration": 0.23,
+       "velocity": 67,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 62,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_3627ba8d7741462996c0bfefc2612401",
+       "event_type": "speech",
+       "payload": {
+        "text": "“家”先别搬，让同一个家听起来忧伤些。"
+       },
+       "provenance": {
+        "original_text": "“家”先别搬，让同一个家听起来忧伤些。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_3627ba8d7741462996c0bfefc2612401",
+       "text": "“家”先别搬，让同一个家听起来忧伤些。",
+       "source": "text",
+       "status": "held",
+       "message": "没有可用的独立“亮度/忧郁感”调整能力，无法在不改和弦、配器的情况下把音乐整体变忧伤；请指定改小调进行或降低密度等具体做法。"
+      },
+      "proposed_plan": {
+       "actions": [],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_47261684e03a4fe1bc7a2172fd577e00",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "playing",
+        "layer:lead"
+       ],
+       "reason": "“家先别搬”指保留当前的C大调与和弦进行（C–G–Am–F），这一点已照办。不过“让同一个家听起来忧伤些”是要整体变暗、变忧郁的音色/情绪调整，目前可执行的控制里没有独立的明暗或情绪通道——能量、亮度、张力这些全局字段都是描述性的，无法真正改变音响。所以我保持伴奏原样，不假装已经变忧郁。可用的替代做法：把和弦进行换成小调色彩（例如C–G–Am–Em或Am–F–C–G），或者简化伴奏密度让气氛沉下来，你说一个方向我就动手。",
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "strategy": "FOLLOW",
+       "transport": {},
+       "trigger_event_ids": [
+        "evt_3627ba8d7741462996c0bfefc2612401"
+       ],
+       "unresolved": [
+        "没有可用的独立“亮度/忧郁感”调整能力，无法在不改和弦、配器的情况下把音乐整体变忧伤；请指定改小调进行或降低密度等具体做法。"
+       ],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_47261684e03a4fe1bc7a2172fd577e00",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 36817,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9774,
+          "completion_tokens": 242,
+          "total_tokens": 10016
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"playing\",\"layer:lead\"],\"actions\":[],\"transport\":{\"playing\":null,\"tempo_bpm\":null},\"reason\":\"“家先别搬”指保留当前的C大调与和弦进行（C–G–Am–F），这一点已照办。不过“让同一个家听起来忧伤些”是要整体变暗、变忧郁的音色/情绪调整，目前可执行的控制里没有独立的明暗或情绪通道——能量、亮度、张力这些全局字段都是描述性的，无法真正改变音响。所以我保持伴奏原样，不假装已经变忧郁。可用的替代做法：把和弦进行换成小调色彩（例如C–G–Am–Em或Am–F–C–G），或者简化伴奏密度让气氛沉下来，你说一个方向我就动手。\",\"unresolved\":[\"没有可用的独立“亮度/忧郁感”调整能力，无法在不改和弦、配器的情况下把音乐整体变忧伤；请指定改小调进行或降低密度等具体做法。\"],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 9115,
+       "schema_chars": 9081,
+       "request_chars": 36817,
+       "elapsed_ms": 1847.23,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 5,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_47261684e03a4fe1bc7a2172fd577e00",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "playing",
+        "layer:lead"
+       ],
+       "reason": "“家先别搬”指保留当前的C大调与和弦进行（C–G–Am–F），这一点已照办。不过“让同一个家听起来忧伤些”是要整体变暗、变忧郁的音色/情绪调整，目前可执行的控制里没有独立的明暗或情绪通道——能量、亮度、张力这些全局字段都是描述性的，无法真正改变音响。所以我保持伴奏原样，不假装已经变忧郁。可用的替代做法：把和弦进行换成小调色彩（例如C–G–Am–Em或Am–F–C–G），或者简化伴奏密度让气氛沉下来，你说一个方向我就动手。",
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "strategy": "FOLLOW",
+       "transport": {},
+       "trigger_event_ids": [
+        "evt_3627ba8d7741462996c0bfefc2612401"
+       ],
+       "unresolved": [
+        "没有可用的独立“亮度/忧郁感”调整能力，无法在不改和弦、配器的情况下把音乐整体变忧伤；请指定改小调进行或降低密度等具体做法。"
+       ],
+       "valid_for_bars": 4
+      },
+      "elapsed_ms": 1850.75,
+      "plan_status": "held",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 0.030122448979591838,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 108,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "guitar",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "flute",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "bright, vocal, uplifting, warm, homecoming feel"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "“家”先别搬，让同一个家听起来忧伤些。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 393642,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 30.858,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 48.073,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 178,
+        "drum_frames": 18,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 2,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 56,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 956.518,
+       "frame_p95_ms": 17.688
+      },
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.067,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 18.152,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 189,
+        "drum_frames": 16,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 3,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 56,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1629.151,
+       "frame_p95_ms": 35.724
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.312,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 39.891,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 55,
+        "pitch_cells": 182,
+        "drum_frames": 17,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 2,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 55,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1836.402,
+       "frame_p95_ms": 38.586
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.218,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.527,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 177,
+        "drum_frames": 16,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 3,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 56,
+       "frames_over_40ms": 4,
+       "generation_wall_ms": 1892.682,
+       "frame_p95_ms": 41.825
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.06,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 17.302,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 55,
+        "pitch_cells": 177,
+        "drum_frames": 16,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 2,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 55,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1519.442,
+       "frame_p95_ms": 32.764
+      },
+      {
+       "bar": 5,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.187,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 24.298,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 187,
+        "drum_frames": 17,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 3,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 56,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1288.109,
+       "frame_p95_ms": 32.833
+      },
+      {
+       "bar": 6,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.215,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 33.535,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 55,
+        "pitch_cells": 183,
+        "drum_frames": 16,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 2,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 55,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1115.0,
+       "frame_p95_ms": 32.676
+      },
+      {
+       "bar": 7,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.279,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 36.194,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 178,
+        "drum_frames": 17,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 3,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 56,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1068.758,
+       "frame_p95_ms": 32.701
+      },
+      {
+       "bar": 8,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.281,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 34.609,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 55,
+        "pitch_cells": 175,
+        "drum_frames": 15,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 2,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 55,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 946.574,
+       "frame_p95_ms": 19.484
+      },
+      {
+       "bar": 9,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.095,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 18.458,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 189,
+        "drum_frames": 18,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 3,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 56,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 916.899,
+       "frame_p95_ms": 16.86
+      }
+     ],
+     "generated_frames": 556,
+     "frames_over_40ms": 5,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 2,
+     "plan_count": 1,
+     "turn_count": 2
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2544,
+      "completion_tokens": 287,
+      "total_tokens": 2831
+     },
+     "reply": "{\"tempo_bpm\": 108, \"rhythm_steps\": [], \"tonic\": 0, \"mode\": \"major\", \"chords\": [{\"offset\": 0, \"quality\": \"maj\"}, {\"offset\": 7, \"quality\": \"maj\"}, {\"offset\": 9, \"quality\": \"min\"}, {\"offset\": 5, \"quality\": \"maj\"}], \"instruments\": [\"drums\", \"bass\", \"keys\", \"guitar\", \"flute\"], \"reason\": \"文本要求“明亮”，且“哆”呼应 C 大调主音，因此 tonic=0、mode=major，和弦用 I–V–vi–IV 这一温暖明亮的流行进行（C–G–Am–F），回家感落在主和弦。未指定速度，取中速偏欢快的 108 BPM、4/4 拍，便于现场乐队演奏。乐器按 band 目标选了鼓、贝斯、键盘、木吉他和长笛：鼓组提供现场律动，贝斯与键盘铺和声，木吉他增添明亮扫弦，长笛吹奏明亮的主旋律色彩。未提供节奏型或固定节奏网格，因此 rhythm_steps 留空，交由乐手即兴；没有真实哼唱，故不设 lead，也不虚构可回放旋律。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "drums",
+       "label": "鼓组"
+      },
+      {
+       "name": "bass",
+       "label": "贝斯"
+      },
+      {
+       "name": "keys",
+       "label": "键盘"
+      },
+      {
+       "name": "guitar",
+       "label": "木吉他"
+      },
+      {
+       "name": "flute",
+       "label": "长笛"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 108,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以鼓组、贝斯、键盘、木吉他、长笛开场，108 BPM，C major。和弦依次为C、G、Am、F。",
+     "model_reason": "文本要求“明亮”，且“哆”呼应 C 大调主音，因此 tonic=0、mode=major，和弦用 I–V–vi–IV 这一温暖明亮的流行进行（C–G–Am–F），回家感落在主和弦。未指定速度，取中速偏欢快的 108 BPM、4/4 拍，便于现场乐队演奏。乐器按 band 目标选了鼓、贝斯、键盘、木吉他和长笛：鼓组提供现场律动，贝斯与键盘铺和声，木吉他增添明亮扫弦，长笛吹奏明亮的主旋律色彩。未提供节奏型或固定节奏网格，因此 rhythm_steps 留空，交由乐手即兴；没有真实哼唱，故不设 lead，也不虚构可回放旋律。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_b2f144d888e34ff099937a89b5ce55fd",
+       "event_type": "speech",
+       "payload": {
+        "text": "写段明亮的音乐，唱到“哆”就像回到家。"
+       },
+       "provenance": {
+        "original_text": "写段明亮的音乐，唱到“哆”就像回到家。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "再回到开头明亮的样子，那条调子的起伏尽量留着。",
+   "request": {
+    "session": "0b464bb4884a4ff78a220b7b63443e0f",
+    "input": {
+     "target": "band",
+     "text": "再回到开头明亮的样子，那条调子的起伏尽量留着。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_71360c55fe83440f95f25cb571486441",
+     "text": "再回到开头明亮的样子，那条调子的起伏尽量留着。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "8": {
+     "bar_index": 8,
+     "start_sample": 392000,
+     "end_sample": 441000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0030000000000001137,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 0.9960000000000022,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 2.503,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.503,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.503,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 79,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 3.003,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 67,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "9": {
+     "bar_index": 9,
+     "start_sample": 441000,
+     "end_sample": 490000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 67,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 55,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 0.5,
+       "duration": 1.5,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 0.5,
+       "duration": 1.5,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.5,
+       "duration": 1.5,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.23,
+       "velocity": 67,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 62,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 86,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 43,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 98,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.003,
+       "duration": 0.23,
+       "velocity": 67,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 83,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 59,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 79,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 59,
+       "start": 3.0,
+       "duration": 0.65,
+       "velocity": 56,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 62,
+       "start": 3.0,
+       "duration": 0.65,
+       "velocity": 56,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.65,
+       "velocity": 59,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0060000000000002,
+       "duration": 0.23,
+       "velocity": 67,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 62,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "10": {
+     "bar_index": 10,
+     "start_sample": 490000,
+     "end_sample": 539000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106666,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 105,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 74,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 72,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 57,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0030000000000001,
+       "duration": 0.23,
+       "velocity": 74,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 81,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 105,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0060000000000002,
+       "duration": 0.23,
+       "velocity": 74,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 88,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 2.993000000000002,
+       "duration": 0.23,
+       "velocity": 74,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 3.25,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.25,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 3.25,
+       "duration": 0.65,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "11": {
+     "bar_index": 11,
+     "start_sample": 539000,
+     "end_sample": 588000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0030000000000001137,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 65,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5060000000000002,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.5060000000000002,
+       "duration": 1.225,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5060000000000002,
+       "duration": 1.225,
+       "velocity": 67,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0060000000000002,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 84,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 60,
+       "start": 1.7560000000000002,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 1.7560000000000002,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 1.7560000000000002,
+       "duration": 0.65,
+       "velocity": 61,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 42,
+       "start": 1.993000000000002,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 41,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 69,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 2.996000000000002,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 77,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 72,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "12": {
+     "bar_index": 12,
+     "start_sample": 588000,
+     "end_sample": 637000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SET_PROGRESSION",
+        "parameters": {
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj7"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min7"
+          },
+          {
+           "offset": 5,
+           "quality": "maj7"
+          }
+         ]
+        },
+        "scope": "band",
+        "strength": 0.6
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 12,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_c91acb3c3d1d465a957836a2d48f1834",
+      "preserve": [
+       "tempo",
+       "key",
+       "layer:lead"
+      ],
+      "reason": "“家”那条调子的音高、节奏和走向都存着，这次不动它——“起伏尽量留着”我理解成保留旋律本身的轮廓，所以把 C–G–Am–F 换成带柔和七音的 Cmaj7–G–Am7–Fmaj7，让明亮里回到温暖、开阔的“到家”感，比上一轮的平铺三和弦更有起伏色彩。伴奏声部本身也回到先前明亮的整体氛围，鼓、贝斯、吉他、长笛照常。",
+      "schema_version": "1.0.0",
+      "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_71360c55fe83440f95f25cb571486441"
+      ],
+      "unresolved": [
+       "“回到开头明亮的样子”是音色/情绪层面的整体明亮度诉求，可用的控制里没有独立的亮度通道；我用带回转色彩的七和弦进行加温暖明亮感，如果你指的是换回开头的某种具体伴奏写法，请说明是哪一块（鼓、贝斯或键盘）我来对应调整。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 104,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 59,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 71,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 42,
+       "start": 0.006000000000000227,
+       "duration": 0.23,
+       "velocity": 73,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 0.9930000000000021,
+       "duration": 0.23,
+       "velocity": 73,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 1.9960000000000022,
+       "duration": 0.23,
+       "velocity": 73,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 104,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 59,
+       "start": 2.5,
+       "duration": 0.65,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5,
+       "duration": 0.65,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.65,
+       "velocity": 62,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.5,
+       "duration": 0.65,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 79,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0,
+       "duration": 0.23,
+       "velocity": 73,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 67,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "13": {
+     "bar_index": 13,
+     "start_sample": 637000,
+     "end_sample": 686000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106666,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SET_PROGRESSION",
+        "parameters": {
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj7"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min7"
+          },
+          {
+           "offset": 5,
+           "quality": "maj7"
+          }
+         ]
+        },
+        "scope": "band",
+        "strength": 0.6
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 12,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_c91acb3c3d1d465a957836a2d48f1834",
+      "preserve": [
+       "tempo",
+       "key",
+       "layer:lead"
+      ],
+      "reason": "“家”那条调子的音高、节奏和走向都存着，这次不动它——“起伏尽量留着”我理解成保留旋律本身的轮廓，所以把 C–G–Am–F 换成带柔和七音的 Cmaj7–G–Am7–Fmaj7，让明亮里回到温暖、开阔的“到家”感，比上一轮的平铺三和弦更有起伏色彩。伴奏声部本身也回到先前明亮的整体氛围，鼓、贝斯、吉他、长笛照常。",
+      "schema_version": "1.0.0",
+      "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_71360c55fe83440f95f25cb571486441"
+      ],
+      "unresolved": [
+       "“回到开头明亮的样子”是音色/情绪层面的整体明亮度诉求，可用的控制里没有独立的亮度通道；我用带回转色彩的七和弦进行加温暖明亮感，如果你指的是换回开头的某种具体伴奏写法，请说明是哪一块（鼓、贝斯或键盘）我来对应调整。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 43,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 62,
+       "start": 0.4960000000000022,
+       "duration": 1.5,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.4960000000000022,
+       "duration": 1.5,
+       "velocity": 64,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 71,
+       "start": 0.4960000000000022,
+       "duration": 1.5,
+       "velocity": 67,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 55,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 0.9960000000000022,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 62,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 86,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 43,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 100,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 83,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 59,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 62,
+       "start": 2.996000000000002,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.996000000000002,
+       "duration": 0.65,
+       "velocity": 58,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 71,
+       "start": 2.996000000000002,
+       "duration": 0.65,
+       "velocity": 61,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 79,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 3.003,
+       "duration": 0.23,
+       "velocity": 69,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 62,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "14": {
+     "bar_index": 14,
+     "start_sample": 686000,
+     "end_sample": 735000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SET_PROGRESSION",
+        "parameters": {
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj7"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min7"
+          },
+          {
+           "offset": 5,
+           "quality": "maj7"
+          }
+         ]
+        },
+        "scope": "band",
+        "strength": 0.6
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 12,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_c91acb3c3d1d465a957836a2d48f1834",
+      "preserve": [
+       "tempo",
+       "key",
+       "layer:lead"
+      ],
+      "reason": "“家”那条调子的音高、节奏和走向都存着，这次不动它——“起伏尽量留着”我理解成保留旋律本身的轮廓，所以把 C–G–Am–F 换成带柔和七音的 Cmaj7–G–Am7–Fmaj7，让明亮里回到温暖、开阔的“到家”感，比上一轮的平铺三和弦更有起伏色彩。伴奏声部本身也回到先前明亮的整体氛围，鼓、贝斯、吉他、长笛照常。",
+      "schema_version": "1.0.0",
+      "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_71360c55fe83440f95f25cb571486441"
+      ],
+      "unresolved": [
+       "“回到开头明亮的样子”是音色/情绪层面的整体明亮度诉求，可用的控制里没有独立的亮度通道；我用带回转色彩的七和弦进行加温暖明亮感，如果你指的是换回开头的某种具体伴奏写法，请说明是哪一块（鼓、贝斯或键盘）我来对应调整。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 45,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 107,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 76,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 71,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 71,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 71,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.006000000000000227,
+       "duration": 1.5,
+       "velocity": 74,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 57,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0,
+       "duration": 0.23,
+       "velocity": 76,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 81,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 64,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 107,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.003,
+       "duration": 0.23,
+       "velocity": 76,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 88,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 3.0060000000000002,
+       "duration": 0.23,
+       "velocity": 76,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 3.246000000000002,
+       "duration": 0.65,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.246000000000002,
+       "duration": 0.65,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 3.246000000000002,
+       "duration": 0.65,
+       "velocity": 65,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 3.246000000000002,
+       "duration": 0.65,
+       "velocity": 68,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "15": {
+     "bar_index": 15,
+     "start_sample": 735000,
+     "end_sample": 784000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SET_PROGRESSION",
+        "parameters": {
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj7"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min7"
+          },
+          {
+           "offset": 5,
+           "quality": "maj7"
+          }
+         ]
+        },
+        "scope": "band",
+        "strength": 0.6
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 12,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_c91acb3c3d1d465a957836a2d48f1834",
+      "preserve": [
+       "tempo",
+       "key",
+       "layer:lead"
+      ],
+      "reason": "“家”那条调子的音高、节奏和走向都存着，这次不动它——“起伏尽量留着”我理解成保留旋律本身的轮廓，所以把 C–G–Am–F 换成带柔和七音的 Cmaj7–G–Am7–Fmaj7，让明亮里回到温暖、开阔的“到家”感，比上一轮的平铺三和弦更有起伏色彩。伴奏声部本身也回到先前明亮的整体氛围，鼓、贝斯、吉他、长笛照常。",
+      "schema_version": "1.0.0",
+      "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_71360c55fe83440f95f25cb571486441"
+      ],
+      "unresolved": [
+       "“回到开头明亮的样子”是音色/情绪层面的整体明亮度诉求，可用的控制里没有独立的亮度通道；我用带回转色彩的七和弦进行加温暖明亮感，如果你指的是换回开头的某种具体伴奏写法，请说明是哪一块（鼓、贝斯或键盘）我来对应调整。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 99,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 68,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 65,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5030000000000001,
+       "duration": 1.225,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.5030000000000001,
+       "duration": 1.225,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.5030000000000001,
+       "duration": 1.225,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5030000000000001,
+       "duration": 1.225,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0030000000000001,
+       "duration": 0.23,
+       "velocity": 68,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 84,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 60,
+       "start": 1.7530000000000001,
+       "duration": 0.65,
+       "velocity": 57,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 1.7530000000000001,
+       "duration": 0.65,
+       "velocity": 57,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 1.7530000000000001,
+       "duration": 0.65,
+       "velocity": 57,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 1.7530000000000001,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 41,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 99,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0060000000000002,
+       "duration": 0.23,
+       "velocity": 68,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 69,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 2.993000000000002,
+       "duration": 0.23,
+       "velocity": 68,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 77,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 72,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "audio": [
+    "bar_012.ogg",
+    "bar_013.ogg",
+    "bar_014.ogg",
+    "bar_015.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+     "state_version": 4,
+     "transport": {
+      "bar": 15,
+      "beat": 0.01183673469387755,
+      "next_bar": 16,
+      "beats_per_bar": 4,
+      "tempo_bpm": 108,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 12,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "maj7"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        },
+        {
+         "offset": 9,
+         "quality": "min7"
+        },
+        {
+         "offset": 5,
+         "quality": "maj7"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 15
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "guitar",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "flute",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "bright, vocal, uplifting, warm, homecoming feel"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "再回到开头明亮的样子，那条调子的起伏尽量留着。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 108,
+    "key": "C major",
+    "chord": "Fmaj7",
+    "progression": [
+     "Cmaj7",
+     "G",
+     "Am7",
+     "Fmaj7"
+    ],
+    "progression_start_bar": 12,
+    "current": {
+     "bar_index": 15,
+     "start_sample": 735000,
+     "end_sample": 784000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106667,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "SET_PROGRESSION",
+        "parameters": {
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj7"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min7"
+          },
+          {
+           "offset": 5,
+           "quality": "maj7"
+          }
+         ]
+        },
+        "scope": "band",
+        "strength": 0.6
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 12,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_c91acb3c3d1d465a957836a2d48f1834",
+      "preserve": [
+       "tempo",
+       "key",
+       "layer:lead"
+      ],
+      "reason": "“家”那条调子的音高、节奏和走向都存着，这次不动它——“起伏尽量留着”我理解成保留旋律本身的轮廓，所以把 C–G–Am–F 换成带柔和七音的 Cmaj7–G–Am7–Fmaj7，让明亮里回到温暖、开阔的“到家”感，比上一轮的平铺三和弦更有起伏色彩。伴奏声部本身也回到先前明亮的整体氛围，鼓、贝斯、吉他、长笛照常。",
+      "schema_version": "1.0.0",
+      "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_71360c55fe83440f95f25cb571486441"
+      ],
+      "unresolved": [
+       "“回到开头明亮的样子”是音色/情绪层面的整体明亮度诉求，可用的控制里没有独立的亮度通道；我用带回转色彩的七和弦进行加温暖明亮感，如果你指的是换回开头的某种具体伴奏写法，请说明是哪一块（鼓、贝斯或键盘）我来对应调整。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 41,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 99,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0,
+       "duration": 0.23,
+       "velocity": 68,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 65,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5030000000000001,
+       "duration": 1.225,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.5030000000000001,
+       "duration": 1.225,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 0.5030000000000001,
+       "duration": 1.225,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5030000000000001,
+       "duration": 1.225,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0030000000000001,
+       "duration": 0.23,
+       "velocity": 68,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 84,
+       "start": 1.75,
+       "duration": 0.45,
+       "velocity": 63,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 60,
+       "start": 1.7530000000000001,
+       "duration": 0.65,
+       "velocity": 57,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 1.7530000000000001,
+       "duration": 0.65,
+       "velocity": 57,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 65,
+       "start": 1.7530000000000001,
+       "duration": 0.65,
+       "velocity": 57,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 69,
+       "start": 1.7530000000000001,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 41,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 99,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 42,
+       "start": 2.0060000000000002,
+       "duration": 0.23,
+       "velocity": 68,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.45,
+       "velocity": 59,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 69,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 2.993000000000002,
+       "duration": 0.23,
+       "velocity": 68,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 77,
+       "start": 3.0,
+       "duration": 0.8,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 72,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 16,
+     "start_sample": 784000,
+     "end_sample": 833000,
+     "tempo_bpm": 108,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 106666,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 59,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 66,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 69,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 42,
+       "start": 0.0030000000000001137,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 60,
+       "start": 0.5,
+       "duration": 0.45,
+       "velocity": 64,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 1.0060000000000002,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 72,
+       "start": 1.5,
+       "duration": 0.7,
+       "velocity": 61,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 67,
+       "start": 1.5,
+       "duration": 0.45,
+       "velocity": 55,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 42,
+       "start": 1.992999999999995,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 1.66,
+       "velocity": 102,
+       "instrument": "bass"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.25,
+       "velocity": 110,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 59,
+       "start": 2.495999999999995,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 60,
+       "start": 2.495999999999995,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.495999999999995,
+       "duration": 0.65,
+       "velocity": 60,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 67,
+       "start": 2.495999999999995,
+       "duration": 0.65,
+       "velocity": 63,
+       "instrument": "keys"
+      },
+      {
+       "pitch": 64,
+       "start": 2.5,
+       "duration": 0.45,
+       "velocity": 60,
+       "instrument": "guitar"
+      },
+      {
+       "pitch": 79,
+       "start": 2.75,
+       "duration": 0.8,
+       "velocity": 64,
+       "instrument": "flute"
+      },
+      {
+       "pitch": 42,
+       "start": 2.995999999999995,
+       "duration": 0.23,
+       "velocity": 71,
+       "instrument": "drums"
+      },
+      {
+       "pitch": 67,
+       "start": 3.5,
+       "duration": 0.45,
+       "velocity": 54,
+       "instrument": "guitar"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_71360c55fe83440f95f25cb571486441",
+       "event_type": "speech",
+       "payload": {
+        "text": "再回到开头明亮的样子，那条调子的起伏尽量留着。"
+       },
+       "provenance": {
+        "original_text": "再回到开头明亮的样子，那条调子的起伏尽量留着。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_71360c55fe83440f95f25cb571486441",
+       "text": "再回到开头明亮的样子，那条调子的起伏尽量留着。",
+       "source": "text",
+       "status": "applied",
+       "bar": 12,
+       "plan": "plan_c91acb3c3d1d465a957836a2d48f1834",
+       "keeps_material": false,
+       "partial_result": "“家”那条调子的音高、节奏和走向都存着，这次不动它——“起伏尽量留着”我理解成保留旋律本身的轮廓，所以把 C–G–Am–F 换成带柔和七音的 Cmaj7–G–Am7–Fmaj7，让明亮里回到温暖、开阔的“到家”感，比上一轮的平铺三和弦更有起伏色彩。伴奏声部本身也回到先前明亮的整体氛围，鼓、贝斯、吉他、长笛照常。 “回到开头明亮的样子”是音色/情绪层面的整体明亮度诉求，可用的控制里没有独立的亮度通道；我用带回转色彩的七和弦进行加温暖明亮感，如果你指的是换回开头的某种具体伴奏写法，请说明是哪一块（鼓、贝斯或键盘）我来对应调整。",
+       "score_change": null,
+       "message": "“家”那条调子的音高、节奏和走向都存着，这次不动它——“起伏尽量留着”我理解成保留旋律本身的轮廓，所以把 C–G–Am–F 换成带柔和七音的 Cmaj7–G–Am7–Fmaj7，让明亮里回到温暖、开阔的“到家”感，比上一轮的平铺三和弦更有起伏色彩。伴奏声部本身也回到先前明亮的整体氛围，鼓、贝斯、吉他、长笛照常。 “回到开头明亮的样子”是音色/情绪层面的整体明亮度诉求，可用的控制里没有独立的亮度通道；我用带回转色彩的七和弦进行加温暖明亮感，如果你指的是换回开头的某种具体伴奏写法，请说明是哪一块（鼓、贝斯或键盘）我来对应调整。",
+       "decision_source": "llm",
+       "timing": "when_ready",
+       "playback": {
+        "bar": 12,
+        "sample": 588000,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "SET_PROGRESSION",
+         "parameters": {
+          "chords": [
+           {
+            "offset": 0,
+            "quality": "maj7"
+           },
+           {
+            "offset": 7,
+            "quality": "maj"
+           },
+           {
+            "offset": 9,
+            "quality": "min7"
+           },
+           {
+            "offset": 5,
+            "quality": "maj7"
+           }
+          ]
+         },
+         "scope": "band",
+         "strength": 0.6
+        }
+       ],
+       "based_on_state_version": 3,
+       "effective_at": {
+        "bar": 9,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_c91acb3c3d1d465a957836a2d48f1834",
+       "preserve": [
+        "tempo",
+        "key",
+        "layer:lead"
+       ],
+       "reason": "“家”那条调子的音高、节奏和走向都存着，这次不动它——“起伏尽量留着”我理解成保留旋律本身的轮廓，所以把 C–G–Am–F 换成带柔和七音的 Cmaj7–G–Am7–Fmaj7，让明亮里回到温暖、开阔的“到家”感，比上一轮的平铺三和弦更有起伏色彩。伴奏声部本身也回到先前明亮的整体氛围，鼓、贝斯、吉他、长笛照常。",
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_71360c55fe83440f95f25cb571486441"
+       ],
+       "unresolved": [
+        "“回到开头明亮的样子”是音色/情绪层面的整体明亮度诉求，可用的控制里没有独立的亮度通道；我用带回转色彩的七和弦进行加温暖明亮感，如果你指的是换回开头的某种具体伴奏写法，请说明是哪一块（鼓、贝斯或键盘）我来对应调整。"
+       ],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_c91acb3c3d1d465a957836a2d48f1834",
+       "based_on_state_version": 3,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 39427,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 10761,
+          "completion_tokens": 300,
+          "total_tokens": 11061
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"layer:lead\"],\"actions\":[{\"action\":\"SET_PROGRESSION\",\"scope\":\"band\",\"strength\":0.6,\"parameters\":{\"chords\":[{\"offset\":0,\"quality\":\"maj7\"},{\"offset\":7,\"quality\":\"maj\"},{\"offset\":9,\"quality\":\"min7\"},{\"offset\":5,\"quality\":\"maj7\"}]}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"“家”那条调子的音高、节奏和走向都存着，这次不动它——“起伏尽量留着”我理解成保留旋律本身的轮廓，所以把 C–G–Am–F 换成带柔和七音的 Cmaj7–G–Am7–Fmaj7，让明亮里回到温暖、开阔的“到家”感，比上一轮的平铺三和弦更有起伏色彩。伴奏声部本身也回到先前明亮的整体氛围，鼓、贝斯、吉他、长笛照常。\",\"unresolved\":[\"“回到开头明亮的样子”是音色/情绪层面的整体明亮度诉求，可用的控制里没有独立的亮度通道；我用带回转色彩的七和弦进行加温暖明亮感，如果你指的是换回开头的某种具体伴奏写法，请说明是哪一块（鼓、贝斯或键盘）我来对应调整。\"],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 11443,
+       "schema_chars": 9081,
+       "request_chars": 39427,
+       "elapsed_ms": 1954.8,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "SET_PROGRESSION",
+         "parameters": {
+          "chords": [
+           {
+            "offset": 0,
+            "quality": "maj7"
+           },
+           {
+            "offset": 7,
+            "quality": "maj"
+           },
+           {
+            "offset": 9,
+            "quality": "min7"
+           },
+           {
+            "offset": 5,
+            "quality": "maj7"
+           }
+          ]
+         },
+         "scope": "band",
+         "strength": 0.6
+        }
+       ],
+       "based_on_state_version": 3,
+       "effective_at": {
+        "bar": 12,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_c91acb3c3d1d465a957836a2d48f1834",
+       "preserve": [
+        "tempo",
+        "key",
+        "layer:lead"
+       ],
+       "reason": "“家”那条调子的音高、节奏和走向都存着，这次不动它——“起伏尽量留着”我理解成保留旋律本身的轮廓，所以把 C–G–Am–F 换成带柔和七音的 Cmaj7–G–Am7–Fmaj7，让明亮里回到温暖、开阔的“到家”感，比上一轮的平铺三和弦更有起伏色彩。伴奏声部本身也回到先前明亮的整体氛围，鼓、贝斯、吉他、长笛照常。",
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_71360c55fe83440f95f25cb571486441"
+       ],
+       "unresolved": [
+        "“回到开头明亮的样子”是音色/情绪层面的整体明亮度诉求，可用的控制里没有独立的亮度通道；我用带回转色彩的七和弦进行加温暖明亮感，如果你指的是换回开头的某种具体伴奏写法，请说明是哪一块（鼓、贝斯或键盘）我来对应调整。"
+       ],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 12,
+       "start_sample": 588000,
+       "enqueue_deadline_sample": 580282,
+       "decision_deadline_sample": 470032
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "rule",
+       "prepared_notes": 88,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 1959.84,
+      "playback_receipt": {
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "plan_id": "plan_c91acb3c3d1d465a957836a2d48f1834",
+       "bar": 12,
+       "start_sample": 588000
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "state_version": 3,
+       "transport": {
+        "bar": 8,
+        "beat": 0.13404081632653062,
+        "next_bar": 9,
+        "beats_per_bar": 4,
+        "tempo_bpm": 108,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 8
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "guitar",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "flute",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "bright, vocal, uplifting, warm, homecoming feel"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "再回到开头明亮的样子，那条调子的起伏尽量留着。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "state_version": 4,
+       "transport": {
+        "bar": 12,
+        "beat": 0.0,
+        "next_bar": 13,
+        "beats_per_bar": 4,
+        "tempo_bpm": 108,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 12,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj7"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min7"
+          },
+          {
+           "offset": 5,
+           "quality": "maj7"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 12
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "guitar",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "flute",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "bright, vocal, uplifting, warm, homecoming feel"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "再回到开头明亮的样子，那条调子的起伏尽量留着。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     },
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_3627ba8d7741462996c0bfefc2612401",
+       "event_type": "speech",
+       "payload": {
+        "text": "“家”先别搬，让同一个家听起来忧伤些。"
+       },
+       "provenance": {
+        "original_text": "“家”先别搬，让同一个家听起来忧伤些。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_3627ba8d7741462996c0bfefc2612401",
+       "text": "“家”先别搬，让同一个家听起来忧伤些。",
+       "source": "text",
+       "status": "held",
+       "message": "没有可用的独立“亮度/忧郁感”调整能力，无法在不改和弦、配器的情况下把音乐整体变忧伤；请指定改小调进行或降低密度等具体做法。"
+      },
+      "proposed_plan": {
+       "actions": [],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_47261684e03a4fe1bc7a2172fd577e00",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "playing",
+        "layer:lead"
+       ],
+       "reason": "“家先别搬”指保留当前的C大调与和弦进行（C–G–Am–F），这一点已照办。不过“让同一个家听起来忧伤些”是要整体变暗、变忧郁的音色/情绪调整，目前可执行的控制里没有独立的明暗或情绪通道——能量、亮度、张力这些全局字段都是描述性的，无法真正改变音响。所以我保持伴奏原样，不假装已经变忧郁。可用的替代做法：把和弦进行换成小调色彩（例如C–G–Am–Em或Am–F–C–G），或者简化伴奏密度让气氛沉下来，你说一个方向我就动手。",
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "strategy": "FOLLOW",
+       "transport": {},
+       "trigger_event_ids": [
+        "evt_3627ba8d7741462996c0bfefc2612401"
+       ],
+       "unresolved": [
+        "没有可用的独立“亮度/忧郁感”调整能力，无法在不改和弦、配器的情况下把音乐整体变忧伤；请指定改小调进行或降低密度等具体做法。"
+       ],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_47261684e03a4fe1bc7a2172fd577e00",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 36817,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9774,
+          "completion_tokens": 242,
+          "total_tokens": 10016
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"playing\",\"layer:lead\"],\"actions\":[],\"transport\":{\"playing\":null,\"tempo_bpm\":null},\"reason\":\"“家先别搬”指保留当前的C大调与和弦进行（C–G–Am–F），这一点已照办。不过“让同一个家听起来忧伤些”是要整体变暗、变忧郁的音色/情绪调整，目前可执行的控制里没有独立的明暗或情绪通道——能量、亮度、张力这些全局字段都是描述性的，无法真正改变音响。所以我保持伴奏原样，不假装已经变忧郁。可用的替代做法：把和弦进行换成小调色彩（例如C–G–Am–Em或Am–F–C–G），或者简化伴奏密度让气氛沉下来，你说一个方向我就动手。\",\"unresolved\":[\"没有可用的独立“亮度/忧郁感”调整能力，无法在不改和弦、配器的情况下把音乐整体变忧伤；请指定改小调进行或降低密度等具体做法。\"],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 9115,
+       "schema_chars": 9081,
+       "request_chars": 36817,
+       "elapsed_ms": 1847.23,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 5,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_47261684e03a4fe1bc7a2172fd577e00",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "playing",
+        "layer:lead"
+       ],
+       "reason": "“家先别搬”指保留当前的C大调与和弦进行（C–G–Am–F），这一点已照办。不过“让同一个家听起来忧伤些”是要整体变暗、变忧郁的音色/情绪调整，目前可执行的控制里没有独立的明暗或情绪通道——能量、亮度、张力这些全局字段都是描述性的，无法真正改变音响。所以我保持伴奏原样，不假装已经变忧郁。可用的替代做法：把和弦进行换成小调色彩（例如C–G–Am–Em或Am–F–C–G），或者简化伴奏密度让气氛沉下来，你说一个方向我就动手。",
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "strategy": "FOLLOW",
+       "transport": {},
+       "trigger_event_ids": [
+        "evt_3627ba8d7741462996c0bfefc2612401"
+       ],
+       "unresolved": [
+        "没有可用的独立“亮度/忧郁感”调整能力，无法在不改和弦、配器的情况下把音乐整体变忧伤；请指定改小调进行或降低密度等具体做法。"
+       ],
+       "valid_for_bars": 4
+      },
+      "elapsed_ms": 1850.75,
+      "plan_status": "held",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 0.030122448979591838,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 108,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "guitar",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "flute",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "bright, vocal, uplifting, warm, homecoming feel"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "“家”先别搬，让同一个家听起来忧伤些。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 735145,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 5,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.187,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 24.298,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 187,
+        "drum_frames": 17,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 3,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 56,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1288.109,
+       "frame_p95_ms": 32.833
+      },
+      {
+       "bar": 6,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.215,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 33.535,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 55,
+        "pitch_cells": 183,
+        "drum_frames": 16,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 2,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 55,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1115.0,
+       "frame_p95_ms": 32.676
+      },
+      {
+       "bar": 7,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.279,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 36.194,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 178,
+        "drum_frames": 17,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 3,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 56,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1068.758,
+       "frame_p95_ms": 32.701
+      },
+      {
+       "bar": 8,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.281,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 34.609,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 55,
+        "pitch_cells": 175,
+        "drum_frames": 15,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 2,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 55,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 946.574,
+       "frame_p95_ms": 19.484
+      },
+      {
+       "bar": 9,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.095,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 18.458,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 189,
+        "drum_frames": 18,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 3,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 56,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 916.899,
+       "frame_p95_ms": 16.86
+      },
+      {
+       "bar": 10,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.06,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 18.997,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 184,
+        "drum_frames": 16,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 2,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 56,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1043.037,
+       "frame_p95_ms": 35.143
+      },
+      {
+       "bar": 11,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.062,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 31.848,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 55,
+        "pitch_cells": 177,
+        "drum_frames": 16,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 3,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 55,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1059.854,
+       "frame_p95_ms": 32.77
+      },
+      {
+       "bar": 12,
+       "plan_id": "plan_c91acb3c3d1d465a957836a2d48f1834",
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.058,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 19.429,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 207,
+        "drum_frames": 16,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 2,
+        "guitar": 4,
+        "keys": 8
+       },
+       "frames": 56,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1175.217,
+       "frame_p95_ms": 32.675
+      },
+      {
+       "bar": 13,
+       "plan_id": "plan_c91acb3c3d1d465a957836a2d48f1834",
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.069,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 24.007,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 55,
+        "pitch_cells": 187,
+        "drum_frames": 16,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 3,
+        "guitar": 4,
+        "keys": 6
+       },
+       "frames": 55,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1429.267,
+       "frame_p95_ms": 32.848
+      },
+      {
+       "bar": 14,
+       "plan_id": "plan_c91acb3c3d1d465a957836a2d48f1834",
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.092,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 21.715,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 216,
+        "drum_frames": 17,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 2,
+        "guitar": 4,
+        "keys": 8
+       },
+       "frames": 56,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1740.613,
+       "frame_p95_ms": 35.635
+      },
+      {
+       "bar": 15,
+       "plan_id": "plan_c91acb3c3d1d465a957836a2d48f1834",
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.077,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 27.08,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 55,
+        "pitch_cells": 203,
+        "drum_frames": 16,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 3,
+        "guitar": 4,
+        "keys": 8
+       },
+       "frames": 55,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1756.858,
+       "frame_p95_ms": 34.603
+      },
+      {
+       "bar": 16,
+       "plan_id": null,
+       "style_prompt": "drum kit, bass, keyboards, acoustic guitar, flute, bright, vocal, uplifting, warm, homecoming feel",
+       "style_tokens": [
+        885,
+        848,
+        457,
+        895,
+        799,
+        881,
+        23,
+        469,
+        491,
+        534,
+        645,
+        516
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.334,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 35.14,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 56,
+        "pitch_cells": 207,
+        "drum_frames": 18,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "bass": 2,
+        "drums": 6,
+        "flute": 2,
+        "guitar": 4,
+        "keys": 8
+       },
+       "frames": 56,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1762.117,
+       "frame_p95_ms": 34.838
+      }
+     ],
+     "generated_frames": 945,
+     "frames_over_40ms": 6,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 3,
+     "plan_count": 2,
+     "turn_count": 3
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2544,
+      "completion_tokens": 287,
+      "total_tokens": 2831
+     },
+     "reply": "{\"tempo_bpm\": 108, \"rhythm_steps\": [], \"tonic\": 0, \"mode\": \"major\", \"chords\": [{\"offset\": 0, \"quality\": \"maj\"}, {\"offset\": 7, \"quality\": \"maj\"}, {\"offset\": 9, \"quality\": \"min\"}, {\"offset\": 5, \"quality\": \"maj\"}], \"instruments\": [\"drums\", \"bass\", \"keys\", \"guitar\", \"flute\"], \"reason\": \"文本要求“明亮”，且“哆”呼应 C 大调主音，因此 tonic=0、mode=major，和弦用 I–V–vi–IV 这一温暖明亮的流行进行（C–G–Am–F），回家感落在主和弦。未指定速度，取中速偏欢快的 108 BPM、4/4 拍，便于现场乐队演奏。乐器按 band 目标选了鼓、贝斯、键盘、木吉他和长笛：鼓组提供现场律动，贝斯与键盘铺和声，木吉他增添明亮扫弦，长笛吹奏明亮的主旋律色彩。未提供节奏型或固定节奏网格，因此 rhythm_steps 留空，交由乐手即兴；没有真实哼唱，故不设 lead，也不虚构可回放旋律。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "drums",
+       "label": "鼓组"
+      },
+      {
+       "name": "bass",
+       "label": "贝斯"
+      },
+      {
+       "name": "keys",
+       "label": "键盘"
+      },
+      {
+       "name": "guitar",
+       "label": "木吉他"
+      },
+      {
+       "name": "flute",
+       "label": "长笛"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 108,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以鼓组、贝斯、键盘、木吉他、长笛开场，108 BPM，C major。和弦依次为C、G、Am、F。",
+     "model_reason": "文本要求“明亮”，且“哆”呼应 C 大调主音，因此 tonic=0、mode=major，和弦用 I–V–vi–IV 这一温暖明亮的流行进行（C–G–Am–F），回家感落在主和弦。未指定速度，取中速偏欢快的 108 BPM、4/4 拍，便于现场乐队演奏。乐器按 band 目标选了鼓、贝斯、键盘、木吉他和长笛：鼓组提供现场律动，贝斯与键盘铺和声，木吉他增添明亮扫弦，长笛吹奏明亮的主旋律色彩。未提供节奏型或固定节奏网格，因此 rhythm_steps 留空，交由乐手即兴；没有真实哼唱，故不设 lead，也不虚构可回放旋律。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_b2f144d888e34ff099937a89b5ce55fd",
+       "event_type": "speech",
+       "payload": {
+        "text": "写段明亮的音乐，唱到“哆”就像回到家。"
+       },
+       "provenance": {
+        "original_text": "写段明亮的音乐，唱到“哆”就像回到家。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "0b464bb4884a4ff78a220b7b63443e0f",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  }
+ ],
+ "capture_errors": [],
+ "error": null,
+ "captured_bars": {
+  "0": "bar_000.ogg",
+  "1": "bar_001.ogg",
+  "2": "bar_002.ogg",
+  "3": "bar_003.ogg",
+  "4": "bar_004.ogg",
+  "5": "bar_005.ogg",
+  "6": "bar_006.ogg",
+  "7": "bar_007.ogg",
+  "8": "bar_008.ogg",
+  "9": "bar_009.ogg",
+  "10": "bar_010.ogg",
+  "11": "bar_011.ogg",
+  "12": "bar_012.ogg",
+  "13": "bar_013.ogg",
+  "14": "bar_014.ogg",
+  "15": "bar_015.ogg",
+  "16": "bar_016.ogg"
+ }
+}

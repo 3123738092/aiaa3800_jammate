@@ -1,0 +1,5861 @@
+{
+ "session": "845f7fd4ee50419fb522110a296667b1",
+ "steps": [
+  {
+   "turn": 1,
+   "text": "用一把原声吉他独奏开场。",
+   "request": {
+    "opening": {
+     "target": "band",
+     "text": "用一把原声吉他独奏开场。",
+     "rhythm_timing": "feel"
+    },
+    "opening_mode": "warm",
+    "bpm": null,
+    "tempo_hint": null,
+    "meter": "4/4",
+    "agent": "llm",
+    "arranger": "llm_all",
+    "llm_backend": "deepseek",
+    "renderer": "mrt2_stream",
+    "stream_lookahead": true
+   },
+   "http": 200,
+   "reply": {
+    "session": "845f7fd4ee50419fb522110a296667b1",
+    "sample_rate": 22050,
+    "current_bar": null,
+    "bpm": 96.0,
+    "playing": true,
+    "feedback": null,
+    "meter": "4/4",
+    "key": "C major",
+    "chord": null,
+    "progression": null,
+    "progression_index": null,
+    "last_applied": null,
+    "renderer": "mrt2_stream",
+    "preview_id": null,
+    "timbres": null,
+    "auto_preview_id": null,
+    "preview_status": null,
+    "opening_preview": null,
+    "layers": [
+     {
+      "name": "lead",
+      "active": true,
+      "density": 1.0
+     }
+    ],
+    "next": {
+     "bar": 0,
+     "start": 0,
+     "end": 55125,
+     "bpm": 96.0,
+     "pcm_frames": 120000,
+     "following": {
+      "bar": 1,
+      "start": 55125,
+      "end": 110250,
+      "bpm": 96.0,
+      "pcm_frames": 120000
+     }
+    },
+    "llm_backend": "deepseek",
+    "llm_model": "deepseek-flash",
+    "opening": {
+     "mode": "warm",
+     "instruments": [
+      {
+       "name": "lead",
+       "label": "木吉他"
+      }
+     ],
+     "model": null,
+     "reason": "已请求 MRT2 生成木吉他独奏，实际声部以生成结果为准。",
+     "key": "C major",
+     "settings": {
+      "tempo_bpm": 96.0,
+      "tempo_source": "clock",
+      "key": "C major",
+      "key_source": "solo_pitch_default",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "progression": []
+    }
+   },
+   "observed_score_bars": {
+    "0": {
+     "bar_index": 0,
+     "start_sample": 0,
+     "end_sample": 55125,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_MOTIF",
+        "parameters": {
+         "motif_id": "motif_opening_845f7fd4ee50419fb522110a296667b1"
+        },
+        "scope": "lead",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 1,
+      "effective_at": {
+       "bar": 0,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "opening_845f7fd4ee50419fb522110a296667b1",
+      "preserve": [],
+      "reason": "已请求 MRT2 生成木吉他独奏，实际声部以生成结果为准。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "INITIATE",
+      "transport": {},
+      "trigger_event_ids": [
+       "evt_4ae85681962643f9bb7c65f168c4167b"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 2
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "1": {
+     "bar_index": 1,
+     "start_sample": 55125,
+     "end_sample": 110250,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_MOTIF",
+        "parameters": {
+         "motif_id": "motif_opening_845f7fd4ee50419fb522110a296667b1"
+        },
+        "scope": "lead",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 1,
+      "effective_at": {
+       "bar": 0,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "opening_845f7fd4ee50419fb522110a296667b1",
+      "preserve": [],
+      "reason": "已请求 MRT2 生成木吉他独奏，实际声部以生成结果为准。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "INITIATE",
+      "transport": {},
+      "trigger_event_ids": [
+       "evt_4ae85681962643f9bb7c65f168c4167b"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 2
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "2": {
+     "bar_index": 2,
+     "start_sample": 110250,
+     "end_sample": 165375,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "3": {
+     "bar_index": 3,
+     "start_sample": 165375,
+     "end_sample": 220500,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "audio": [
+    "bar_000.ogg",
+    "bar_001.ogg",
+    "bar_002.ogg",
+    "bar_003.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "845f7fd4ee50419fb522110a296667b1",
+     "state_version": 2,
+     "transport": {
+      "bar": 3,
+      "beat": 0.5511111111111111,
+      "next_bar": 4,
+      "beats_per_bar": 4,
+      "tempo_bpm": 96.0,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "auto_harmony": false
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 3
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+      "items": [
+       {
+        "motif_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+        "owner": "ai",
+        "source_event_ids": [
+         "evt_4ae85681962643f9bb7c65f168c4167b"
+        ],
+        "notes": [
+         {
+          "pitch": 67,
+          "start": 0.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 0.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 65,
+          "start": 1.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 2.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 3.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         }
+        ]
+       }
+      ],
+      "last_user": [],
+      "last_ai": [
+       {
+        "pitch": 67,
+        "start": 0.0,
+        "duration": 0.5,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 69,
+        "start": 0.5,
+        "duration": 0.5,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 65,
+        "start": 1.0,
+        "duration": 1.0,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 69,
+        "start": 2.0,
+        "duration": 0.5,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 72,
+        "start": 2.5,
+        "duration": 0.5,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 72,
+        "start": 3.0,
+        "duration": 1.0,
+        "velocity": 92,
+        "instrument": "lead"
+       }
+      ]
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       }
+      ],
+      "style": "solo acoustic guitar"
+     },
+     "interaction": {
+      "strategy": "LISTEN",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": true,
+      "last_feedback": "用一把原声吉他独奏开场。",
+      "allow_initiative": false
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 96.0,
+    "key": "C major",
+    "chord": null,
+    "progression": [],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 3,
+     "start_sample": 165375,
+     "end_sample": 220500,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 4,
+     "start_sample": 220500,
+     "end_sample": 275625,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "turns": [],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 172970,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": "opening_845f7fd4ee50419fb522110a296667b1",
+       "style_prompt": "solo acoustic guitar, solo acoustic guitar",
+       "style_tokens": [
+        303,
+        394,
+        945,
+        482,
+        711,
+        197,
+        846,
+        214,
+        285,
+        730,
+        18,
+        745
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 69.545,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 98.165,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 63,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 63,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1122.467,
+       "frame_p95_ms": 18.816
+      },
+      {
+       "bar": 1,
+       "plan_id": "opening_845f7fd4ee50419fb522110a296667b1",
+       "style_prompt": "solo acoustic guitar, solo acoustic guitar",
+       "style_tokens": [
+        303,
+        394,
+        945,
+        482,
+        711,
+        197,
+        846,
+        214,
+        285,
+        730,
+        18,
+        745
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.054,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.199,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 62,
+        "pitch_cells": 62,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 62,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1000.583,
+       "frame_p95_ms": 16.492
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "solo acoustic guitar, solo acoustic guitar",
+       "style_tokens": [
+        303,
+        394,
+        945,
+        482,
+        711,
+        197,
+        846,
+        214,
+        285,
+        730,
+        18,
+        745
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.179,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 45.139,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 63,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 63,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1080.566,
+       "frame_p95_ms": 19.69
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "solo acoustic guitar, solo acoustic guitar",
+       "style_tokens": [
+        303,
+        394,
+        945,
+        482,
+        711,
+        197,
+        846,
+        214,
+        285,
+        730,
+        18,
+        745
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.133,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 44.161,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 62,
+        "pitch_cells": 62,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 62,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1149.784,
+       "frame_p95_ms": 22.102
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "solo acoustic guitar, solo acoustic guitar",
+       "style_tokens": [
+        303,
+        394,
+        945,
+        482,
+        711,
+        197,
+        846,
+        214,
+        285,
+        730,
+        18,
+        745
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.16,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 36.42,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 63,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 63,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1081.028,
+       "frame_p95_ms": 20.594
+      }
+     ],
+     "generated_frames": 313,
+     "frames_over_40ms": 2,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 1,
+     "plan_count": 1,
+     "turn_count": 1
+    },
+    "opening": {
+     "mode": "warm",
+     "model": null,
+     "instruments": [
+      {
+       "name": "lead",
+       "label": "木吉他"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 96.0,
+      "tempo_source": "clock",
+      "key": "C major",
+      "key_source": "solo_pitch_default",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "已请求 MRT2 生成木吉他独奏，实际声部以生成结果为准。",
+     "style_hint": "solo acoustic guitar",
+     "solo_voice": "guitar",
+     "solo_loop": true,
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_4ae85681962643f9bb7c65f168c4167b",
+       "event_type": "speech",
+       "payload": {
+        "text": "用一把原声吉他独奏开场。"
+       },
+       "provenance": {
+        "original_text": "用一把原声吉他独奏开场。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "solo_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_MOTIF",
+        "parameters": {
+         "motif_id": "motif_opening_845f7fd4ee50419fb522110a296667b1"
+        },
+        "scope": "lead",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 1,
+      "effective_at": {
+       "bar": 0,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "opening_845f7fd4ee50419fb522110a296667b1",
+      "preserve": [],
+      "reason": "已请求 MRT2 生成木吉他独奏，实际声部以生成结果为准。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "INITIATE",
+      "transport": {},
+      "trigger_event_ids": [
+       "evt_4ae85681962643f9bb7c65f168c4167b"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 2
+     },
+     "playback_receipt": {
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "plan_id": "opening_845f7fd4ee50419fb522110a296667b1",
+      "bar": 0,
+      "start_sample": 0
+     },
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "只加一条贝斯，不加鼓。",
+   "request": {
+    "session": "845f7fd4ee50419fb522110a296667b1",
+    "input": {
+     "target": "band",
+     "text": "只加一条贝斯，不加鼓。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_ec36fe1786184e21b1188eb3dbe3ba36",
+     "text": "只加一条贝斯，不加鼓。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "3": {
+     "bar_index": 3,
+     "start_sample": 165375,
+     "end_sample": 220500,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "4": {
+     "bar_index": 4,
+     "start_sample": 220500,
+     "end_sample": 275625,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "5": {
+     "bar_index": 5,
+     "start_sample": 275625,
+     "end_sample": 330750,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "6": {
+     "bar_index": 6,
+     "start_sample": 330750,
+     "end_sample": 385875,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "7": {
+     "bar_index": 7,
+     "start_sample": 385875,
+     "end_sample": 441000,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_33",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 7,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:keys",
+       "layer:lead",
+       "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+      ],
+      "reason": "只新增一条贝斯声部（指弹贝斯），鼓保持关闭，木吉他独奏主题与和声不变。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_ec36fe1786184e21b1188eb3dbe3ba36"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "8": {
+     "bar_index": 8,
+     "start_sample": 441000,
+     "end_sample": 496125,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_33",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 7,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:keys",
+       "layer:lead",
+       "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+      ],
+      "reason": "只新增一条贝斯声部（指弹贝斯），鼓保持关闭，木吉他独奏主题与和声不变。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_ec36fe1786184e21b1188eb3dbe3ba36"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "9": {
+     "bar_index": 9,
+     "start_sample": 496125,
+     "end_sample": 551250,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_33",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 7,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:keys",
+       "layer:lead",
+       "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+      ],
+      "reason": "只新增一条贝斯声部（指弹贝斯），鼓保持关闭，木吉他独奏主题与和声不变。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_ec36fe1786184e21b1188eb3dbe3ba36"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 88,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 80,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 43,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 82,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 40,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 84,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "10": {
+     "bar_index": 10,
+     "start_sample": 551250,
+     "end_sample": 606375,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_33",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 7,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:keys",
+       "layer:lead",
+       "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+      ],
+      "reason": "只新增一条贝斯声部（指弹贝斯），鼓保持关闭，木吉他独奏主题与和声不变。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_ec36fe1786184e21b1188eb3dbe3ba36"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 88,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 80,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 43,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 82,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 41,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 84,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "audio": [
+    "bar_007.ogg",
+    "bar_008.ogg",
+    "bar_009.ogg",
+    "bar_010.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "845f7fd4ee50419fb522110a296667b1",
+     "state_version": 4,
+     "transport": {
+      "bar": 10,
+      "beat": 0.04353741496598639,
+      "next_bar": 11,
+      "beats_per_bar": 4,
+      "tempo_bpm": 96.0,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "auto_harmony": false
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 10
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+      "items": [
+       {
+        "motif_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+        "owner": "ai",
+        "source_event_ids": [
+         "evt_4ae85681962643f9bb7c65f168c4167b"
+        ],
+        "notes": [
+         {
+          "pitch": 67,
+          "start": 0.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 0.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 65,
+          "start": 1.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 2.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 3.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         }
+        ]
+       }
+      ],
+      "last_user": [],
+      "last_ai": [
+       {
+        "pitch": 67,
+        "start": 0.0,
+        "duration": 0.5,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 69,
+        "start": 0.5,
+        "duration": 0.5,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 65,
+        "start": 1.0,
+        "duration": 1.0,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 69,
+        "start": 2.0,
+        "duration": 0.5,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 72,
+        "start": 2.5,
+        "duration": 0.5,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 72,
+        "start": 3.0,
+        "duration": 1.0,
+        "velocity": 92,
+        "instrument": "lead"
+       }
+      ]
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_33",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "solo acoustic guitar"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "只加一条贝斯，不加鼓。",
+      "allow_initiative": false
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 96.0,
+    "key": "C major",
+    "chord": null,
+    "progression": [],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 10,
+     "start_sample": 551250,
+     "end_sample": 606375,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_33",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 7,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:keys",
+       "layer:lead",
+       "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+      ],
+      "reason": "只新增一条贝斯声部（指弹贝斯），鼓保持关闭，木吉他独奏主题与和声不变。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_ec36fe1786184e21b1188eb3dbe3ba36"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 88,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 80,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 43,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 82,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 41,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 84,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 11,
+     "start_sample": 606375,
+     "end_sample": 661500,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_ec36fe1786184e21b1188eb3dbe3ba36",
+       "event_type": "speech",
+       "payload": {
+        "text": "只加一条贝斯，不加鼓。"
+       },
+       "provenance": {
+        "original_text": "只加一条贝斯，不加鼓。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_ec36fe1786184e21b1188eb3dbe3ba36",
+       "text": "只加一条贝斯，不加鼓。",
+       "source": "text",
+       "status": "applied",
+       "bar": 7,
+       "plan": "plan_926eb85d614b4a09b991113cb46dc708",
+       "keeps_material": false,
+       "partial_result": null,
+       "score_change": null,
+       "message": "正在播放按本轮编排生成的 MRT2 伴奏。",
+       "decision_source": "llm",
+       "timing": "when_ready",
+       "playback": {
+        "bar": 7,
+        "sample": 385875,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_33",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 3,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "layer:drums",
+        "layer:keys",
+        "layer:lead",
+        "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+       ],
+       "reason": "只新增一条贝斯声部（指弹贝斯），鼓保持关闭，木吉他独奏主题与和声不变。",
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_ec36fe1786184e21b1188eb3dbe3ba36"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "based_on_state_version": 3,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 40295,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 10939,
+          "completion_tokens": 152,
+          "total_tokens": 11091
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"layer:drums\",\"layer:keys\",\"layer:lead\",\"motif:motif_opening_845f7fd4ee50419fb522110a296667b1\"],\"actions\":[{\"action\":\"INTRODUCE_LAYER\",\"scope\":\"gm_33\",\"strength\":0.5,\"parameters\":{}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"只新增一条贝斯声部（指弹贝斯），鼓保持关闭，木吉他独奏主题与和声不变。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 1,
+        "motifs_visible": 1,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 11309,
+       "schema_chars": 10107,
+       "request_chars": 40295,
+       "elapsed_ms": 1492.59,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_33",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 3,
+       "effective_at": {
+        "bar": 7,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "layer:drums",
+        "layer:keys",
+        "layer:lead",
+        "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+       ],
+       "reason": "只新增一条贝斯声部（指弹贝斯），鼓保持关闭，木吉他独奏主题与和声不变。",
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_ec36fe1786184e21b1188eb3dbe3ba36"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 7,
+       "start_sample": 385875,
+       "enqueue_deadline_sample": 378157,
+       "decision_deadline_sample": 267907
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "llm",
+       "prepared_notes": 8,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 3343.99,
+      "arrangement": {
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "backend": "synth",
+       "source": "llm",
+       "requested_model": "deepseek-flash",
+       "status": "accepted",
+       "model": "deepseek-flash",
+       "usage": {
+        "prompt_tokens": 2745,
+        "completion_tokens": 221,
+        "total_tokens": 2966
+       },
+       "reply": "{\"notes\":[{\"instrument\":\"gm_33\",\"pitch\":36,\"start\":8.0,\"duration\":1.5,\"velocity\":88},{\"instrument\":\"gm_33\",\"pitch\":36,\"start\":10.0,\"duration\":0.5,\"velocity\":80},{\"instrument\":\"gm_33\",\"pitch\":43,\"start\":10.5,\"duration\":0.5,\"velocity\":82},{\"instrument\":\"gm_33\",\"pitch\":40,\"start\":11.0,\"duration\":1.0,\"velocity\":84},{\"instrument\":\"gm_33\",\"pitch\":38,\"start\":12.0,\"duration\":1.5,\"velocity\":88},{\"instrument\":\"gm_33\",\"pitch\":45,\"start\":14.0,\"duration\":0.5,\"velocity\":80},{\"instrument\":\"gm_33\",\"pitch\":43,\"start\":14.5,\"duration\":0.5,\"velocity\":82},{\"instrument\":\"gm_33\",\"pitch\":41,\"start\":15.0,\"duration\":1.0,\"velocity\":84}]}",
+       "reply_truncated": false,
+       "output": {
+        "notes": [
+         {
+          "instrument": "gm_33",
+          "pitch": 36,
+          "start": 8.0,
+          "duration": 1.5,
+          "velocity": 88
+         },
+         {
+          "instrument": "gm_33",
+          "pitch": 36,
+          "start": 10.0,
+          "duration": 0.5,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_33",
+          "pitch": 43,
+          "start": 10.5,
+          "duration": 0.5,
+          "velocity": 82
+         },
+         {
+          "instrument": "gm_33",
+          "pitch": 40,
+          "start": 11.0,
+          "duration": 1.0,
+          "velocity": 84
+         },
+         {
+          "instrument": "gm_33",
+          "pitch": 38,
+          "start": 12.0,
+          "duration": 1.5,
+          "velocity": 88
+         },
+         {
+          "instrument": "gm_33",
+          "pitch": 45,
+          "start": 14.0,
+          "duration": 0.5,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_33",
+          "pitch": 43,
+          "start": 14.5,
+          "duration": 0.5,
+          "velocity": 82
+         },
+         {
+          "instrument": "gm_33",
+          "pitch": 41,
+          "start": 15.0,
+          "duration": 1.0,
+          "velocity": 84
+         }
+        ]
+       },
+       "elapsed_ms": 1834.48
+      },
+      "playback_receipt": {
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "bar": 7,
+       "start_sample": 385875
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "state_version": 3,
+       "transport": {
+        "bar": 3,
+        "beat": 0.5511111111111111,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 96.0,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "auto_harmony": false
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+        "items": [
+         {
+          "motif_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+          "owner": "ai",
+          "source_event_ids": [
+           "evt_4ae85681962643f9bb7c65f168c4167b"
+          ],
+          "notes": [
+           {
+            "pitch": 67,
+            "start": 0.0,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 69,
+            "start": 0.5,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 65,
+            "start": 1.0,
+            "duration": 1.0,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 69,
+            "start": 2.0,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 72,
+            "start": 2.5,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 72,
+            "start": 3.0,
+            "duration": 1.0,
+            "velocity": 92,
+            "instrument": "lead"
+           }
+          ]
+         }
+        ],
+        "last_user": [],
+        "last_ai": [
+         {
+          "pitch": 67,
+          "start": 0.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 0.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 65,
+          "start": 1.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 2.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 3.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         }
+        ]
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         }
+        ],
+        "style": "solo acoustic guitar"
+       },
+       "interaction": {
+        "strategy": "LISTEN",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "只加一条贝斯，不加鼓。",
+        "allow_initiative": false
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "state_version": 4,
+       "transport": {
+        "bar": 7,
+        "beat": 0.0,
+        "next_bar": 8,
+        "beats_per_bar": 4,
+        "tempo_bpm": 96.0,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "auto_harmony": false
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 7
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+        "items": [
+         {
+          "motif_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+          "owner": "ai",
+          "source_event_ids": [
+           "evt_4ae85681962643f9bb7c65f168c4167b"
+          ],
+          "notes": [
+           {
+            "pitch": 67,
+            "start": 0.0,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 69,
+            "start": 0.5,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 65,
+            "start": 1.0,
+            "duration": 1.0,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 69,
+            "start": 2.0,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 72,
+            "start": 2.5,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 72,
+            "start": 3.0,
+            "duration": 1.0,
+            "velocity": 92,
+            "instrument": "lead"
+           }
+          ]
+         }
+        ],
+        "last_user": [],
+        "last_ai": [
+         {
+          "pitch": 67,
+          "start": 0.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 0.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 65,
+          "start": 1.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 2.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 3.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         }
+        ]
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_33",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "solo acoustic guitar"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "只加一条贝斯，不加鼓。",
+        "allow_initiative": false
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 551850,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": "opening_845f7fd4ee50419fb522110a296667b1",
+       "style_prompt": "solo acoustic guitar, solo acoustic guitar",
+       "style_tokens": [
+        303,
+        394,
+        945,
+        482,
+        711,
+        197,
+        846,
+        214,
+        285,
+        730,
+        18,
+        745
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 69.545,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 98.165,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 63,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 63,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1122.467,
+       "frame_p95_ms": 18.816
+      },
+      {
+       "bar": 1,
+       "plan_id": "opening_845f7fd4ee50419fb522110a296667b1",
+       "style_prompt": "solo acoustic guitar, solo acoustic guitar",
+       "style_tokens": [
+        303,
+        394,
+        945,
+        482,
+        711,
+        197,
+        846,
+        214,
+        285,
+        730,
+        18,
+        745
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.054,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.199,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 62,
+        "pitch_cells": 62,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 62,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1000.583,
+       "frame_p95_ms": 16.492
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "solo acoustic guitar, solo acoustic guitar",
+       "style_tokens": [
+        303,
+        394,
+        945,
+        482,
+        711,
+        197,
+        846,
+        214,
+        285,
+        730,
+        18,
+        745
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.179,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 45.139,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 63,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 63,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1080.566,
+       "frame_p95_ms": 19.69
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "solo acoustic guitar, solo acoustic guitar",
+       "style_tokens": [
+        303,
+        394,
+        945,
+        482,
+        711,
+        197,
+        846,
+        214,
+        285,
+        730,
+        18,
+        745
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.133,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 44.161,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 62,
+        "pitch_cells": 62,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 62,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1149.784,
+       "frame_p95_ms": 22.102
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "solo acoustic guitar, solo acoustic guitar",
+       "style_tokens": [
+        303,
+        394,
+        945,
+        482,
+        711,
+        197,
+        846,
+        214,
+        285,
+        730,
+        18,
+        745
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.16,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 36.42,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 63,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 63,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1081.028,
+       "frame_p95_ms": 20.594
+      },
+      {
+       "bar": 5,
+       "plan_id": null,
+       "style_prompt": "solo acoustic guitar, solo acoustic guitar",
+       "style_tokens": [
+        303,
+        394,
+        945,
+        482,
+        711,
+        197,
+        846,
+        214,
+        285,
+        730,
+        18,
+        745
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.182,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.426,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 62,
+        "pitch_cells": 62,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 62,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1071.433,
+       "frame_p95_ms": 19.914
+      },
+      {
+       "bar": 6,
+       "plan_id": null,
+       "style_prompt": "solo acoustic guitar, solo acoustic guitar",
+       "style_tokens": [
+        303,
+        394,
+        945,
+        482,
+        711,
+        197,
+        846,
+        214,
+        285,
+        730,
+        18,
+        745
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.164,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 53.936,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 63,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 63,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1131.318,
+       "frame_p95_ms": 25.158
+      },
+      {
+       "bar": 7,
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "style_prompt": "acoustic guitar, electric bass (finger), acoustic guitar",
+       "style_tokens": [
+        121,
+        82,
+        578,
+        557,
+        754,
+        363,
+        707,
+        750,
+        579,
+        889,
+        370,
+        8
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 72.845,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 102.504,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 62,
+        "pitch_cells": 62,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 62,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1112.698,
+       "frame_p95_ms": 19.032
+      },
+      {
+       "bar": 8,
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "style_prompt": "acoustic guitar, electric bass (finger), acoustic guitar",
+       "style_tokens": [
+        121,
+        82,
+        578,
+        557,
+        754,
+        363,
+        707,
+        750,
+        579,
+        889,
+        370,
+        8
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.301,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.705,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 63,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 63,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1150.224,
+       "frame_p95_ms": 25.783
+      },
+      {
+       "bar": 9,
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "style_prompt": "acoustic guitar, electric bass (finger), acoustic guitar",
+       "style_tokens": [
+        121,
+        82,
+        578,
+        557,
+        754,
+        363,
+        707,
+        750,
+        579,
+        889,
+        370,
+        8
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.312,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.886,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 62,
+        "pitch_cells": 119,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 4,
+        "lead": 6
+       },
+       "frames": 62,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1095.236,
+       "frame_p95_ms": 20.644
+      },
+      {
+       "bar": 10,
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "style_prompt": "acoustic guitar, electric bass (finger), acoustic guitar",
+       "style_tokens": [
+        121,
+        82,
+        578,
+        557,
+        754,
+        363,
+        707,
+        750,
+        579,
+        889,
+        370,
+        8
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.353,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 41.834,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 121,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 4,
+        "lead": 6
+       },
+       "frames": 63,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1112.054,
+       "frame_p95_ms": 23.347
+      },
+      {
+       "bar": 11,
+       "plan_id": null,
+       "style_prompt": "acoustic guitar, electric bass (finger), acoustic guitar",
+       "style_tokens": [
+        121,
+        82,
+        578,
+        557,
+        754,
+        363,
+        707,
+        750,
+        579,
+        889,
+        370,
+        8
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.218,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.385,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 62,
+        "pitch_cells": 62,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 62,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1105.886,
+       "frame_p95_ms": 20.112
+      }
+     ],
+     "generated_frames": 750,
+     "frames_over_40ms": 8,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 2,
+     "plan_count": 2,
+     "turn_count": 2
+    },
+    "opening": {
+     "mode": "warm",
+     "model": null,
+     "instruments": [
+      {
+       "name": "lead",
+       "label": "木吉他"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 96.0,
+      "tempo_source": "clock",
+      "key": "C major",
+      "key_source": "solo_pitch_default",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "已请求 MRT2 生成木吉他独奏，实际声部以生成结果为准。",
+     "style_hint": "solo acoustic guitar",
+     "solo_voice": "guitar",
+     "solo_loop": true,
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_4ae85681962643f9bb7c65f168c4167b",
+       "event_type": "speech",
+       "payload": {
+        "text": "用一把原声吉他独奏开场。"
+       },
+       "provenance": {
+        "original_text": "用一把原声吉他独奏开场。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "solo_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_MOTIF",
+        "parameters": {
+         "motif_id": "motif_opening_845f7fd4ee50419fb522110a296667b1"
+        },
+        "scope": "lead",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 1,
+      "effective_at": {
+       "bar": 0,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "opening_845f7fd4ee50419fb522110a296667b1",
+      "preserve": [],
+      "reason": "已请求 MRT2 生成木吉他独奏，实际声部以生成结果为准。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "INITIATE",
+      "transport": {},
+      "trigger_event_ids": [
+       "evt_4ae85681962643f9bb7c65f168c4167b"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 2
+     },
+     "playback_receipt": {
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "plan_id": "opening_845f7fd4ee50419fb522110a296667b1",
+      "bar": 0,
+      "start_sample": 0
+     },
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "把吉他静音，保留贝斯独奏。",
+   "request": {
+    "session": "845f7fd4ee50419fb522110a296667b1",
+    "input": {
+     "target": "band",
+     "text": "把吉他静音，保留贝斯独奏。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_ab5b8aa17d5e4968bac35f0936530187",
+     "text": "把吉他静音，保留贝斯独奏。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "10": {
+     "bar_index": 10,
+     "start_sample": 551250,
+     "end_sample": 606375,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_33",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 7,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "layer:drums",
+       "layer:keys",
+       "layer:lead",
+       "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+      ],
+      "reason": "只新增一条贝斯声部（指弹贝斯），鼓保持关闭，木吉他独奏主题与和声不变。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_ec36fe1786184e21b1188eb3dbe3ba36"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 88,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 80,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 43,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 82,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 41,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 84,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "11": {
+     "bar_index": 11,
+     "start_sample": 606375,
+     "end_sample": 661500,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "12": {
+     "bar_index": 12,
+     "start_sample": 661500,
+     "end_sample": 716625,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 0.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 65,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 69,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 92,
+       "instrument": "lead"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 92,
+       "instrument": "lead"
+      }
+     ]
+    },
+    "13": {
+     "bar_index": 13,
+     "start_sample": 716625,
+     "end_sample": 771750,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "REMOVE_LAYER",
+        "parameters": {},
+        "scope": "lead",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 5,
+      "effective_at": {
+       "bar": 13,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_df3c13e3ca424c1c944ba8f2a03cb210",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "playing",
+       "layer:bass",
+       "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+      ],
+      "reason": "把木吉他独奏声部（lead）静音，只留下指弹贝斯（gm_33）继续，鼓与键盘保持关闭，速度、调性、和声与主题不变。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_ab5b8aa17d5e4968bac35f0936530187"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 88,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 80,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 43,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 82,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 40,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 84,
+       "instrument": "gm_33"
+      }
+     ]
+    },
+    "14": {
+     "bar_index": 14,
+     "start_sample": 771750,
+     "end_sample": 826875,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "REMOVE_LAYER",
+        "parameters": {},
+        "scope": "lead",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 5,
+      "effective_at": {
+       "bar": 13,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_df3c13e3ca424c1c944ba8f2a03cb210",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "playing",
+       "layer:bass",
+       "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+      ],
+      "reason": "把木吉他独奏声部（lead）静音，只留下指弹贝斯（gm_33）继续，鼓与键盘保持关闭，速度、调性、和声与主题不变。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_ab5b8aa17d5e4968bac35f0936530187"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 38,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 88,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 45,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 80,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 43,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 82,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 41,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 84,
+       "instrument": "gm_33"
+      }
+     ]
+    },
+    "15": {
+     "bar_index": 15,
+     "start_sample": 826875,
+     "end_sample": 882000,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "REMOVE_LAYER",
+        "parameters": {},
+        "scope": "lead",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 5,
+      "effective_at": {
+       "bar": 13,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_df3c13e3ca424c1c944ba8f2a03cb210",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "playing",
+       "layer:bass",
+       "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+      ],
+      "reason": "把木吉他独奏声部（lead）静音，只留下指弹贝斯（gm_33）继续，鼓与键盘保持关闭，速度、调性、和声与主题不变。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_ab5b8aa17d5e4968bac35f0936530187"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": []
+    },
+    "16": {
+     "bar_index": 16,
+     "start_sample": 882000,
+     "end_sample": 937125,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "REMOVE_LAYER",
+        "parameters": {},
+        "scope": "lead",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 5,
+      "effective_at": {
+       "bar": 13,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_df3c13e3ca424c1c944ba8f2a03cb210",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "playing",
+       "layer:bass",
+       "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+      ],
+      "reason": "把木吉他独奏声部（lead）静音，只留下指弹贝斯（gm_33）继续，鼓与键盘保持关闭，速度、调性、和声与主题不变。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_ab5b8aa17d5e4968bac35f0936530187"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": []
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    13,
+    14,
+    15,
+    16
+   ],
+   "audio": [
+    "bar_013.ogg",
+    "bar_014.ogg",
+    "bar_015.ogg",
+    "bar_016.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "845f7fd4ee50419fb522110a296667b1",
+     "state_version": 6,
+     "transport": {
+      "bar": 16,
+      "beat": 0.5638095238095238,
+      "next_bar": 17,
+      "beats_per_bar": 4,
+      "tempo_bpm": 96.0,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "auto_harmony": false
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 16
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+      "items": [
+       {
+        "motif_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+        "owner": "ai",
+        "source_event_ids": [
+         "evt_4ae85681962643f9bb7c65f168c4167b"
+        ],
+        "notes": [
+         {
+          "pitch": 67,
+          "start": 0.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 0.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 65,
+          "start": 1.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 2.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 3.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         }
+        ]
+       }
+      ],
+      "last_user": [],
+      "last_ai": [
+       {
+        "pitch": 67,
+        "start": 0.0,
+        "duration": 0.5,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 69,
+        "start": 0.5,
+        "duration": 0.5,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 65,
+        "start": 1.0,
+        "duration": 1.0,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 69,
+        "start": 2.0,
+        "duration": 0.5,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 72,
+        "start": 2.5,
+        "duration": 0.5,
+        "velocity": 92,
+        "instrument": "lead"
+       },
+       {
+        "pitch": 72,
+        "start": 3.0,
+        "duration": 1.0,
+        "velocity": 92,
+        "instrument": "lead"
+       }
+      ]
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_33",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "solo acoustic guitar"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "把吉他静音，保留贝斯独奏。",
+      "allow_initiative": false
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 96.0,
+    "key": "C major",
+    "chord": null,
+    "progression": [],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 16,
+     "start_sample": 882000,
+     "end_sample": 937125,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "REMOVE_LAYER",
+        "parameters": {},
+        "scope": "lead",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 5,
+      "effective_at": {
+       "bar": 13,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_df3c13e3ca424c1c944ba8f2a03cb210",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "playing",
+       "layer:bass",
+       "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+      ],
+      "reason": "把木吉他独奏声部（lead）静音，只留下指弹贝斯（gm_33）继续，鼓与键盘保持关闭，速度、调性、和声与主题不变。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true
+      },
+      "trigger_event_ids": [
+       "evt_ab5b8aa17d5e4968bac35f0936530187"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": []
+    },
+    "queued": {
+     "bar_index": 17,
+     "start_sample": 937125,
+     "end_sample": 992250,
+     "tempo_bpm": 96.0,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 120000,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 36,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 88,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 36,
+       "start": 2.0,
+       "duration": 0.5,
+       "velocity": 80,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 43,
+       "start": 2.5,
+       "duration": 0.5,
+       "velocity": 82,
+       "instrument": "gm_33"
+      },
+      {
+       "pitch": 40,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 84,
+       "instrument": "gm_33"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_ab5b8aa17d5e4968bac35f0936530187",
+       "event_type": "speech",
+       "payload": {
+        "text": "把吉他静音，保留贝斯独奏。"
+       },
+       "provenance": {
+        "original_text": "把吉他静音，保留贝斯独奏。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_ab5b8aa17d5e4968bac35f0936530187",
+       "text": "把吉他静音，保留贝斯独奏。",
+       "source": "text",
+       "status": "applied",
+       "bar": 13,
+       "plan": "plan_df3c13e3ca424c1c944ba8f2a03cb210",
+       "keeps_material": false,
+       "partial_result": null,
+       "score_change": null,
+       "message": "正在播放按本轮编排生成的 MRT2 伴奏。",
+       "decision_source": "llm",
+       "timing": "prompt",
+       "playback": {
+        "bar": 13,
+        "sample": 716625,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "REMOVE_LAYER",
+         "parameters": {},
+         "scope": "lead",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 5,
+       "effective_at": {
+        "bar": 11,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_df3c13e3ca424c1c944ba8f2a03cb210",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "playing",
+        "layer:bass",
+        "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+       ],
+       "reason": "把木吉他独奏声部（lead）静音，只留下指弹贝斯（gm_33）继续，鼓与键盘保持关闭，速度、调性、和声与主题不变。",
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_ab5b8aa17d5e4968bac35f0936530187"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_df3c13e3ca424c1c944ba8f2a03cb210",
+       "based_on_state_version": 5,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 43847,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 12207,
+          "completion_tokens": 158,
+          "total_tokens": 12365
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"playing\",\"layer:bass\",\"motif:motif_opening_845f7fd4ee50419fb522110a296667b1\"],\"actions\":[{\"action\":\"REMOVE_LAYER\",\"scope\":\"lead\",\"strength\":0.5,\"parameters\":{}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"把木吉他独奏声部（lead）静音，只留下指弹贝斯（gm_33）继续，鼓与键盘保持关闭，速度、调性、和声与主题不变。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 1,
+        "motifs_visible": 1,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 14406,
+       "schema_chars": 10158,
+       "request_chars": 43847,
+       "elapsed_ms": 1750.57,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "REMOVE_LAYER",
+         "parameters": {},
+         "scope": "lead",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 5,
+       "effective_at": {
+        "bar": 13,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_df3c13e3ca424c1c944ba8f2a03cb210",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "playing",
+        "layer:bass",
+        "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+       ],
+       "reason": "把木吉他独奏声部（lead）静音，只留下指弹贝斯（gm_33）继续，鼓与键盘保持关闭，速度、调性、和声与主题不变。",
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_ab5b8aa17d5e4968bac35f0936530187"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 13,
+       "start_sample": 716625,
+       "enqueue_deadline_sample": 708907,
+       "decision_deadline_sample": 598657
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "rule",
+       "prepared_notes": 12,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 1763.38,
+      "playback_receipt": {
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "plan_id": "plan_df3c13e3ca424c1c944ba8f2a03cb210",
+       "bar": 13,
+       "start_sample": 716625
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "state_version": 5,
+       "transport": {
+        "bar": 10,
+        "beat": 0.04353741496598639,
+        "next_bar": 11,
+        "beats_per_bar": 4,
+        "tempo_bpm": 96.0,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "auto_harmony": false
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 10
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+        "items": [
+         {
+          "motif_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+          "owner": "ai",
+          "source_event_ids": [
+           "evt_4ae85681962643f9bb7c65f168c4167b"
+          ],
+          "notes": [
+           {
+            "pitch": 67,
+            "start": 0.0,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 69,
+            "start": 0.5,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 65,
+            "start": 1.0,
+            "duration": 1.0,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 69,
+            "start": 2.0,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 72,
+            "start": 2.5,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 72,
+            "start": 3.0,
+            "duration": 1.0,
+            "velocity": 92,
+            "instrument": "lead"
+           }
+          ]
+         }
+        ],
+        "last_user": [],
+        "last_ai": [
+         {
+          "pitch": 67,
+          "start": 0.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 0.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 65,
+          "start": 1.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 2.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 3.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         }
+        ]
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_33",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "solo acoustic guitar"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "把吉他静音，保留贝斯独奏。",
+        "allow_initiative": false
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "state_version": 6,
+       "transport": {
+        "bar": 13,
+        "beat": 0.0,
+        "next_bar": 14,
+        "beats_per_bar": 4,
+        "tempo_bpm": 96.0,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "auto_harmony": false
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 13
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+        "items": [
+         {
+          "motif_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+          "owner": "ai",
+          "source_event_ids": [
+           "evt_4ae85681962643f9bb7c65f168c4167b"
+          ],
+          "notes": [
+           {
+            "pitch": 67,
+            "start": 0.0,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 69,
+            "start": 0.5,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 65,
+            "start": 1.0,
+            "duration": 1.0,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 69,
+            "start": 2.0,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 72,
+            "start": 2.5,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 72,
+            "start": 3.0,
+            "duration": 1.0,
+            "velocity": 92,
+            "instrument": "lead"
+           }
+          ]
+         }
+        ],
+        "last_user": [],
+        "last_ai": [
+         {
+          "pitch": 67,
+          "start": 0.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 0.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 65,
+          "start": 1.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 2.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 3.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         }
+        ]
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_33",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "solo acoustic guitar"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "把吉他静音，保留贝斯独奏。",
+        "allow_initiative": false
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     },
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_ec36fe1786184e21b1188eb3dbe3ba36",
+       "event_type": "speech",
+       "payload": {
+        "text": "只加一条贝斯，不加鼓。"
+       },
+       "provenance": {
+        "original_text": "只加一条贝斯，不加鼓。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_ec36fe1786184e21b1188eb3dbe3ba36",
+       "text": "只加一条贝斯，不加鼓。",
+       "source": "text",
+       "status": "applied",
+       "bar": 7,
+       "plan": "plan_926eb85d614b4a09b991113cb46dc708",
+       "keeps_material": false,
+       "partial_result": null,
+       "score_change": null,
+       "message": "正在播放按本轮编排生成的 MRT2 伴奏。",
+       "decision_source": "llm",
+       "timing": "when_ready",
+       "playback": {
+        "bar": 7,
+        "sample": 385875,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_33",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 3,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "layer:drums",
+        "layer:keys",
+        "layer:lead",
+        "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+       ],
+       "reason": "只新增一条贝斯声部（指弹贝斯），鼓保持关闭，木吉他独奏主题与和声不变。",
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_ec36fe1786184e21b1188eb3dbe3ba36"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "based_on_state_version": 3,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 40295,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 10939,
+          "completion_tokens": 152,
+          "total_tokens": 11091
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"layer:drums\",\"layer:keys\",\"layer:lead\",\"motif:motif_opening_845f7fd4ee50419fb522110a296667b1\"],\"actions\":[{\"action\":\"INTRODUCE_LAYER\",\"scope\":\"gm_33\",\"strength\":0.5,\"parameters\":{}}],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"只新增一条贝斯声部（指弹贝斯），鼓保持关闭，木吉他独奏主题与和声不变。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 1,
+        "motifs_visible": 1,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 11309,
+       "schema_chars": 10107,
+       "request_chars": 40295,
+       "elapsed_ms": 1492.59,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_33",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 3,
+       "effective_at": {
+        "bar": 7,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "layer:drums",
+        "layer:keys",
+        "layer:lead",
+        "motif:motif_opening_845f7fd4ee50419fb522110a296667b1"
+       ],
+       "reason": "只新增一条贝斯声部（指弹贝斯），鼓保持关闭，木吉他独奏主题与和声不变。",
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_ec36fe1786184e21b1188eb3dbe3ba36"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 7,
+       "start_sample": 385875,
+       "enqueue_deadline_sample": 378157,
+       "decision_deadline_sample": 267907
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "llm",
+       "prepared_notes": 8,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 3343.99,
+      "arrangement": {
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "backend": "synth",
+       "source": "llm",
+       "requested_model": "deepseek-flash",
+       "status": "accepted",
+       "model": "deepseek-flash",
+       "usage": {
+        "prompt_tokens": 2745,
+        "completion_tokens": 221,
+        "total_tokens": 2966
+       },
+       "reply": "{\"notes\":[{\"instrument\":\"gm_33\",\"pitch\":36,\"start\":8.0,\"duration\":1.5,\"velocity\":88},{\"instrument\":\"gm_33\",\"pitch\":36,\"start\":10.0,\"duration\":0.5,\"velocity\":80},{\"instrument\":\"gm_33\",\"pitch\":43,\"start\":10.5,\"duration\":0.5,\"velocity\":82},{\"instrument\":\"gm_33\",\"pitch\":40,\"start\":11.0,\"duration\":1.0,\"velocity\":84},{\"instrument\":\"gm_33\",\"pitch\":38,\"start\":12.0,\"duration\":1.5,\"velocity\":88},{\"instrument\":\"gm_33\",\"pitch\":45,\"start\":14.0,\"duration\":0.5,\"velocity\":80},{\"instrument\":\"gm_33\",\"pitch\":43,\"start\":14.5,\"duration\":0.5,\"velocity\":82},{\"instrument\":\"gm_33\",\"pitch\":41,\"start\":15.0,\"duration\":1.0,\"velocity\":84}]}",
+       "reply_truncated": false,
+       "output": {
+        "notes": [
+         {
+          "instrument": "gm_33",
+          "pitch": 36,
+          "start": 8.0,
+          "duration": 1.5,
+          "velocity": 88
+         },
+         {
+          "instrument": "gm_33",
+          "pitch": 36,
+          "start": 10.0,
+          "duration": 0.5,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_33",
+          "pitch": 43,
+          "start": 10.5,
+          "duration": 0.5,
+          "velocity": 82
+         },
+         {
+          "instrument": "gm_33",
+          "pitch": 40,
+          "start": 11.0,
+          "duration": 1.0,
+          "velocity": 84
+         },
+         {
+          "instrument": "gm_33",
+          "pitch": 38,
+          "start": 12.0,
+          "duration": 1.5,
+          "velocity": 88
+         },
+         {
+          "instrument": "gm_33",
+          "pitch": 45,
+          "start": 14.0,
+          "duration": 0.5,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_33",
+          "pitch": 43,
+          "start": 14.5,
+          "duration": 0.5,
+          "velocity": 82
+         },
+         {
+          "instrument": "gm_33",
+          "pitch": 41,
+          "start": 15.0,
+          "duration": 1.0,
+          "velocity": 84
+         }
+        ]
+       },
+       "elapsed_ms": 1834.48
+      },
+      "playback_receipt": {
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "bar": 7,
+       "start_sample": 385875
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "state_version": 3,
+       "transport": {
+        "bar": 3,
+        "beat": 0.5511111111111111,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 96.0,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "auto_harmony": false
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+        "items": [
+         {
+          "motif_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+          "owner": "ai",
+          "source_event_ids": [
+           "evt_4ae85681962643f9bb7c65f168c4167b"
+          ],
+          "notes": [
+           {
+            "pitch": 67,
+            "start": 0.0,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 69,
+            "start": 0.5,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 65,
+            "start": 1.0,
+            "duration": 1.0,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 69,
+            "start": 2.0,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 72,
+            "start": 2.5,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 72,
+            "start": 3.0,
+            "duration": 1.0,
+            "velocity": 92,
+            "instrument": "lead"
+           }
+          ]
+         }
+        ],
+        "last_user": [],
+        "last_ai": [
+         {
+          "pitch": 67,
+          "start": 0.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 0.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 65,
+          "start": 1.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 2.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 3.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         }
+        ]
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         }
+        ],
+        "style": "solo acoustic guitar"
+       },
+       "interaction": {
+        "strategy": "LISTEN",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "只加一条贝斯，不加鼓。",
+        "allow_initiative": false
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "state_version": 4,
+       "transport": {
+        "bar": 7,
+        "beat": 0.0,
+        "next_bar": 8,
+        "beats_per_bar": 4,
+        "tempo_bpm": 96.0,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "auto_harmony": false
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 7
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+        "items": [
+         {
+          "motif_id": "motif_opening_845f7fd4ee50419fb522110a296667b1",
+          "owner": "ai",
+          "source_event_ids": [
+           "evt_4ae85681962643f9bb7c65f168c4167b"
+          ],
+          "notes": [
+           {
+            "pitch": 67,
+            "start": 0.0,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 69,
+            "start": 0.5,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 65,
+            "start": 1.0,
+            "duration": 1.0,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 69,
+            "start": 2.0,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 72,
+            "start": 2.5,
+            "duration": 0.5,
+            "velocity": 92,
+            "instrument": "lead"
+           },
+           {
+            "pitch": 72,
+            "start": 3.0,
+            "duration": 1.0,
+            "velocity": 92,
+            "instrument": "lead"
+           }
+          ]
+         }
+        ],
+        "last_user": [],
+        "last_ai": [
+         {
+          "pitch": 67,
+          "start": 0.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 0.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 65,
+          "start": 1.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 69,
+          "start": 2.0,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 2.5,
+          "duration": 0.5,
+          "velocity": 92,
+          "instrument": "lead"
+         },
+         {
+          "pitch": 72,
+          "start": 3.0,
+          "duration": 1.0,
+          "velocity": 92,
+          "instrument": "lead"
+         }
+        ]
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_33",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "solo acoustic guitar"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "只加一条贝斯，不加鼓。",
+        "allow_initiative": false
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 889770,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 6,
+       "plan_id": null,
+       "style_prompt": "solo acoustic guitar, solo acoustic guitar",
+       "style_tokens": [
+        303,
+        394,
+        945,
+        482,
+        711,
+        197,
+        846,
+        214,
+        285,
+        730,
+        18,
+        745
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.164,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 53.936,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 63,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 63,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1131.318,
+       "frame_p95_ms": 25.158
+      },
+      {
+       "bar": 7,
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "style_prompt": "acoustic guitar, electric bass (finger), acoustic guitar",
+       "style_tokens": [
+        121,
+        82,
+        578,
+        557,
+        754,
+        363,
+        707,
+        750,
+        579,
+        889,
+        370,
+        8
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 72.845,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 102.504,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 62,
+        "pitch_cells": 62,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 62,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1112.698,
+       "frame_p95_ms": 19.032
+      },
+      {
+       "bar": 8,
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "style_prompt": "acoustic guitar, electric bass (finger), acoustic guitar",
+       "style_tokens": [
+        121,
+        82,
+        578,
+        557,
+        754,
+        363,
+        707,
+        750,
+        579,
+        889,
+        370,
+        8
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.301,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.705,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 63,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 63,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1150.224,
+       "frame_p95_ms": 25.783
+      },
+      {
+       "bar": 9,
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "style_prompt": "acoustic guitar, electric bass (finger), acoustic guitar",
+       "style_tokens": [
+        121,
+        82,
+        578,
+        557,
+        754,
+        363,
+        707,
+        750,
+        579,
+        889,
+        370,
+        8
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.312,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.886,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 62,
+        "pitch_cells": 119,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 4,
+        "lead": 6
+       },
+       "frames": 62,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1095.236,
+       "frame_p95_ms": 20.644
+      },
+      {
+       "bar": 10,
+       "plan_id": "plan_926eb85d614b4a09b991113cb46dc708",
+       "style_prompt": "acoustic guitar, electric bass (finger), acoustic guitar",
+       "style_tokens": [
+        121,
+        82,
+        578,
+        557,
+        754,
+        363,
+        707,
+        750,
+        579,
+        889,
+        370,
+        8
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.353,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 41.834,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 121,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 4,
+        "lead": 6
+       },
+       "frames": 63,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1112.054,
+       "frame_p95_ms": 23.347
+      },
+      {
+       "bar": 11,
+       "plan_id": null,
+       "style_prompt": "acoustic guitar, electric bass (finger), acoustic guitar",
+       "style_tokens": [
+        121,
+        82,
+        578,
+        557,
+        754,
+        363,
+        707,
+        750,
+        579,
+        889,
+        370,
+        8
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.218,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.385,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 62,
+        "pitch_cells": 62,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 62,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1105.886,
+       "frame_p95_ms": 20.112
+      },
+      {
+       "bar": 12,
+       "plan_id": null,
+       "style_prompt": "acoustic guitar, electric bass (finger), acoustic guitar",
+       "style_tokens": [
+        121,
+        82,
+        578,
+        557,
+        754,
+        363,
+        707,
+        750,
+        579,
+        889,
+        370,
+        8
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.148,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 43.283,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 63,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "lead": 6
+       },
+       "frames": 63,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1135.134,
+       "frame_p95_ms": 19.806
+      },
+      {
+       "bar": 13,
+       "plan_id": "plan_df3c13e3ca424c1c944ba8f2a03cb210",
+       "style_prompt": "solo electric bass (finger)",
+       "style_tokens": [
+        935,
+        253,
+        1013,
+        551,
+        853,
+        702,
+        504,
+        272,
+        743,
+        135,
+        423,
+        641
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 68.186,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 97.321,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 62,
+        "pitch_cells": 57,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 4
+       },
+       "frames": 62,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1113.881,
+       "frame_p95_ms": 19.365
+      },
+      {
+       "bar": 14,
+       "plan_id": "plan_df3c13e3ca424c1c944ba8f2a03cb210",
+       "style_prompt": "solo electric bass (finger)",
+       "style_tokens": [
+        935,
+        253,
+        1013,
+        551,
+        853,
+        702,
+        504,
+        272,
+        743,
+        135,
+        423,
+        641
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.196,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 47.543,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 58,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 4
+       },
+       "frames": 63,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1120.476,
+       "frame_p95_ms": 24.971
+      },
+      {
+       "bar": 15,
+       "plan_id": "plan_df3c13e3ca424c1c944ba8f2a03cb210",
+       "style_prompt": null,
+       "style_tokens": null,
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.039,
+       "conditioning": "silence",
+       "first_model_pcm_ms": null,
+       "frames": 0,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1.104,
+       "frame_p95_ms": null
+      },
+      {
+       "bar": 16,
+       "plan_id": "plan_df3c13e3ca424c1c944ba8f2a03cb210",
+       "style_prompt": null,
+       "style_tokens": null,
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.031,
+       "conditioning": "silence",
+       "first_model_pcm_ms": null,
+       "frames": 0,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 0.484,
+       "frame_p95_ms": null
+      },
+      {
+       "bar": 17,
+       "plan_id": null,
+       "style_prompt": "solo electric bass (finger)",
+       "style_tokens": [
+        935,
+        253,
+        1013,
+        551,
+        853,
+        702,
+        504,
+        272,
+        743,
+        135,
+        423,
+        641
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.176,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.468,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 63,
+        "pitch_cells": 58,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_33": 4
+       },
+       "frames": 63,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1105.876,
+       "frame_p95_ms": 20.21
+      }
+     ],
+     "generated_frames": 1001,
+     "frames_over_40ms": 11,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 3,
+     "plan_count": 3,
+     "turn_count": 3
+    },
+    "opening": {
+     "mode": "warm",
+     "model": null,
+     "instruments": [
+      {
+       "name": "lead",
+       "label": "木吉他"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 96.0,
+      "tempo_source": "clock",
+      "key": "C major",
+      "key_source": "solo_pitch_default",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "已请求 MRT2 生成木吉他独奏，实际声部以生成结果为准。",
+     "style_hint": "solo acoustic guitar",
+     "solo_voice": "guitar",
+     "solo_loop": true,
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_4ae85681962643f9bb7c65f168c4167b",
+       "event_type": "speech",
+       "payload": {
+        "text": "用一把原声吉他独奏开场。"
+       },
+       "provenance": {
+        "original_text": "用一把原声吉他独奏开场。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "845f7fd4ee50419fb522110a296667b1",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "solo_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_MOTIF",
+        "parameters": {
+         "motif_id": "motif_opening_845f7fd4ee50419fb522110a296667b1"
+        },
+        "scope": "lead",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 1,
+      "effective_at": {
+       "bar": 0,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "opening_845f7fd4ee50419fb522110a296667b1",
+      "preserve": [],
+      "reason": "已请求 MRT2 生成木吉他独奏，实际声部以生成结果为准。",
+      "schema_version": "1.0.0",
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "strategy": "INITIATE",
+      "transport": {},
+      "trigger_event_ids": [
+       "evt_4ae85681962643f9bb7c65f168c4167b"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 2
+     },
+     "playback_receipt": {
+      "session_id": "845f7fd4ee50419fb522110a296667b1",
+      "plan_id": "opening_845f7fd4ee50419fb522110a296667b1",
+      "bar": 0,
+      "start_sample": 0
+     },
+     "mrt2_preview": null
+    }
+   }
+  }
+ ],
+ "capture_errors": [],
+ "error": null,
+ "captured_bars": {
+  "0": "bar_000.ogg",
+  "1": "bar_001.ogg",
+  "2": "bar_002.ogg",
+  "3": "bar_003.ogg",
+  "4": "bar_004.ogg",
+  "5": "bar_005.ogg",
+  "6": "bar_006.ogg",
+  "7": "bar_007.ogg",
+  "8": "bar_008.ogg",
+  "9": "bar_009.ogg",
+  "10": "bar_010.ogg",
+  "11": "bar_011.ogg",
+  "12": "bar_012.ogg",
+  "13": "bar_013.ogg",
+  "14": "bar_014.ogg",
+  "15": "bar_015.ogg",
+  "16": "bar_016.ogg",
+  "17": "bar_017.ogg"
+ }
+}

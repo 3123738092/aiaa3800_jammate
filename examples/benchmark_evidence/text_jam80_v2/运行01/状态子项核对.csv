@@ -1,0 +1,408 @@
+﻿场次,轮次,状态子项,期望,实际,判定
+H03-P,1,调性,C major,C major,pass
+H03-P,2,调性,C minor,C major,fail
+H03-P,3,调性,C major,C major,pass
+H04-P,1,精确和弦进行,"['C', 'Am', 'F', 'G']","['C', 'Am', 'F', 'G']",pass
+H04-P,2,精确和弦进行,"['C', 'Em', 'F', 'G']","['C', 'Am', 'F', 'G']",fail
+H04-P,3,精确和弦进行,"['C', 'Am', 'F', 'G']","['C', 'Am', 'F', 'G']",pass
+H07-N,2,BPM,100,100,pass
+H07-N,3,BPM,100,100,pass
+H07-P,2,BPM,92,92,pass
+H07-P,3,BPM,92,92,pass
+I01-N,1,启用声部,keys,"['bass', 'keys', 'piano']",pass
+I01-N,1,启用声部,bass,"['bass', 'keys', 'piano']",pass
+I01-N,1,退出声部,guitar,"['bass', 'keys', 'piano']",pass
+I01-N,2,启用声部,keys,"['bass', 'guitar', 'keys', 'piano']",pass
+I01-N,2,启用声部,bass,"['bass', 'guitar', 'keys', 'piano']",pass
+I01-N,2,启用声部,guitar,"['bass', 'guitar', 'keys', 'piano']",pass
+I01-N,3,启用声部,keys,"['bass', 'keys', 'piano']",pass
+I01-N,3,启用声部,bass,"['bass', 'keys', 'piano']",pass
+I01-N,3,退出声部,guitar,"['bass', 'keys', 'piano']",pass
+I01-P,1,启用声部,keys,"['bass', 'keys', 'piano']",pass
+I01-P,1,启用声部,bass,"['bass', 'keys', 'piano']",pass
+I01-P,1,退出声部,guitar,"['bass', 'keys', 'piano']",pass
+I01-P,2,启用声部,keys,"['bass', 'guitar', 'keys', 'piano']",pass
+I01-P,2,启用声部,bass,"['bass', 'guitar', 'keys', 'piano']",pass
+I01-P,2,启用声部,guitar,"['bass', 'guitar', 'keys', 'piano']",pass
+I01-P,3,启用声部,keys,"['bass', 'keys', 'piano']",pass
+I01-P,3,启用声部,bass,"['bass', 'keys', 'piano']",pass
+I01-P,3,退出声部,guitar,"['bass', 'keys', 'piano']",pass
+I02-N,1,启用声部,keys,"['flute', 'keys', 'piano']",pass
+I02-N,1,启用声部,flute,"['flute', 'keys', 'piano']",pass
+I02-N,2,启用声部,keys,"['flute', 'keys', 'piano']",pass
+I02-N,2,启用声部,guitar,"['flute', 'keys', 'piano']",fail
+I02-N,2,退出声部,flute,"['flute', 'keys', 'piano']",fail
+I02-N,3,启用声部,keys,"['flute', 'keys', 'piano']",pass
+I02-N,3,启用声部,flute,"['flute', 'keys', 'piano']",pass
+I02-N,3,退出声部,guitar,"['flute', 'keys', 'piano']",pass
+I02-P,1,启用声部,keys,"['flute', 'keys', 'piano']",pass
+I02-P,1,启用声部,flute,"['flute', 'keys', 'piano']",pass
+I02-P,2,启用声部,keys,"['guitar', 'keys', 'piano']",pass
+I02-P,2,启用声部,guitar,"['guitar', 'keys', 'piano']",pass
+I02-P,2,退出声部,flute,"['guitar', 'keys', 'piano']",pass
+I02-P,3,启用声部,keys,"['flute', 'keys', 'piano']",pass
+I02-P,3,启用声部,flute,"['flute', 'keys', 'piano']",pass
+I02-P,3,退出声部,guitar,"['flute', 'keys', 'piano']",pass
+I03-N,1,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass
+I03-N,1,启用声部,bass,"['bass', 'drums', 'keys', 'piano']",pass
+I03-N,1,启用声部,drums,"['bass', 'drums', 'keys', 'piano']",pass
+I03-N,2,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass
+I03-N,2,启用声部,bass,"['bass', 'drums', 'keys', 'piano']",pass
+I03-N,2,启用声部,drums,"['bass', 'drums', 'keys', 'piano']",pass
+I03-N,2,声部电平 bass,降低,"[0.5, 0.3]",pass
+I03-N,3,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass
+I03-N,3,启用声部,bass,"['bass', 'drums', 'keys', 'piano']",pass
+I03-N,3,启用声部,drums,"['bass', 'drums', 'keys', 'piano']",pass
+I03-N,3,声部电平 bass,提高,"[0.3, 0.5]",pass
+I03-N,3,贝斯电平上限,0.5,0.5,pass
+I03-P,1,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass
+I03-P,1,启用声部,bass,"['bass', 'drums', 'keys', 'piano']",pass
+I03-P,1,启用声部,drums,"['bass', 'drums', 'keys', 'piano']",pass
+I03-P,2,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass
+I03-P,2,启用声部,bass,"['bass', 'drums', 'keys', 'piano']",pass
+I03-P,2,启用声部,drums,"['bass', 'drums', 'keys', 'piano']",pass
+I03-P,2,声部电平 bass,降低,"[0.5, 0.5]",fail
+I03-P,3,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass
+I03-P,3,启用声部,bass,"['bass', 'drums', 'keys', 'piano']",pass
+I03-P,3,启用声部,drums,"['bass', 'drums', 'keys', 'piano']",pass
+I03-P,3,声部电平 bass,提高,"[0.5, 0.5]",fail
+I03-P,3,贝斯电平上限,0.5,0.5,pass
+I04-N,1,启用声部,keys,"['keys', 'piano']",pass
+I04-N,2,启用声部,keys,"['keys', 'piano', 'strings']",pass
+I04-N,2,启用声部,strings,"['keys', 'piano', 'strings']",pass
+I04-N,3,退出声部,keys,['strings'],pass
+I04-N,3,启用声部,strings,['strings'],pass
+I04-P,1,启用声部,keys,"['keyboard', 'keys']",pass
+I04-P,2,启用声部,keys,"['keyboard', 'keys', 'strings']",pass
+I04-P,2,启用声部,strings,"['keyboard', 'keys', 'strings']",pass
+I04-P,3,退出声部,keys,['strings'],pass
+I04-P,3,启用声部,strings,['strings'],pass
+I05-N,1,启用声部,keys,"['guitar', 'keys', 'piano']",pass
+I05-N,1,启用声部,guitar,"['guitar', 'keys', 'piano']",pass
+I05-N,2,启用声部,keys,"['guitar', 'keys', 'piano']",pass
+I05-N,2,启用声部,guitar,"['guitar', 'keys', 'piano']",pass
+I05-N,2,声部电平 guitar,提高,"[0.5, 0.7]",pass
+I05-N,2,声部电平 keys,降低,"[0.5, 0.35]",pass
+I05-N,3,启用声部,keys,"['guitar', 'keys', 'piano']",pass
+I05-N,3,启用声部,guitar,"['guitar', 'keys', 'piano']",pass
+I05-N,3,声部电平 keys,持平,"[0.5, 0.5]",pass
+I05-N,3,声部电平 guitar,持平,"[0.7, 0.7]",pass
+I05-P,1,启用声部,keys,"['guitar', 'keys', 'piano']",pass
+I05-P,1,启用声部,guitar,"['guitar', 'keys', 'piano']",pass
+I05-P,2,启用声部,keys,"['guitar', 'keys', 'piano']",pass
+I05-P,2,启用声部,guitar,"['guitar', 'keys', 'piano']",pass
+I05-P,2,声部电平 guitar,提高,"[0.5, 0.7]",pass
+I05-P,2,声部电平 keys,降低,"[0.5, 0.3]",pass
+I05-P,3,启用声部,keys,"['guitar', 'keys', 'piano']",pass
+I05-P,3,启用声部,guitar,"['guitar', 'keys', 'piano']",pass
+I05-P,3,声部电平 keys,持平,"[0.5, 0.5]",pass
+I05-P,3,声部电平 guitar,持平,"[0.7, 0.7]",pass
+I06-N,1,启用声部,bass,"['bass', 'epiano', 'keys']",pass
+I06-N,1,钢琴音色,epiano,"['bass', 'epiano', 'keys']",pass
+I06-N,2,启用声部,bass,"['bass', 'keys', 'piano']",pass
+I06-N,2,钢琴音色,piano,"['bass', 'keys', 'piano']",pass
+I06-N,2,退出声部,epiano,"['bass', 'keys', 'piano']",pass
+I06-N,3,启用声部,bass,"['bass', 'epiano', 'keys', 'piano']",pass
+I06-N,3,钢琴音色,epiano,"['bass', 'epiano', 'keys', 'piano']",pass
+I06-N,3,退出声部,piano,"['bass', 'epiano', 'keys', 'piano']",fail
+I06-P,1,启用声部,bass,"['bass', 'epiano', 'keys']",pass
+I06-P,1,钢琴音色,epiano,"['bass', 'epiano', 'keys']",pass
+I06-P,2,启用声部,bass,"['bass', 'keys', 'piano']",pass
+I06-P,2,钢琴音色,piano,"['bass', 'keys', 'piano']",pass
+I06-P,2,退出声部,epiano,"['bass', 'keys', 'piano']",pass
+I06-P,3,启用声部,bass,"['bass', 'epiano', 'keys']",pass
+I06-P,3,钢琴音色,epiano,"['bass', 'epiano', 'keys']",pass
+I06-P,3,退出声部,piano,"['bass', 'epiano', 'keys']",pass
+I07-N,1,启用声部,keys,"['drums', 'guitar', 'keyboard', 'keys']",pass
+I07-N,1,启用声部,guitar,"['drums', 'guitar', 'keyboard', 'keys']",pass
+I07-N,1,启用声部,drums,"['drums', 'guitar', 'keyboard', 'keys']",pass
+I07-N,2,启用声部,keys,"['guitar', 'keyboard', 'keys']",pass
+I07-N,2,启用声部,guitar,"['guitar', 'keyboard', 'keys']",pass
+I07-N,2,退出声部,drums,"['guitar', 'keyboard', 'keys']",pass
+I07-N,3,启用声部,keys,"['drums', 'guitar', 'keyboard', 'keys']",pass
+I07-N,3,启用声部,guitar,"['drums', 'guitar', 'keyboard', 'keys']",pass
+I07-N,3,启用声部,drums,"['drums', 'guitar', 'keyboard', 'keys']",pass
+I07-P,1,启用声部,keys,"['drums', 'guitar', 'keys', 'piano']",pass
+I07-P,1,启用声部,guitar,"['drums', 'guitar', 'keys', 'piano']",pass
+I07-P,1,启用声部,drums,"['drums', 'guitar', 'keys', 'piano']",pass
+I07-P,2,启用声部,keys,"['guitar', 'keys', 'piano']",pass
+I07-P,2,启用声部,guitar,"['guitar', 'keys', 'piano']",pass
+I07-P,2,退出声部,drums,"['guitar', 'keys', 'piano']",pass
+I07-P,3,启用声部,keys,"['drums', 'guitar', 'keys', 'piano']",pass
+I07-P,3,启用声部,guitar,"['drums', 'guitar', 'keys', 'piano']",pass
+I07-P,3,启用声部,drums,"['drums', 'guitar', 'keys', 'piano']",pass
+I08-N,1,启用声部,keys,"['keys', 'piano', 'strings', 'violin']",pass
+I08-N,1,启用声部,violin,"['keys', 'piano', 'strings', 'violin']",pass
+I08-N,2,启用声部,keys,"['flute', 'keys', 'piano', 'strings', 'violin']",pass
+I08-N,2,启用声部,violin,"['flute', 'keys', 'piano', 'strings', 'violin']",pass
+I08-N,2,启用声部,flute,"['flute', 'keys', 'piano', 'strings', 'violin']",pass
+I08-N,3,启用声部,keys,"['flute', 'keys', 'piano', 'strings', 'violin']",pass
+I08-N,3,启用声部,violin,"['flute', 'keys', 'piano', 'strings', 'violin']",pass
+I08-N,3,启用声部,flute,"['flute', 'keys', 'piano', 'strings', 'violin']",pass
+I08-P,1,启用声部,keys,"['keys', 'piano', 'strings', 'violin']",pass
+I08-P,1,启用声部,violin,"['keys', 'piano', 'strings', 'violin']",pass
+I08-P,2,启用声部,keys,"['flute', 'keys', 'piano', 'strings', 'violin']",pass
+I08-P,2,启用声部,violin,"['flute', 'keys', 'piano', 'strings', 'violin']",pass
+I08-P,2,启用声部,flute,"['flute', 'keys', 'piano', 'strings', 'violin']",pass
+I08-P,3,启用声部,keys,"['flute', 'keys', 'piano', 'strings', 'violin']",pass
+I08-P,3,启用声部,violin,"['flute', 'keys', 'piano', 'strings', 'violin']",pass
+I08-P,3,启用声部,flute,"['flute', 'keys', 'piano', 'strings', 'violin']",pass
+I09-N,1,启用声部,guitar,['guitar'],pass
+I09-N,1,退出声部,bass,['guitar'],pass
+I09-N,1,退出声部,drums,['guitar'],pass
+I09-N,2,启用声部,guitar,"['bass', 'guitar']",pass
+I09-N,2,启用声部,bass,"['bass', 'guitar']",pass
+I09-N,2,退出声部,drums,"['bass', 'guitar']",pass
+I09-N,3,退出声部,guitar,['bass'],pass
+I09-N,3,启用声部,bass,['bass'],pass
+I09-N,3,退出声部,drums,['bass'],pass
+I09-P,1,启用声部,guitar,['guitar'],pass
+I09-P,1,退出声部,bass,['guitar'],pass
+I09-P,1,退出声部,drums,['guitar'],pass
+I09-P,2,启用声部,guitar,"['bass', 'guitar']",pass
+I09-P,2,启用声部,bass,"['bass', 'guitar']",pass
+I09-P,2,退出声部,drums,"['bass', 'guitar']",pass
+I09-P,3,退出声部,guitar,['bass'],pass
+I09-P,3,启用声部,bass,['bass'],pass
+I09-P,3,退出声部,drums,['bass'],pass
+I10-N,1,启用声部,keys,"['guitar', 'keys', 'piano']",pass
+I10-N,1,启用声部,guitar,"['guitar', 'keys', 'piano']",pass
+I10-N,2,启用声部,keys,"['guitar', 'keys', 'piano']",pass
+I10-N,2,启用声部,guitar,"['guitar', 'keys', 'piano']",pass
+I10-N,3,启用声部,keys,"['guitar', 'keys', 'piano']",pass
+I10-N,3,启用声部,guitar,"['guitar', 'keys', 'piano']",pass
+I10-P,1,启用声部,keys,"['guitar', 'keys', 'piano']",pass
+I10-P,1,启用声部,guitar,"['guitar', 'keys', 'piano']",pass
+I10-P,2,启用声部,keys,"['guitar', 'keys', 'piano']",pass
+I10-P,2,启用声部,guitar,"['guitar', 'keys', 'piano']",pass
+I10-P,3,启用声部,keys,"['guitar', 'keys', 'piano']",pass
+I10-P,3,启用声部,guitar,"['guitar', 'keys', 'piano']",pass
+R01-N,2,BPM 相对变化,上升,"[112, 122]",pass
+R01-N,3,BPM,112,112,pass
+R01-P,2,BPM 相对变化,上升,"[138, 150]",pass
+R01-P,3,BPM,138,138,pass
+R02-N,1,BPM,90,90,pass
+R02-N,2,BPM,108,108,pass
+R02-N,3,BPM,100,100,pass
+R02-P,1,BPM,90,90.0,pass
+R02-P,2,BPM,108,108.0,pass
+R02-P,3,BPM,100,100,pass
+R03-N,1,每小节脉冲数,3,4,fail
+R03-N,2,每小节脉冲数,3,4,fail
+R03-N,3,每小节脉冲数,3,4,fail
+R04-N,1,每小节脉冲数,4,4,pass
+R04-N,2,每小节脉冲数,4,4,pass
+R04-N,2,BPM,92,92,pass
+R04-N,3,每小节脉冲数,4,4,pass
+R04-P,1,每小节脉冲数,4,4,pass
+R04-P,2,每小节脉冲数,4,4,pass
+R04-P,2,BPM,92,92,pass
+R04-P,3,每小节脉冲数,4,4,pass
+R05-N,1,每小节脉冲数,2,4,fail
+R05-N,2,每小节脉冲数,2,4,fail
+R05-N,3,每小节脉冲数,2,4,fail
+R05-P,1,每小节脉冲数,2,2,pass
+R05-P,2,每小节脉冲数,2,2,pass
+R05-P,3,每小节脉冲数,2,2,pass
+R06-N,1,每小节脉冲数,4,4,pass
+R06-N,1,启用声部,drums,"['bass', 'drums', 'keyboard', 'keys']",pass
+R06-N,1,启用声部,bass,"['bass', 'drums', 'keyboard', 'keys']",pass
+R06-N,2,每小节脉冲数,4,4,pass
+R06-N,2,启用声部,drums,"['bass', 'drums', 'keyboard', 'keys']",pass
+R06-N,2,启用声部,bass,"['bass', 'drums', 'keyboard', 'keys']",pass
+R06-N,3,每小节脉冲数,4,4,pass
+R06-N,3,启用声部,drums,"['bass', 'drums', 'keyboard', 'keys']",pass
+R06-N,3,启用声部,bass,"['bass', 'drums', 'keyboard', 'keys']",pass
+R07-N,1,启用声部,keys,"['bass', 'drums', 'guitar']",fail
+R07-N,2,启用声部,keys,"['bass', 'drums', 'guitar']",fail
+R07-N,2,BPM,96,96,pass
+R07-N,3,启用声部,keys,"['bass', 'drums', 'guitar']",fail
+R07-N,3,BPM,96,96,pass
+R07-P,1,启用声部,keys,"['bass', 'drums', 'keyboard', 'keys']",pass
+R07-P,2,启用声部,keys,"['bass', 'drums', 'keyboard', 'keys']",pass
+R07-P,2,BPM,100,100,pass
+R07-P,3,启用声部,keys,"['bass', 'drums', 'keyboard', 'keys']",pass
+R07-P,3,BPM,100,100,pass
+R08-N,1,启用声部,guitar,"['bass', 'drums', 'guitar', 'keyboard', 'keys']",pass
+R08-N,2,启用声部,guitar,"['bass', 'drums', 'guitar', 'keyboard', 'keys']",pass
+R08-N,3,启用声部,guitar,"['bass', 'drums', 'guitar', 'keyboard', 'keys']",pass
+R08-P,1,启用声部,guitar,"['bass', 'drums', 'guitar', 'keyboard', 'keys']",pass
+R08-P,2,启用声部,guitar,"['bass', 'drums', 'guitar', 'keyboard', 'keys']",pass
+R08-P,3,启用声部,guitar,"['bass', 'drums', 'guitar', 'keyboard', 'keys']",pass
+R09-N,2,BPM 相对变化,下降,"[92, 92]",fail
+R09-N,3,BPM,92,92,pass
+R09-P,2,BPM 相对变化,下降,"[72, 60]",pass
+R09-P,3,BPM,60,60,pass
+R10-N,1,九八拍候选脉冲组织,3 或 9,4,fail
+R10-N,2,九八拍候选脉冲组织,3 或 9,4,fail
+R10-N,3,九八拍候选脉冲组织,3 或 9,4,fail
+R10-P,1,九八拍候选脉冲组织,3 或 9,4,fail
+R10-P,2,九八拍候选脉冲组织,3 或 9,4,fail
+R10-P,3,九八拍候选脉冲组织,3 或 9,4,fail
+X01-N,1,BPM,96,96,pass
+X01-N,1,启用声部,keys,"['keys', 'piano']",pass
+X01-N,1,退出声部,bass,"['keys', 'piano']",pass
+X01-N,2,BPM,108,108,pass
+X01-N,2,启用声部,keys,"['bass', 'keys', 'piano']",pass
+X01-N,2,启用声部,bass,"['bass', 'keys', 'piano']",pass
+X01-N,3,BPM,108,108,pass
+X01-N,3,启用声部,keys,"['keys', 'piano']",pass
+X01-N,3,退出声部,bass,"['keys', 'piano']",pass
+X01-P,1,BPM,96,96.0,pass
+X01-P,1,启用声部,keys,"['keyboard', 'keys']",pass
+X01-P,1,退出声部,bass,"['keyboard', 'keys']",pass
+X01-P,2,BPM,108,108,pass
+X01-P,2,启用声部,keys,"['bass', 'keyboard', 'keys']",pass
+X01-P,2,启用声部,bass,"['bass', 'keyboard', 'keys']",pass
+X01-P,3,BPM,108,108,pass
+X01-P,3,启用声部,keys,"['keyboard', 'keys']",pass
+X01-P,3,退出声部,bass,"['keyboard', 'keys']",pass
+X02-N,1,每小节脉冲数,3,4,fail
+X02-N,1,启用声部,keys,"['keys', 'piano']",pass
+X02-N,1,退出声部,strings,"['keys', 'piano']",pass
+X02-N,2,每小节脉冲数,3,4,fail
+X02-N,2,启用声部,keys,"['keys', 'piano', 'strings']",pass
+X02-N,2,启用声部,strings,"['keys', 'piano', 'strings']",pass
+X02-N,3,每小节脉冲数,3,4,fail
+X02-N,3,启用声部,keys,"['keys', 'piano']",pass
+X02-N,3,退出声部,strings,"['keys', 'piano']",pass
+X02-P,1,每小节脉冲数,3,3,pass
+X02-P,1,启用声部,keys,"['keys', 'piano']",pass
+X02-P,1,退出声部,strings,"['keys', 'piano']",pass
+X02-P,2,每小节脉冲数,3,3,pass
+X02-P,2,启用声部,keys,"['keys', 'piano', 'strings']",pass
+X02-P,2,启用声部,strings,"['keys', 'piano', 'strings']",pass
+X02-P,3,每小节脉冲数,3,3,pass
+X02-P,3,启用声部,keys,"['keys', 'piano']",pass
+X02-P,3,退出声部,strings,"['keys', 'piano']",pass
+X03-N,1,启用声部,drums,"['bass', 'drums']",pass
+X03-N,1,启用声部,bass,"['bass', 'drums']",pass
+X03-N,2,启用声部,drums,"['bass', 'drums']",pass
+X03-N,2,启用声部,bass,"['bass', 'drums']",pass
+X03-N,2,声部电平 bass,降低,"[0.5, 0.5]",fail
+X03-N,3,启用声部,drums,"['bass', 'drums']",pass
+X03-N,3,启用声部,bass,"['bass', 'drums']",pass
+X03-N,3,声部电平 bass,持平,"[0.5, 0.6]",fail
+X03-P,1,启用声部,drums,"['bass', 'drums']",pass
+X03-P,1,启用声部,bass,"['bass', 'drums']",pass
+X03-P,2,启用声部,drums,"['bass', 'drums']",pass
+X03-P,2,启用声部,bass,"['bass', 'drums']",pass
+X03-P,2,声部电平 bass,降低,"[0.5, 0.3]",pass
+X03-P,3,启用声部,drums,"['bass', 'drums']",pass
+X03-P,3,启用声部,bass,"['bass', 'drums']",pass
+X03-P,3,声部电平 bass,持平,"[0.5, 0.5]",pass
+X04-N,1,启用声部,flute,"['bass', 'drums', 'flute', 'keyboard', 'keys']",pass
+X04-N,2,启用声部,keys,"['bass', 'drums', 'flute', 'keyboard', 'keys']",pass
+X04-N,3,启用声部,keys,"['bass', 'drums', 'flute', 'keyboard', 'keys']",pass
+X04-P,1,启用声部,flute,['flute'],pass
+X04-P,1,调式,major,C major,pass
+X04-P,2,启用声部,keys,"['keys', 'piano']",pass
+X04-P,2,调式,minor,C minor,pass
+X04-P,3,启用声部,keys,"['keys', 'piano']",pass
+X04-P,3,调式,major,C minor,fail
+X05-N,1,每小节脉冲数,4,4,pass
+X05-N,1,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass
+X05-N,2,每小节脉冲数,4,4,pass
+X05-N,2,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass
+X05-N,2,BPM 相对变化,下降,"[120, 84]",pass
+X05-N,3,每小节脉冲数,4,4,pass
+X05-N,3,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass
+X05-N,3,BPM,84,84,pass
+X06-N,1,启用声部,keys,"['keys', 'piano', 'strings']",pass
+X06-N,2,启用声部,keys,"['keys', 'piano', 'strings']",pass
+X06-N,2,启用声部,bass,"['keys', 'piano', 'strings']",fail
+X06-N,3,启用声部,keys,"['keys', 'piano', 'strings']",pass
+X06-N,3,启用声部,bass,"['keys', 'piano', 'strings']",fail
+X06-P,1,启用声部,keys,"['keys', 'piano']",pass
+X06-P,2,启用声部,keys,"['bass', 'keys', 'piano']",pass
+X06-P,2,启用声部,bass,"['bass', 'keys', 'piano']",pass
+X06-P,3,启用声部,keys,"['bass', 'keys', 'piano']",pass
+X06-P,3,启用声部,bass,"['bass', 'keys', 'piano']",pass
+X07-N,1,启用声部,drums,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-N,1,启用声部,keys,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-N,1,启用声部,guitar,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-N,1,每小节脉冲数,4,4,pass
+X07-N,2,启用声部,drums,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-N,2,启用声部,keys,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-N,2,启用声部,guitar,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-N,2,每小节脉冲数,4,4,pass
+X07-N,2,声部电平 guitar,降低,"[0.5, 0.3]",pass
+X07-N,3,启用声部,drums,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-N,3,启用声部,keys,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-N,3,启用声部,guitar,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-N,3,每小节脉冲数,4,4,pass
+X07-N,3,声部电平 guitar,持平,"[0.5, 0.5]",pass
+X07-P,1,启用声部,drums,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-P,1,启用声部,keys,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-P,1,启用声部,guitar,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-P,1,每小节脉冲数,4,4,pass
+X07-P,2,启用声部,drums,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-P,2,启用声部,keys,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-P,2,启用声部,guitar,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-P,2,每小节脉冲数,4,4,pass
+X07-P,2,声部电平 guitar,降低,"[0.5, 0.3]",pass
+X07-P,3,启用声部,drums,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-P,3,启用声部,keys,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-P,3,启用声部,guitar,"['drums', 'guitar', 'keys', 'piano']",pass
+X07-P,3,每小节脉冲数,4,4,pass
+X07-P,3,声部电平 guitar,持平,"[0.5, 0.5]",pass
+X08-N,1,每小节脉冲数,4,4,pass
+X08-N,1,启用声部,keys,"['bass', 'drums', 'keyboard', 'keys']",pass
+X08-N,1,启用声部,bass,"['bass', 'drums', 'keyboard', 'keys']",pass
+X08-N,2,每小节脉冲数,4,4,pass
+X08-N,2,启用声部,keys,"['bass', 'drums', 'keyboard', 'keys']",pass
+X08-N,2,启用声部,bass,"['bass', 'drums', 'keyboard', 'keys']",pass
+X08-N,2,启用声部,drums,"['bass', 'drums', 'keyboard', 'keys']",pass
+X08-N,3,每小节脉冲数,4,4,pass
+X08-N,3,启用声部,keys,"['bass', 'drums', 'keyboard', 'keys']",pass
+X08-N,3,启用声部,bass,"['bass', 'drums', 'keyboard', 'keys']",pass
+X08-N,3,启用声部,drums,"['bass', 'drums', 'keyboard', 'keys']",pass
+X08-P,1,每小节脉冲数,4,4,pass
+X08-P,1,启用声部,keys,"['bass', 'keys', 'piano']",pass
+X08-P,1,启用声部,bass,"['bass', 'keys', 'piano']",pass
+X08-P,2,每小节脉冲数,4,4,pass
+X08-P,2,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass
+X08-P,2,启用声部,bass,"['bass', 'drums', 'keys', 'piano']",pass
+X08-P,2,启用声部,drums,"['bass', 'drums', 'keys', 'piano']",pass
+X08-P,3,每小节脉冲数,4,4,pass
+X08-P,3,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass
+X08-P,3,启用声部,bass,"['bass', 'drums', 'keys', 'piano']",pass
+X08-P,3,启用声部,drums,"['bass', 'drums', 'keys', 'piano']",pass
+X09-N,1,启用声部,keys,"['guitar', 'keyboard', 'keys']",pass
+X09-N,1,启用声部,guitar,"['guitar', 'keyboard', 'keys']",pass
+X09-N,2,启用声部,keys,"['guitar', 'keyboard', 'keys']",pass
+X09-N,2,启用声部,guitar,"['guitar', 'keyboard', 'keys']",pass
+X09-N,2,声部电平 keys,降低,"[0.5, 0.3]",pass
+X09-N,3,启用声部,keys,"['guitar', 'keyboard', 'keys']",pass
+X09-N,3,启用声部,guitar,"['guitar', 'keyboard', 'keys']",pass
+X09-N,3,声部电平 keys,持平,"[0.5, 0.5]",pass
+X09-P,1,启用声部,keys,"['guitar', 'keyboard', 'keys']",pass
+X09-P,1,启用声部,guitar,"['guitar', 'keyboard', 'keys']",pass
+X09-P,2,启用声部,keys,"['guitar', 'keyboard', 'keys']",pass
+X09-P,2,启用声部,guitar,"['guitar', 'keyboard', 'keys']",pass
+X09-P,2,声部电平 keys,降低,"[0.5, 0.3]",pass
+X09-P,3,启用声部,keys,"['guitar', 'keyboard', 'keys']",pass
+X09-P,3,启用声部,guitar,"['guitar', 'keyboard', 'keys']",pass
+X09-P,3,声部电平 keys,持平,"[0.5, 0.5]",pass
+X10-N,1,BPM,100,100,pass
+X10-N,1,启用声部,bass,"['bass', 'drums']",pass
+X10-N,1,启用声部,drums,"['bass', 'drums']",pass
+X10-N,2,BPM,112,112,pass
+X10-N,2,启用声部,bass,"['bass', 'drums', 'keys', 'piano']",pass
+X10-N,2,启用声部,drums,"['bass', 'drums', 'keys', 'piano']",pass
+X10-N,2,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass
+X10-N,3,BPM,100,100,pass
+X10-N,3,启用声部,bass,"['bass', 'drums', 'keys', 'piano']",pass
+X10-N,3,启用声部,drums,"['bass', 'drums', 'keys', 'piano']",pass
+X10-N,3,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass
+X10-P,1,BPM,100,100.0,pass
+X10-P,1,启用声部,bass,"['bass', 'drums']",pass
+X10-P,1,启用声部,drums,"['bass', 'drums']",pass
+X10-P,2,BPM,112,112,pass
+X10-P,2,启用声部,bass,"['bass', 'drums', 'keys', 'piano']",pass
+X10-P,2,启用声部,drums,"['bass', 'drums', 'keys', 'piano']",pass
+X10-P,2,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass
+X10-P,3,BPM,100,100,pass
+X10-P,3,启用声部,bass,"['bass', 'drums', 'keys', 'piano']",pass
+X10-P,3,启用声部,drums,"['bass', 'drums', 'keys', 'piano']",pass
+X10-P,3,启用声部,keys,"['bass', 'drums', 'keys', 'piano']",pass

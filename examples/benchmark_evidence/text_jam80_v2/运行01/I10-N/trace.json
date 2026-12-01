@@ -1,0 +1,5028 @@
+{
+ "session": "5b74494f502946a583431e491060c902",
+ "steps": [
+  {
+   "turn": 1,
+   "text": "来一段钢琴唱曲子、吉他在后面扫着陪的音乐。",
+   "request": {
+    "opening": {
+     "target": "band",
+     "text": "来一段钢琴唱曲子、吉他在后面扫着陪的音乐。",
+     "rhythm_timing": "feel"
+    },
+    "opening_mode": "warm",
+    "bpm": null,
+    "tempo_hint": null,
+    "meter": "4/4",
+    "agent": "llm",
+    "arranger": "llm_all",
+    "llm_backend": "deepseek",
+    "renderer": "mrt2_stream",
+    "stream_lookahead": true
+   },
+   "http": 200,
+   "reply": {
+    "session": "5b74494f502946a583431e491060c902",
+    "sample_rate": 22050,
+    "current_bar": null,
+    "bpm": 92,
+    "playing": true,
+    "feedback": null,
+    "meter": "4/4",
+    "key": "C major",
+    "chord": null,
+    "progression": [
+     "C",
+     "F",
+     "G",
+     "Am"
+    ],
+    "progression_index": null,
+    "last_applied": null,
+    "renderer": "mrt2_stream",
+    "preview_id": null,
+    "timbres": null,
+    "auto_preview_id": null,
+    "preview_status": null,
+    "opening_preview": null,
+    "layers": [
+     {
+      "name": "gm_0",
+      "active": true,
+      "density": 1.0,
+      "label": "Piano 1"
+     },
+     {
+      "name": "gm_24",
+      "active": true,
+      "density": 1.0,
+      "label": "Nylon Guitar"
+     }
+    ],
+    "next": {
+     "bar": 0,
+     "start": 0,
+     "end": 57522,
+     "bpm": 92,
+     "pcm_frames": 125218,
+     "following": {
+      "bar": 1,
+      "start": 57522,
+      "end": 115043,
+      "bpm": 92,
+      "pcm_frames": 125216
+     }
+    },
+    "llm_backend": "deepseek",
+    "llm_model": "deepseek-flash",
+    "opening": {
+     "mode": "warm",
+     "instruments": [
+      {
+       "name": "gm_0",
+       "label": "Piano 1"
+      },
+      {
+       "name": "gm_24",
+       "label": "Nylon Guitar"
+      }
+     ],
+     "model": "deepseek-flash",
+     "reason": "以Piano 1、Nylon Guitar开场，92 BPM，C major。和弦依次为C、F、G、Am。",
+     "key": "C major",
+     "settings": {
+      "tempo_bpm": 92,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "progression": [
+      "C",
+      "F",
+      "G",
+      "Am"
+     ]
+    }
+   },
+   "observed_score_bars": {
+    "0": {
+     "bar_index": 0,
+     "start_sample": 0,
+     "end_sample": 57522,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 60,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 67,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "1": {
+     "bar_index": 1,
+     "start_sample": 57522,
+     "end_sample": 115043,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125216,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 65,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 65,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 69,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 77,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 77,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "2": {
+     "bar_index": 2,
+     "start_sample": 115043,
+     "end_sample": 172565,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 71,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 71,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 74,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 79,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 79,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 74,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "3": {
+     "bar_index": 3,
+     "start_sample": 172565,
+     "end_sample": 230087,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "audio": [
+    "bar_000.ogg",
+    "bar_001.ogg",
+    "bar_002.ogg",
+    "bar_003.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "5b74494f502946a583431e491060c902",
+     "state_version": 1,
+     "transport": {
+      "bar": 3,
+      "beat": 0.34859705851674144,
+      "next_bar": 4,
+      "beats_per_bar": 4,
+      "tempo_bpm": 92,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "maj"
+        },
+        {
+         "offset": 5,
+         "quality": "maj"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        },
+        {
+         "offset": 9,
+         "quality": "min"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 3
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_0",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_24",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "piano-led song, acoustic guitar strumming accompaniment"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "来一段钢琴唱曲子、吉他在后面扫着陪的音乐。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 92,
+    "key": "C major",
+    "chord": "Am",
+    "progression": [
+     "C",
+     "F",
+     "G",
+     "Am"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 3,
+     "start_sample": 172565,
+     "end_sample": 230087,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 4,
+     "start_sample": 230087,
+     "end_sample": 287609,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 60,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 67,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "turns": [],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 177578,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 68.56,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 98.549,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 53,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1178.858,
+       "frame_p95_ms": 18.964
+      },
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.053,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.066,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1048.668,
+       "frame_p95_ms": 16.443
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.311,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 51.919,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1176.974,
+       "frame_p95_ms": 24.998
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.23,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.551,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1138.392,
+       "frame_p95_ms": 20.023
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.268,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.67,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 53,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1180.55,
+       "frame_p95_ms": 24.924
+      }
+     ],
+     "generated_frames": 327,
+     "frames_over_40ms": 3,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 1,
+     "plan_count": 0,
+     "turn_count": 1
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2545,
+      "completion_tokens": 252,
+      "total_tokens": 2797
+     },
+     "reply": "{\"tempo_bpm\":92,\"rhythm_steps\":[],\"tonic\":0,\"mode\":\"major\",\"chords\":[{\"offset\":0,\"quality\":\"maj\"},{\"offset\":5,\"quality\":\"maj\"},{\"offset\":7,\"quality\":\"maj\"},{\"offset\":9,\"quality\":\"min\"}],\"instruments\":[\"gm_0\",\"gm_24\"],\"reason\":\"用户要求“钢琴唱曲子、吉他在后面扫着陪”，因此只选用钢琴（gm_0）作为主奏、尼龙弦木吉他（gm_24）作伴奏扫弦，不加入鼓、贝斯或其他乐器。未指定速度，取中速偏慢的92 BPM，适合抒情钢琴曲。拍号4/4但未要求节奏型，故rhythm_steps留空。未指定调性，为使钢琴有伴奏功能选定C大调（tonic=0，mode=major）。未提供哼唱，故不使用lead。和弦采用流行抒情常见的C–F–G–Am进行（offset 0、5、7、9，分别maj、maj、maj、min），吉他扫弦可依此和声铺底。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "gm_0",
+       "label": "Piano 1"
+      },
+      {
+       "name": "gm_24",
+       "label": "Nylon Guitar"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 92,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以Piano 1、Nylon Guitar开场，92 BPM，C major。和弦依次为C、F、G、Am。",
+     "model_reason": "用户要求“钢琴唱曲子、吉他在后面扫着陪”，因此只选用钢琴（gm_0）作为主奏、尼龙弦木吉他（gm_24）作伴奏扫弦，不加入鼓、贝斯或其他乐器。未指定速度，取中速偏慢的92 BPM，适合抒情钢琴曲。拍号4/4但未要求节奏型，故rhythm_steps留空。未指定调性，为使钢琴有伴奏功能选定C大调（tonic=0，mode=major）。未提供哼唱，故不使用lead。和弦采用流行抒情常见的C–F–G–Am进行（offset 0、5、7、9，分别maj、maj、maj、min），吉他扫弦可依此和声铺底。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_8324f8de2b3e4f23a55b191fa7129817",
+       "event_type": "speech",
+       "payload": {
+        "text": "来一段钢琴唱曲子、吉他在后面扫着陪的音乐。"
+       },
+       "provenance": {
+        "original_text": "来一段钢琴唱曲子、吉他在后面扫着陪的音乐。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "让他俩换个活儿，谁都别走。",
+   "request": {
+    "session": "5b74494f502946a583431e491060c902",
+    "input": {
+     "target": "band",
+     "text": "让他俩换个活儿，谁都别走。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_4bf016a23c3647859cbc590fe9489d8c",
+     "text": "让他俩换个活儿，谁都别走。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "3": {
+     "bar_index": 3,
+     "start_sample": 172565,
+     "end_sample": 230087,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "4": {
+     "bar_index": 4,
+     "start_sample": 230087,
+     "end_sample": 287609,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 60,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 67,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "5": {
+     "bar_index": 5,
+     "start_sample": 287609,
+     "end_sample": 345130,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125215,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 65,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 65,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 69,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 77,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 77,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "6": {
+     "bar_index": 6,
+     "start_sample": 345130,
+     "end_sample": 402652,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 71,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 71,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 74,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 79,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 79,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 74,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "7": {
+     "bar_index": 7,
+     "start_sample": 402652,
+     "end_sample": 460174,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "8": {
+     "bar_index": 8,
+     "start_sample": 460174,
+     "end_sample": 517696,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 60,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 67,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    }
+   },
+   "status": "heard_existing_after_hold",
+   "sample_bars": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "audio": [
+    "bar_005.ogg",
+    "bar_006.ogg",
+    "bar_007.ogg",
+    "bar_008.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "5b74494f502946a583431e491060c902",
+     "state_version": 2,
+     "transport": {
+      "bar": 8,
+      "beat": 0.39358854003685545,
+      "next_bar": 9,
+      "beats_per_bar": 4,
+      "tempo_bpm": 92,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "maj"
+        },
+        {
+         "offset": 5,
+         "quality": "maj"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        },
+        {
+         "offset": 9,
+         "quality": "min"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 8
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_0",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_24",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "piano-led song, acoustic guitar strumming accompaniment"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "让他俩换个活儿，谁都别走。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 92,
+    "key": "C major",
+    "chord": "C",
+    "progression": [
+     "C",
+     "F",
+     "G",
+     "Am"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 8,
+     "start_sample": 460174,
+     "end_sample": 517696,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 60,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 67,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 9,
+     "start_sample": 517696,
+     "end_sample": 575217,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125216,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 65,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 65,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 69,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 77,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 77,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_4bf016a23c3647859cbc590fe9489d8c",
+       "event_type": "speech",
+       "payload": {
+        "text": "让他俩换个活儿，谁都别走。"
+       },
+       "provenance": {
+        "original_text": "让他俩换个活儿，谁都别走。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_4bf016a23c3647859cbc590fe9489d8c",
+       "text": "让他俩换个活儿，谁都别走。",
+       "source": "text",
+       "status": "held",
+       "message": "这次织体调整没有作用到正在演奏的声部，当前演奏保持不变。"
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "SET_TEXTURE",
+         "parameters": {
+          "bass": "default",
+          "drums": "default",
+          "keys": "arpeggio",
+          "scale": "default"
+         },
+         "scope": "band",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_972276a561a149f0860ee4ae7b24db28",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "playing",
+        "layer:drums",
+        "layer:bass",
+        "layer:keys",
+        "layer:lead"
+       ],
+       "reason": "“让他俩换个活儿，谁都别走”指钢琴和吉他都留在乐队里，但换分工：钢琴改成琶音式弹奏把伴奏铺开，吉他继续保持原样在后面陪伴，鼓、贝斯和人数都不变。",
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "strategy": "FOLLOW",
+       "transport": {},
+       "trigger_event_ids": [
+        "evt_4bf016a23c3647859cbc590fe9489d8c"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_972276a561a149f0860ee4ae7b24db28",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 36868,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9795,
+          "completion_tokens": 171,
+          "total_tokens": 9966
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"playing\",\"layer:drums\",\"layer:bass\",\"layer:keys\",\"layer:lead\"],\"actions\":[{\"action\":\"SET_TEXTURE\",\"scope\":\"band\",\"strength\":0.5,\"parameters\":{\"scale\":\"default\",\"drums\":\"default\",\"bass\":\"default\",\"keys\":\"arpeggio\"}}],\"transport\":{\"playing\":null,\"tempo_bpm\":null},\"reason\":\"“让他俩换个活儿，谁都别走”指钢琴和吉他都留在乐队里，但换分工：钢琴改成琶音式弹奏把伴奏铺开，吉他继续保持原样在后面陪伴，鼓、贝斯和人数都不变。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 9170,
+       "schema_chars": 9069,
+       "request_chars": 36868,
+       "elapsed_ms": 1585.86,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 5,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_972276a561a149f0860ee4ae7b24db28",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "playing",
+        "layer:drums",
+        "layer:bass",
+        "layer:keys",
+        "layer:lead"
+       ],
+       "reason": "“让他俩换个活儿，谁都别走”指钢琴和吉他都留在乐队里，但换分工：钢琴改成琶音式弹奏把伴奏铺开，吉他继续保持原样在后面陪伴，鼓、贝斯和人数都不变。",
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "strategy": "FOLLOW",
+       "transport": {},
+       "trigger_event_ids": [
+        "evt_4bf016a23c3647859cbc590fe9489d8c"
+       ],
+       "unresolved": [
+        "这次织体调整没有作用到正在演奏的声部，当前演奏保持不变。"
+       ],
+       "valid_for_bars": 4
+      },
+      "elapsed_ms": 1591.35,
+      "plan_status": "held",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 0.34859705851674144,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 92,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_24",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "piano-led song, acoustic guitar strumming accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "让他俩换个活儿，谁都别走。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 465834,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 68.56,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 98.549,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 53,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1178.858,
+       "frame_p95_ms": 18.964
+      },
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.053,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.066,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1048.668,
+       "frame_p95_ms": 16.443
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.311,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 51.919,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1176.974,
+       "frame_p95_ms": 24.998
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.23,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.551,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1138.392,
+       "frame_p95_ms": 20.023
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.268,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.67,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 53,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1180.55,
+       "frame_p95_ms": 24.924
+      },
+      {
+       "bar": 5,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.262,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.704,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1149.924,
+       "frame_p95_ms": 20.561
+      },
+      {
+       "bar": 6,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.256,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.038,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1128.154,
+       "frame_p95_ms": 20.073
+      },
+      {
+       "bar": 7,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.233,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 53.723,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1183.534,
+       "frame_p95_ms": 25.69
+      },
+      {
+       "bar": 8,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.264,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 58.202,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 53,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1138.634,
+       "frame_p95_ms": 20.169
+      },
+      {
+       "bar": 9,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.271,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 36.635,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 53,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1116.613,
+       "frame_p95_ms": 19.486
+      }
+     ],
+     "generated_frames": 653,
+     "frames_over_40ms": 7,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 2,
+     "plan_count": 1,
+     "turn_count": 2
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2545,
+      "completion_tokens": 252,
+      "total_tokens": 2797
+     },
+     "reply": "{\"tempo_bpm\":92,\"rhythm_steps\":[],\"tonic\":0,\"mode\":\"major\",\"chords\":[{\"offset\":0,\"quality\":\"maj\"},{\"offset\":5,\"quality\":\"maj\"},{\"offset\":7,\"quality\":\"maj\"},{\"offset\":9,\"quality\":\"min\"}],\"instruments\":[\"gm_0\",\"gm_24\"],\"reason\":\"用户要求“钢琴唱曲子、吉他在后面扫着陪”，因此只选用钢琴（gm_0）作为主奏、尼龙弦木吉他（gm_24）作伴奏扫弦，不加入鼓、贝斯或其他乐器。未指定速度，取中速偏慢的92 BPM，适合抒情钢琴曲。拍号4/4但未要求节奏型，故rhythm_steps留空。未指定调性，为使钢琴有伴奏功能选定C大调（tonic=0，mode=major）。未提供哼唱，故不使用lead。和弦采用流行抒情常见的C–F–G–Am进行（offset 0、5、7、9，分别maj、maj、maj、min），吉他扫弦可依此和声铺底。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "gm_0",
+       "label": "Piano 1"
+      },
+      {
+       "name": "gm_24",
+       "label": "Nylon Guitar"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 92,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以Piano 1、Nylon Guitar开场，92 BPM，C major。和弦依次为C、F、G、Am。",
+     "model_reason": "用户要求“钢琴唱曲子、吉他在后面扫着陪”，因此只选用钢琴（gm_0）作为主奏、尼龙弦木吉他（gm_24）作伴奏扫弦，不加入鼓、贝斯或其他乐器。未指定速度，取中速偏慢的92 BPM，适合抒情钢琴曲。拍号4/4但未要求节奏型，故rhythm_steps留空。未指定调性，为使钢琴有伴奏功能选定C大调（tonic=0，mode=major）。未提供哼唱，故不使用lead。和弦采用流行抒情常见的C–F–G–Am进行（offset 0、5、7、9，分别maj、maj、maj、min），吉他扫弦可依此和声铺底。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_8324f8de2b3e4f23a55b191fa7129817",
+       "event_type": "speech",
+       "payload": {
+        "text": "来一段钢琴唱曲子、吉他在后面扫着陪的音乐。"
+       },
+       "provenance": {
+        "original_text": "来一段钢琴唱曲子、吉他在后面扫着陪的音乐。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "现在换回开头的分工。",
+   "request": {
+    "session": "5b74494f502946a583431e491060c902",
+    "input": {
+     "target": "band",
+     "text": "现在换回开头的分工。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_25be5f5e44074568aa7d2e14416b8f00",
+     "text": "现在换回开头的分工。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "8": {
+     "bar_index": 8,
+     "start_sample": 460174,
+     "end_sample": 517696,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 60,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 67,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "9": {
+     "bar_index": 9,
+     "start_sample": 517696,
+     "end_sample": 575217,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125216,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 65,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 65,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 69,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 77,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 77,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "10": {
+     "bar_index": 10,
+     "start_sample": 575217,
+     "end_sample": 632739,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 71,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 71,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 74,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 79,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 79,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 74,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "11": {
+     "bar_index": 11,
+     "start_sample": 632739,
+     "end_sample": 690261,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "PRESERVE",
+        "parameters": {},
+        "scope": "band",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 11,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_09d7586934544ba29a4f20501c53b5ae",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "playing"
+      ],
+      "reason": "“换回开头的分工”指恢复到最初的分工：Piano 1 负责主歌，Nylon Guitar 在后面扫弦陪衬。上一轮想换分工的那个方案当时没有执行，仍处于待定状态，所以现在直接回到最初的分工。钢琴和吉他都保留，鼓、贝斯和主旋律声部继续保持静音。",
+      "schema_version": "1.0.0",
+      "session_id": "5b74494f502946a583431e491060c902",
+      "strategy": "FOLLOW",
+      "style": "piano-led song, acoustic guitar strumming accompaniment",
+      "transport": {},
+      "trigger_event_ids": [
+       "evt_25be5f5e44074568aa7d2e14416b8f00"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "12": {
+     "bar_index": 12,
+     "start_sample": 690261,
+     "end_sample": 747783,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "PRESERVE",
+        "parameters": {},
+        "scope": "band",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 11,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_09d7586934544ba29a4f20501c53b5ae",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "playing"
+      ],
+      "reason": "“换回开头的分工”指恢复到最初的分工：Piano 1 负责主歌，Nylon Guitar 在后面扫弦陪衬。上一轮想换分工的那个方案当时没有执行，仍处于待定状态，所以现在直接回到最初的分工。钢琴和吉他都保留，鼓、贝斯和主旋律声部继续保持静音。",
+      "schema_version": "1.0.0",
+      "session_id": "5b74494f502946a583431e491060c902",
+      "strategy": "FOLLOW",
+      "style": "piano-led song, acoustic guitar strumming accompaniment",
+      "transport": {},
+      "trigger_event_ids": [
+       "evt_25be5f5e44074568aa7d2e14416b8f00"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 60,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 60,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 64,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 67,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "13": {
+     "bar_index": 13,
+     "start_sample": 747783,
+     "end_sample": 805304,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125216,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "PRESERVE",
+        "parameters": {},
+        "scope": "band",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 11,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_09d7586934544ba29a4f20501c53b5ae",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "playing"
+      ],
+      "reason": "“换回开头的分工”指恢复到最初的分工：Piano 1 负责主歌，Nylon Guitar 在后面扫弦陪衬。上一轮想换分工的那个方案当时没有执行，仍处于待定状态，所以现在直接回到最初的分工。钢琴和吉他都保留，鼓、贝斯和主旋律声部继续保持静音。",
+      "schema_version": "1.0.0",
+      "session_id": "5b74494f502946a583431e491060c902",
+      "strategy": "FOLLOW",
+      "style": "piano-led song, acoustic guitar strumming accompaniment",
+      "transport": {},
+      "trigger_event_ids": [
+       "evt_25be5f5e44074568aa7d2e14416b8f00"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 65,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 65,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 69,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 77,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 77,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "14": {
+     "bar_index": 14,
+     "start_sample": 805304,
+     "end_sample": 862826,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "PRESERVE",
+        "parameters": {},
+        "scope": "band",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 11,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_09d7586934544ba29a4f20501c53b5ae",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "playing"
+      ],
+      "reason": "“换回开头的分工”指恢复到最初的分工：Piano 1 负责主歌，Nylon Guitar 在后面扫弦陪衬。上一轮想换分工的那个方案当时没有执行，仍处于待定状态，所以现在直接回到最初的分工。钢琴和吉他都保留，鼓、贝斯和主旋律声部继续保持静音。",
+      "schema_version": "1.0.0",
+      "session_id": "5b74494f502946a583431e491060c902",
+      "strategy": "FOLLOW",
+      "style": "piano-led song, acoustic guitar strumming accompaniment",
+      "transport": {},
+      "trigger_event_ids": [
+       "evt_25be5f5e44074568aa7d2e14416b8f00"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 71,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 71,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 74,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 79,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 79,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 74,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    11,
+    12,
+    13,
+    14
+   ],
+   "audio": [
+    "bar_011.ogg",
+    "bar_012.ogg",
+    "bar_013.ogg",
+    "bar_014.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "5b74494f502946a583431e491060c902",
+     "state_version": 4,
+     "transport": {
+      "bar": 14,
+      "beat": 0.3194603803762039,
+      "next_bar": 15,
+      "beats_per_bar": 4,
+      "tempo_bpm": 92,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 0,
+       "mode": "major"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "maj"
+        },
+        {
+         "offset": 5,
+         "quality": "maj"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        },
+        {
+         "offset": 9,
+         "quality": "min"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 14
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_0",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_24",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "piano-led song, acoustic guitar strumming accompaniment"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "现在换回开头的分工。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 92,
+    "key": "C major",
+    "chord": "G",
+    "progression": [
+     "C",
+     "F",
+     "G",
+     "Am"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 14,
+     "start_sample": 805304,
+     "end_sample": 862826,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "PRESERVE",
+        "parameters": {},
+        "scope": "band",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 3,
+      "effective_at": {
+       "bar": 11,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_09d7586934544ba29a4f20501c53b5ae",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "groove",
+       "playing"
+      ],
+      "reason": "“换回开头的分工”指恢复到最初的分工：Piano 1 负责主歌，Nylon Guitar 在后面扫弦陪衬。上一轮想换分工的那个方案当时没有执行，仍处于待定状态，所以现在直接回到最初的分工。钢琴和吉他都保留，鼓、贝斯和主旋律声部继续保持静音。",
+      "schema_version": "1.0.0",
+      "session_id": "5b74494f502946a583431e491060c902",
+      "strategy": "FOLLOW",
+      "style": "piano-led song, acoustic guitar strumming accompaniment",
+      "transport": {},
+      "trigger_event_ids": [
+       "evt_25be5f5e44074568aa7d2e14416b8f00"
+      ],
+      "unresolved": [],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 67,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 67,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 71,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 71,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 74,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 79,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 79,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 74,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 15,
+     "start_sample": 862826,
+     "end_sample": 920348,
+     "tempo_bpm": 92,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 125218,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_24"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_24"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_25be5f5e44074568aa7d2e14416b8f00",
+       "event_type": "speech",
+       "payload": {
+        "text": "现在换回开头的分工。"
+       },
+       "provenance": {
+        "original_text": "现在换回开头的分工。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_25be5f5e44074568aa7d2e14416b8f00",
+       "text": "现在换回开头的分工。",
+       "source": "text",
+       "status": "applied",
+       "bar": 11,
+       "plan": "plan_09d7586934544ba29a4f20501c53b5ae",
+       "keeps_material": true,
+       "partial_result": null,
+       "score_change": null,
+       "message": "“换回开头的分工”指恢复到最初的分工：Piano 1 负责主歌，Nylon Guitar 在后面扫弦陪衬。上一轮想换分工的那个方案当时没有执行，仍处于待定状态，所以现在直接回到最初的分工。钢琴和吉他都保留，鼓、贝斯和主旋律声部继续保持静音。",
+       "decision_source": "llm",
+       "timing": "prompt",
+       "playback": {
+        "bar": 11,
+        "sample": 632739,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "PRESERVE",
+         "parameters": {},
+         "scope": "band",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 3,
+       "effective_at": {
+        "bar": 9,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_09d7586934544ba29a4f20501c53b5ae",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "playing"
+       ],
+       "reason": "“换回开头的分工”指恢复到最初的分工：Piano 1 负责主歌，Nylon Guitar 在后面扫弦陪衬。上一轮想换分工的那个方案当时没有执行，仍处于待定状态，所以现在直接回到最初的分工。钢琴和吉他都保留，鼓、贝斯和主旋律声部继续保持静音。",
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "strategy": "FOLLOW",
+       "style": "piano-led song, acoustic guitar strumming accompaniment",
+       "transport": {},
+       "trigger_event_ids": [
+        "evt_25be5f5e44074568aa7d2e14416b8f00"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_09d7586934544ba29a4f20501c53b5ae",
+       "based_on_state_version": 3,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 39362,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 10686,
+          "completion_tokens": 171,
+          "total_tokens": 10857
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"playing\"],\"actions\":[{\"action\":\"PRESERVE\",\"scope\":\"band\",\"strength\":0.5,\"parameters\":{}}],\"transport\":{\"playing\":null,\"tempo_bpm\":null},\"reason\":\"“换回开头的分工”指恢复到最初的分工：Piano 1 负责主歌，Nylon Guitar 在后面扫弦陪衬。上一轮想换分工的那个方案当时没有执行，仍处于待定状态，所以现在直接回到最初的分工。钢琴和吉他都保留，鼓、贝斯和主旋律声部继续保持静音。\",\"unresolved\":[],\"style\":\"piano-led song, acoustic guitar strumming accompaniment\"}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 11374,
+       "schema_chars": 9069,
+       "request_chars": 39362,
+       "elapsed_ms": 1442.78,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "PRESERVE",
+         "parameters": {},
+         "scope": "band",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 3,
+       "effective_at": {
+        "bar": 11,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_09d7586934544ba29a4f20501c53b5ae",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "playing"
+       ],
+       "reason": "“换回开头的分工”指恢复到最初的分工：Piano 1 负责主歌，Nylon Guitar 在后面扫弦陪衬。上一轮想换分工的那个方案当时没有执行，仍处于待定状态，所以现在直接回到最初的分工。钢琴和吉他都保留，鼓、贝斯和主旋律声部继续保持静音。",
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "strategy": "FOLLOW",
+       "style": "piano-led song, acoustic guitar strumming accompaniment",
+       "transport": {},
+       "trigger_event_ids": [
+        "evt_25be5f5e44074568aa7d2e14416b8f00"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 11,
+       "start_sample": 632739,
+       "enqueue_deadline_sample": 625021,
+       "decision_deadline_sample": 514771
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "rule",
+       "prepared_notes": 40,
+       "prepare_bars": 4,
+       "keeps_material": true
+      },
+      "elapsed_ms": 1453.66,
+      "playback_receipt": {
+       "session_id": "5b74494f502946a583431e491060c902",
+       "plan_id": "plan_09d7586934544ba29a4f20501c53b5ae",
+       "bar": 11,
+       "start_sample": 632739
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "state_version": 3,
+       "transport": {
+        "bar": 8,
+        "beat": 0.39358854003685545,
+        "next_bar": 9,
+        "beats_per_bar": 4,
+        "tempo_bpm": 92,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 8
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_24",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "piano-led song, acoustic guitar strumming accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "现在换回开头的分工。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "state_version": 4,
+       "transport": {
+        "bar": 11,
+        "beat": 0.0,
+        "next_bar": 12,
+        "beats_per_bar": 4,
+        "tempo_bpm": 92,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 11
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_24",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "piano-led song, acoustic guitar strumming accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "现在换回开头的分工。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     },
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_4bf016a23c3647859cbc590fe9489d8c",
+       "event_type": "speech",
+       "payload": {
+        "text": "让他俩换个活儿，谁都别走。"
+       },
+       "provenance": {
+        "original_text": "让他俩换个活儿，谁都别走。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_4bf016a23c3647859cbc590fe9489d8c",
+       "text": "让他俩换个活儿，谁都别走。",
+       "source": "text",
+       "status": "held",
+       "message": "这次织体调整没有作用到正在演奏的声部，当前演奏保持不变。"
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "SET_TEXTURE",
+         "parameters": {
+          "bass": "default",
+          "drums": "default",
+          "keys": "arpeggio",
+          "scale": "default"
+         },
+         "scope": "band",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_972276a561a149f0860ee4ae7b24db28",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "playing",
+        "layer:drums",
+        "layer:bass",
+        "layer:keys",
+        "layer:lead"
+       ],
+       "reason": "“让他俩换个活儿，谁都别走”指钢琴和吉他都留在乐队里，但换分工：钢琴改成琶音式弹奏把伴奏铺开，吉他继续保持原样在后面陪伴，鼓、贝斯和人数都不变。",
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "strategy": "FOLLOW",
+       "transport": {},
+       "trigger_event_ids": [
+        "evt_4bf016a23c3647859cbc590fe9489d8c"
+       ],
+       "unresolved": [],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_972276a561a149f0860ee4ae7b24db28",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 36868,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9795,
+          "completion_tokens": 171,
+          "total_tokens": 9966
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"groove\",\"playing\",\"layer:drums\",\"layer:bass\",\"layer:keys\",\"layer:lead\"],\"actions\":[{\"action\":\"SET_TEXTURE\",\"scope\":\"band\",\"strength\":0.5,\"parameters\":{\"scale\":\"default\",\"drums\":\"default\",\"bass\":\"default\",\"keys\":\"arpeggio\"}}],\"transport\":{\"playing\":null,\"tempo_bpm\":null},\"reason\":\"“让他俩换个活儿，谁都别走”指钢琴和吉他都留在乐队里，但换分工：钢琴改成琶音式弹奏把伴奏铺开，吉他继续保持原样在后面陪伴，鼓、贝斯和人数都不变。\",\"unresolved\":[],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 9170,
+       "schema_chars": 9069,
+       "request_chars": 36868,
+       "elapsed_ms": 1585.86,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 5,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_972276a561a149f0860ee4ae7b24db28",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "groove",
+        "playing",
+        "layer:drums",
+        "layer:bass",
+        "layer:keys",
+        "layer:lead"
+       ],
+       "reason": "“让他俩换个活儿，谁都别走”指钢琴和吉他都留在乐队里，但换分工：钢琴改成琶音式弹奏把伴奏铺开，吉他继续保持原样在后面陪伴，鼓、贝斯和人数都不变。",
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "strategy": "FOLLOW",
+       "transport": {},
+       "trigger_event_ids": [
+        "evt_4bf016a23c3647859cbc590fe9489d8c"
+       ],
+       "unresolved": [
+        "这次织体调整没有作用到正在演奏的声部，当前演奏保持不变。"
+       ],
+       "valid_for_bars": 4
+      },
+      "elapsed_ms": 1591.35,
+      "plan_status": "held",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 0.34859705851674144,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 92,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 0,
+         "mode": "major"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "maj"
+          },
+          {
+           "offset": 5,
+           "quality": "maj"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 9,
+           "quality": "min"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_24",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "piano-led song, acoustic guitar strumming accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "让他俩换个活儿，谁都别走。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 809898,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.268,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.67,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 53,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1180.55,
+       "frame_p95_ms": 24.924
+      },
+      {
+       "bar": 5,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.262,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.704,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1149.924,
+       "frame_p95_ms": 20.561
+      },
+      {
+       "bar": 6,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.256,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.038,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1128.154,
+       "frame_p95_ms": 20.073
+      },
+      {
+       "bar": 7,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.233,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 53.723,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1183.534,
+       "frame_p95_ms": 25.69
+      },
+      {
+       "bar": 8,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.264,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 58.202,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 53,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1138.634,
+       "frame_p95_ms": 20.169
+      },
+      {
+       "bar": 9,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.271,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 36.635,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 53,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1116.613,
+       "frame_p95_ms": 19.486
+      },
+      {
+       "bar": 10,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.271,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.896,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1165.55,
+       "frame_p95_ms": 24.659
+      },
+      {
+       "bar": 11,
+       "plan_id": "plan_09d7586934544ba29a4f20501c53b5ae",
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.168,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.799,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1115.808,
+       "frame_p95_ms": 17.646
+      },
+      {
+       "bar": 12,
+       "plan_id": "plan_09d7586934544ba29a4f20501c53b5ae",
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.257,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 56.429,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1131.491,
+       "frame_p95_ms": 19.916
+      },
+      {
+       "bar": 13,
+       "plan_id": "plan_09d7586934544ba29a4f20501c53b5ae",
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.248,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 51.996,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 66,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 66,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1127.593,
+       "frame_p95_ms": 18.48
+      },
+      {
+       "bar": 14,
+       "plan_id": "plan_09d7586934544ba29a4f20501c53b5ae",
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.267,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 51.94,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 53,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1229.576,
+       "frame_p95_ms": 23.434
+      },
+      {
+       "bar": 15,
+       "plan_id": null,
+       "style_prompt": "acoustic grand piano, acoustic guitar (nylon), piano-led song, acoustic guitar strumming accompaniment",
+       "style_tokens": [
+        613,
+        108,
+        990,
+        535,
+        507,
+        457,
+        53,
+        146,
+        1,
+        834,
+        37,
+        254
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.264,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 35.211,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 65,
+        "pitch_cells": 52,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_24": 5
+       },
+       "frames": 65,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1102.923,
+       "frame_p95_ms": 19.47
+      }
+     ],
+     "generated_frames": 1044,
+     "frames_over_40ms": 12,
+     "replayed_bars": 0
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 3,
+     "plan_count": 2,
+     "turn_count": 3
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2545,
+      "completion_tokens": 252,
+      "total_tokens": 2797
+     },
+     "reply": "{\"tempo_bpm\":92,\"rhythm_steps\":[],\"tonic\":0,\"mode\":\"major\",\"chords\":[{\"offset\":0,\"quality\":\"maj\"},{\"offset\":5,\"quality\":\"maj\"},{\"offset\":7,\"quality\":\"maj\"},{\"offset\":9,\"quality\":\"min\"}],\"instruments\":[\"gm_0\",\"gm_24\"],\"reason\":\"用户要求“钢琴唱曲子、吉他在后面扫着陪”，因此只选用钢琴（gm_0）作为主奏、尼龙弦木吉他（gm_24）作伴奏扫弦，不加入鼓、贝斯或其他乐器。未指定速度，取中速偏慢的92 BPM，适合抒情钢琴曲。拍号4/4但未要求节奏型，故rhythm_steps留空。未指定调性，为使钢琴有伴奏功能选定C大调（tonic=0，mode=major）。未提供哼唱，故不使用lead。和弦采用流行抒情常见的C–F–G–Am进行（offset 0、5、7、9，分别maj、maj、maj、min），吉他扫弦可依此和声铺底。\"}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "gm_0",
+       "label": "Piano 1"
+      },
+      {
+       "name": "gm_24",
+       "label": "Nylon Guitar"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 92,
+      "tempo_source": "model",
+      "key": "C major",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以Piano 1、Nylon Guitar开场，92 BPM，C major。和弦依次为C、F、G、Am。",
+     "model_reason": "用户要求“钢琴唱曲子、吉他在后面扫着陪”，因此只选用钢琴（gm_0）作为主奏、尼龙弦木吉他（gm_24）作伴奏扫弦，不加入鼓、贝斯或其他乐器。未指定速度，取中速偏慢的92 BPM，适合抒情钢琴曲。拍号4/4但未要求节奏型，故rhythm_steps留空。未指定调性，为使钢琴有伴奏功能选定C大调（tonic=0，mode=major）。未提供哼唱，故不使用lead。和弦采用流行抒情常见的C–F–G–Am进行（offset 0、5、7、9，分别maj、maj、maj、min），吉他扫弦可依此和声铺底。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_8324f8de2b3e4f23a55b191fa7129817",
+       "event_type": "speech",
+       "payload": {
+        "text": "来一段钢琴唱曲子、吉他在后面扫着陪的音乐。"
+       },
+       "provenance": {
+        "original_text": "来一段钢琴唱曲子、吉他在后面扫着陪的音乐。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "5b74494f502946a583431e491060c902",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  }
+ ],
+ "capture_errors": [],
+ "error": null,
+ "captured_bars": {
+  "0": "bar_000.ogg",
+  "1": "bar_001.ogg",
+  "2": "bar_002.ogg",
+  "3": "bar_003.ogg",
+  "4": "bar_004.ogg",
+  "5": "bar_005.ogg",
+  "6": "bar_006.ogg",
+  "7": "bar_007.ogg",
+  "8": "bar_008.ogg",
+  "9": "bar_009.ogg",
+  "10": "bar_010.ogg",
+  "11": "bar_011.ogg",
+  "12": "bar_012.ogg",
+  "13": "bar_013.ogg",
+  "14": "bar_014.ogg",
+  "15": "bar_015.ogg"
+ }
+}

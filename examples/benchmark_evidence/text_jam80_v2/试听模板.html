@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JamMate 三轮试听</title><style>body{max-width:48rem;margin:2rem auto;padding:0 1rem;font:17px/1.6 system-ui;color:#212732}section{border-top:1px solid #ccc;padding:1rem 0}audio{width:100%;margin:.3em 0}input,button,select,textarea{font:inherit;max-width:100%}textarea{width:100%}</style>
+<h1>JamMate 三轮试听</h1><p>先听开场，再与前一轮对照。按本场已经奏出的内容判断“开头”和“刚才”指什么。试听时保持播放音量一致。先填评审编号，下次输入同一编号即可在支持本地存储的浏览器中接着评分。</p>
+<label>评审编号 <input id="name"></label> <label>场次 <select id="session"></select></label><main id="rounds"></main><button id="export">导出个人评分</button>
+<script>
+const runs=MANIFEST, get=k=>document.getElementById(k);
+let ratings={};
+const storageKey=()=> 'JamMate-TextJam80-v2/听评/'+get('name').value.trim();
+function loadReviewer(){
+  try{ratings=JSON.parse(localStorage.getItem(storageKey())||'{}')}catch{ratings={}}
+}
+function storeRatings(){try{localStorage.setItem(storageKey(),JSON.stringify(ratings))}catch{}}
+get('name').onchange=()=>{loadReviewer();display()};
+loadReviewer();
+function node(tag,text){let e=document.createElement(tag);if(text)e.textContent=text;return e}
+function display(){let parent=get('rounds');parent.replaceChildren();for(const row of runs[get('session').value]||[]){
+ let box=node('section');box.append(node('h2','第 '+row.turn+' 轮'),node('p',row.text),node('p','听辨目标　'+row.goal));if(row.audio){let player=node('audio');player.controls=true;player.preload='none';player.src=encodeURI(row.audio);box.append(player)}else box.append(node('p','无可用录音'));
+ let id=row.dialogue+'-'+row.turn,label=node('label','听感判定　'),select=node('select');for(const [value,caption] of [['','待评'],['pass','完全达到'],['partial','部分达到'],['fail','未达到'],['unknown','无法听辨']]){let o=node('option',caption);o.value=value;select.append(o)}
+ let memo=node('textarea');memo.placeholder='听到哪处变化，哪些要求仍未满足？';let old=ratings[id]||{};memo.value=old.note||'';select.value=old.grade||'';
+ function save(){ratings[id]={grade:select.value,note:memo.value};storeRatings()}select.onchange=memo.oninput=save;label.append(select);box.append(label,memo);parent.append(box)}}
+for(const id of Object.keys(runs)){let o=node('option',id);get('session').append(o)}get('session').onchange=display;display();
+get('export').onclick=()=>{let a=node('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({reviewer:get('name').value,ratings},null,2)],{type:'application/json'}));a.download='JamMate-三轮试听-'+(get('name').value||'评审')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+</script></html>

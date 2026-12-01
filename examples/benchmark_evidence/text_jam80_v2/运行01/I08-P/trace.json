@@ -1,0 +1,5111 @@
+{
+ "session": "7ab7199819734963894beec9e3d90d4a",
+ "steps": [
+  {
+   "turn": 1,
+   "text": "用小提琴演奏单线条主题，钢琴伴奏。",
+   "request": {
+    "opening": {
+     "target": "band",
+     "text": "用小提琴演奏单线条主题，钢琴伴奏。",
+     "rhythm_timing": "feel"
+    },
+    "opening_mode": "warm",
+    "bpm": null,
+    "tempo_hint": null,
+    "meter": "4/4",
+    "agent": "llm",
+    "arranger": "llm_all",
+    "llm_backend": "deepseek",
+    "renderer": "mrt2_stream",
+    "stream_lookahead": true
+   },
+   "http": 200,
+   "reply": {
+    "session": "7ab7199819734963894beec9e3d90d4a",
+    "sample_rate": 22050,
+    "current_bar": null,
+    "bpm": 84,
+    "playing": true,
+    "feedback": null,
+    "meter": "4/4",
+    "key": "A minor",
+    "chord": null,
+    "progression": [
+     "Am",
+     "Dm",
+     "E",
+     "Am"
+    ],
+    "progression_index": null,
+    "last_applied": null,
+    "renderer": "mrt2_stream",
+    "preview_id": null,
+    "timbres": null,
+    "auto_preview_id": null,
+    "preview_status": null,
+    "opening_preview": null,
+    "layers": [
+     {
+      "name": "gm_40",
+      "active": true,
+      "density": 1.0,
+      "label": "Violin"
+     },
+     {
+      "name": "gm_0",
+      "active": true,
+      "density": 1.0,
+      "label": "Piano 1"
+     }
+    ],
+    "next": {
+     "bar": 0,
+     "start": 0,
+     "end": 63000,
+     "bpm": 84,
+     "pcm_frames": 137143,
+     "following": {
+      "bar": 1,
+      "start": 63000,
+      "end": 126000,
+      "bpm": 84,
+      "pcm_frames": 137143
+     }
+    },
+    "llm_backend": "deepseek",
+    "llm_model": "deepseek-flash",
+    "opening": {
+     "mode": "warm",
+     "instruments": [
+      {
+       "name": "gm_40",
+       "label": "Violin"
+      },
+      {
+       "name": "gm_0",
+       "label": "Piano 1"
+      }
+     ],
+     "model": "deepseek-flash",
+     "reason": "以Violin、Piano 1开场，84 BPM，A minor。和弦依次为Am、Dm、E、Am。",
+     "key": "A minor",
+     "settings": {
+      "tempo_bpm": 84,
+      "tempo_source": "model",
+      "key": "A minor",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "progression": [
+      "Am",
+      "Dm",
+      "E",
+      "Am"
+     ]
+    }
+   },
+   "observed_score_bars": {
+    "0": {
+     "bar_index": 0,
+     "start_sample": 0,
+     "end_sample": 63000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    },
+    "1": {
+     "bar_index": 1,
+     "start_sample": 63000,
+     "end_sample": 126000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 62,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 65,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    },
+    "2": {
+     "bar_index": 2,
+     "start_sample": 126000,
+     "end_sample": 189000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 64,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 68,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 71,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 71,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    },
+    "3": {
+     "bar_index": 3,
+     "start_sample": 189000,
+     "end_sample": 252000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137142,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "audio": [
+    "bar_000.ogg",
+    "bar_001.ogg",
+    "bar_002.ogg",
+    "bar_003.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "7ab7199819734963894beec9e3d90d4a",
+     "state_version": 1,
+     "transport": {
+      "bar": 3,
+      "beat": 2.2055238095238097,
+      "next_bar": 4,
+      "beats_per_bar": 4,
+      "tempo_bpm": 84,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 9,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "min"
+        },
+        {
+         "offset": 5,
+         "quality": "min"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        },
+        {
+         "offset": 0,
+         "quality": "min"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 3
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_40",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_0",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "solo violin single-line melody with piano accompaniment"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "用小提琴演奏单线条主题，钢琴伴奏。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 84,
+    "key": "A minor",
+    "chord": "Am",
+    "progression": [
+     "Am",
+     "Dm",
+     "E",
+     "Am"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 3,
+     "start_sample": 189000,
+     "end_sample": 252000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137142,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 4,
+     "start_sample": 252000,
+     "end_sample": 315000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    },
+    "turns": [],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 223737,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano",
+       "style_tokens": [
+        509,
+        98,
+        90,
+        543,
+        254,
+        379,
+        509,
+        919,
+        725,
+        889,
+        568,
+        194
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 70.599,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 95.004,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 193,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1258.944,
+       "frame_p95_ms": 18.299
+      },
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano",
+       "style_tokens": [
+        509,
+        98,
+        90,
+        543,
+        254,
+        379,
+        509,
+        919,
+        725,
+        889,
+        568,
+        194
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.044,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.356,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 157,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1142.014,
+       "frame_p95_ms": 16.34
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano",
+       "style_tokens": [
+        509,
+        98,
+        90,
+        543,
+        254,
+        379,
+        509,
+        919,
+        725,
+        889,
+        568,
+        194
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.235,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.587,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 156,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1240.605,
+       "frame_p95_ms": 19.68
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano",
+       "style_tokens": [
+        509,
+        98,
+        90,
+        543,
+        254,
+        379,
+        509,
+        919,
+        725,
+        889,
+        568,
+        194
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.188,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.604,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 194,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1229.908,
+       "frame_p95_ms": 20.026
+      }
+     ],
+     "generated_frames": 286,
+     "frames_over_40ms": 2,
+     "replayed_bars": 2
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 1,
+     "plan_count": 0,
+     "turn_count": 1
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2541,
+      "completion_tokens": 248,
+      "total_tokens": 2789
+     },
+     "reply": "{\n  \"tempo_bpm\": 84,\n  \"rhythm_steps\": [],\n  \"tonic\": 9,\n  \"mode\": \"minor\",\n  \"chords\": [\n    {\"offset\": 0, \"quality\": \"min\"},\n    {\"offset\": 5, \"quality\": \"min\"},\n    {\"offset\": 7, \"quality\": \"maj\"},\n    {\"offset\": 0, \"quality\": \"min\"}\n  ],\n  \"instruments\": [\"gm_40\", \"gm_0\"],\n  \"reason\": \"用户要求小提琴单线条主题、钢琴伴奏，因此仅选用小提琴（gm_40）和钢琴（gm_0），无鼓、贝斯等无关声部。未指定速度，取中板84 BPM便于抒情旋律；未指定调式，基于无哼唱信息，选定A小调（tonic=9, mode=minor）以契合小提琴的温暖音色。和弦进行为Am–Dm–G–Am（偏移0 min, 5 min, 7 maj, 0 min），简单自然。节奏网格未锁定且不需要鼓组，故rhythm_steps留空。\"\n}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "gm_40",
+       "label": "Violin"
+      },
+      {
+       "name": "gm_0",
+       "label": "Piano 1"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 84,
+      "tempo_source": "model",
+      "key": "A minor",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以Violin、Piano 1开场，84 BPM，A minor。和弦依次为Am、Dm、E、Am。",
+     "model_reason": "用户要求小提琴单线条主题、钢琴伴奏，因此仅选用小提琴（gm_40）和钢琴（gm_0），无鼓、贝斯等无关声部。未指定速度，取中板84 BPM便于抒情旋律；未指定调式，基于无哼唱信息，选定A小调（tonic=9, mode=minor）以契合小提琴的温暖音色。和弦进行为Am–Dm–G–Am（偏移0 min, 5 min, 7 maj, 0 min），简单自然。节奏网格未锁定且不需要鼓组，故rhythm_steps留空。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_597ee09023ba4b52973ea64b531a3984",
+       "event_type": "speech",
+       "payload": {
+        "text": "用小提琴演奏单线条主题，钢琴伴奏。"
+       },
+       "provenance": {
+        "original_text": "用小提琴演奏单线条主题，钢琴伴奏。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "长笛同度加倍小提琴的旋律。",
+   "request": {
+    "session": "7ab7199819734963894beec9e3d90d4a",
+    "input": {
+     "target": "band",
+     "text": "长笛同度加倍小提琴的旋律。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_ffc5f053458b4122a3a97a9e06d9c653",
+     "text": "长笛同度加倍小提琴的旋律。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "3": {
+     "bar_index": 3,
+     "start_sample": 189000,
+     "end_sample": 252000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137142,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    },
+    "4": {
+     "bar_index": 4,
+     "start_sample": 252000,
+     "end_sample": 315000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    },
+    "5": {
+     "bar_index": 5,
+     "start_sample": 315000,
+     "end_sample": 378000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 62,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 65,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    },
+    "7": {
+     "bar_index": 7,
+     "start_sample": 441000,
+     "end_sample": 504000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_73",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 6,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "layer:gm_0"
+      ],
+      "reason": "加入长笛（gm_73）与小提琴（gm_40）同度齐奏，吹奏同一条单线条旋律；钢琴伴奏、和声与速度保持不变。",
+      "schema_version": "1.0.0",
+      "session_id": "7ab7199819734963894beec9e3d90d4a",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true,
+       "tempo_bpm": 84
+      },
+      "trigger_event_ids": [
+       "evt_ffc5f053458b4122a3a97a9e06d9c653"
+      ],
+      "unresolved": [
+       "引擎无法强制长笛与小提琴在音高上完全同度锁定，只能让长笛作为独立声部按当前和声演奏；如需严格齐奏，请明确指定长笛的旋律来源。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 81,
+       "start": 0.0,
+       "duration": 1.0,
+       "velocity": 80,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 84,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 84,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 76,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    },
+    "8": {
+     "bar_index": 8,
+     "start_sample": 504000,
+     "end_sample": 567000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_73",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 6,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "layer:gm_0"
+      ],
+      "reason": "加入长笛（gm_73）与小提琴（gm_40）同度齐奏，吹奏同一条单线条旋律；钢琴伴奏、和声与速度保持不变。",
+      "schema_version": "1.0.0",
+      "session_id": "7ab7199819734963894beec9e3d90d4a",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true,
+       "tempo_bpm": 84
+      },
+      "trigger_event_ids": [
+       "evt_ffc5f053458b4122a3a97a9e06d9c653"
+      ],
+      "unresolved": [
+       "引擎无法强制长笛与小提琴在音高上完全同度锁定，只能让长笛作为独立声部按当前和声演奏；如需严格齐奏，请明确指定长笛的旋律来源。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 79,
+       "start": 0.0,
+       "duration": 1.0,
+       "velocity": 78,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 72,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 2.0,
+       "duration": 1.0,
+       "velocity": 74,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 77,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "gm_73"
+      }
+     ]
+    },
+    "9": {
+     "bar_index": 9,
+     "start_sample": 567000,
+     "end_sample": 630000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_73",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 6,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "layer:gm_0"
+      ],
+      "reason": "加入长笛（gm_73）与小提琴（gm_40）同度齐奏，吹奏同一条单线条旋律；钢琴伴奏、和声与速度保持不变。",
+      "schema_version": "1.0.0",
+      "session_id": "7ab7199819734963894beec9e3d90d4a",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true,
+       "tempo_bpm": 84
+      },
+      "trigger_event_ids": [
+       "evt_ffc5f053458b4122a3a97a9e06d9c653"
+      ],
+      "unresolved": [
+       "引擎无法强制长笛与小提琴在音高上完全同度锁定，只能让长笛作为独立声部按当前和声演奏；如需严格齐奏，请明确指定长笛的旋律来源。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 79,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 80,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 62,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 65,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 68,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 76,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 74,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    }
+   },
+   "status": "played",
+   "sample_bars": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "audio": [
+    "bar_006.ogg",
+    "bar_007.ogg",
+    "bar_008.ogg",
+    "bar_009.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "7ab7199819734963894beec9e3d90d4a",
+     "state_version": 3,
+     "transport": {
+      "bar": 9,
+      "beat": 0.12044444444444445,
+      "next_bar": 10,
+      "beats_per_bar": 4,
+      "tempo_bpm": 84,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 9,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "min"
+        },
+        {
+         "offset": 5,
+         "quality": "min"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        },
+        {
+         "offset": 0,
+         "quality": "min"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 9
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_40",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_0",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_73",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "solo violin single-line melody with piano accompaniment"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "长笛同度加倍小提琴的旋律。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 84,
+    "key": "A minor",
+    "chord": "Dm",
+    "progression": [
+     "Am",
+     "Dm",
+     "E",
+     "Am"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 9,
+     "start_sample": 567000,
+     "end_sample": 630000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "band_plan": {
+      "actions": [
+       {
+        "action": "INTRODUCE_LAYER",
+        "parameters": {},
+        "scope": "gm_73",
+        "strength": 0.5
+       }
+      ],
+      "based_on_state_version": 2,
+      "effective_at": {
+       "bar": 6,
+       "beat": 0.0
+      },
+      "plan_confidence": null,
+      "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+      "preserve": [
+       "tempo",
+       "key",
+       "progression",
+       "layer:gm_0"
+      ],
+      "reason": "加入长笛（gm_73）与小提琴（gm_40）同度齐奏，吹奏同一条单线条旋律；钢琴伴奏、和声与速度保持不变。",
+      "schema_version": "1.0.0",
+      "session_id": "7ab7199819734963894beec9e3d90d4a",
+      "strategy": "FOLLOW",
+      "transport": {
+       "playing": true,
+       "tempo_bpm": 84
+      },
+      "trigger_event_ids": [
+       "evt_ffc5f053458b4122a3a97a9e06d9c653"
+      ],
+      "unresolved": [
+       "引擎无法强制长笛与小提琴在音高上完全同度锁定，只能让长笛作为独立声部按当前和声演奏；如需严格齐奏，请明确指定长笛的旋律来源。"
+      ],
+      "valid_for_bars": 4
+     },
+     "notes": [
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 79,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 80,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 62,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 65,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 68,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 76,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 74,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 10,
+     "start_sample": 630000,
+     "end_sample": 693000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137142,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 76,
+       "start": 0,
+       "duration": 1.0,
+       "velocity": 78,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 64,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 68,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 79,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 74,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 71,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 82,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 76,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 71,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 79,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 70,
+       "instrument": "gm_73"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_ffc5f053458b4122a3a97a9e06d9c653",
+       "event_type": "speech",
+       "payload": {
+        "text": "长笛同度加倍小提琴的旋律。"
+       },
+       "provenance": {
+        "original_text": "长笛同度加倍小提琴的旋律。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_ffc5f053458b4122a3a97a9e06d9c653",
+       "text": "长笛同度加倍小提琴的旋律。",
+       "source": "text",
+       "status": "applied",
+       "bar": 6,
+       "plan": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "keeps_material": false,
+       "partial_result": "加入长笛（gm_73）与小提琴（gm_40）同度齐奏，吹奏同一条单线条旋律；钢琴伴奏、和声与速度保持不变。 引擎无法强制长笛与小提琴在音高上完全同度锁定，只能让长笛作为独立声部按当前和声演奏；如需严格齐奏，请明确指定长笛的旋律来源。",
+       "score_change": null,
+       "message": "加入长笛（gm_73）与小提琴（gm_40）同度齐奏，吹奏同一条单线条旋律；钢琴伴奏、和声与速度保持不变。 引擎无法强制长笛与小提琴在音高上完全同度锁定，只能让长笛作为独立声部按当前和声演奏；如需严格齐奏，请明确指定长笛的旋律来源。",
+       "decision_source": "llm",
+       "timing": "prompt",
+       "playback": {
+        "bar": 6,
+        "sample": 378000,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_73",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "layer:gm_0"
+       ],
+       "reason": "加入长笛（gm_73）与小提琴（gm_40）同度齐奏，吹奏同一条单线条旋律；钢琴伴奏、和声与速度保持不变。",
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true,
+        "tempo_bpm": 84
+       },
+       "trigger_event_ids": [
+        "evt_ffc5f053458b4122a3a97a9e06d9c653"
+       ],
+       "unresolved": [
+        "引擎无法强制长笛与小提琴在音高上完全同度锁定，只能让长笛作为独立声部按当前和声演奏；如需严格齐奏，请明确指定长笛的旋律来源。"
+       ],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 36865,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9794,
+          "completion_tokens": 171,
+          "total_tokens": 9965
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"layer:gm_0\"],\"actions\":[{\"action\":\"INTRODUCE_LAYER\",\"scope\":\"gm_73\",\"strength\":0.5,\"parameters\":{}}],\"transport\":{\"playing\":true,\"tempo_bpm\":84},\"reason\":\"加入长笛（gm_73）与小提琴（gm_40）同度齐奏，吹奏同一条单线条旋律；钢琴伴奏、和声与速度保持不变。\",\"unresolved\":[\"引擎无法强制长笛与小提琴在音高上完全同度锁定，只能让长笛作为独立声部按当前和声演奏；如需严格齐奏，请明确指定长笛的旋律来源。\"],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 9167,
+       "schema_chars": 9069,
+       "request_chars": 36865,
+       "elapsed_ms": 1410.07,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_73",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 6,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "layer:gm_0"
+       ],
+       "reason": "加入长笛（gm_73）与小提琴（gm_40）同度齐奏，吹奏同一条单线条旋律；钢琴伴奏、和声与速度保持不变。",
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true,
+        "tempo_bpm": 84
+       },
+       "trigger_event_ids": [
+        "evt_ffc5f053458b4122a3a97a9e06d9c653"
+       ],
+       "unresolved": [
+        "引擎无法强制长笛与小提琴在音高上完全同度锁定，只能让长笛作为独立声部按当前和声演奏；如需严格齐奏，请明确指定长笛的旋律来源。"
+       ],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 6,
+       "start_sample": 378000,
+       "enqueue_deadline_sample": 370282,
+       "decision_deadline_sample": 260032
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "llm",
+       "prepared_notes": 42,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 3035.87,
+      "arrangement": {
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "backend": "synth",
+       "source": "llm",
+       "requested_model": "deepseek-flash",
+       "status": "accepted",
+       "model": "deepseek-flash",
+       "usage": {
+        "prompt_tokens": 2053,
+        "completion_tokens": 381,
+        "total_tokens": 2434
+       },
+       "reply": "{\"notes\":[{\"instrument\":\"gm_73\",\"pitch\":76,\"start\":0,\"duration\":1.0,\"velocity\":78},{\"instrument\":\"gm_73\",\"pitch\":79,\"start\":1.0,\"duration\":1.0,\"velocity\":74},{\"instrument\":\"gm_73\",\"pitch\":81,\"start\":2.0,\"duration\":1.5,\"velocity\":82},{\"instrument\":\"gm_73\",\"pitch\":79,\"start\":3.5,\"duration\":0.5,\"velocity\":70},{\"instrument\":\"gm_73\",\"pitch\":81,\"start\":4.0,\"duration\":1.0,\"velocity\":80},{\"instrument\":\"gm_73\",\"pitch\":84,\"start\":5.0,\"duration\":1.0,\"velocity\":84},{\"instrument\":\"gm_73\",\"pitch\":81,\"start\":6.0,\"duration\":2.0,\"velocity\":76},{\"instrument\":\"gm_73\",\"pitch\":79,\"start\":8.0,\"duration\":1.0,\"velocity\":78},{\"instrument\":\"gm_73\",\"pitch\":76,\"start\":9.0,\"duration\":1.0,\"velocity\":72},{\"instrument\":\"gm_73\",\"pitch\":74,\"start\":10.0,\"duration\":1.0,\"velocity\":74},{\"instrument\":\"gm_73\",\"pitch\":77,\"start\":11.0,\"duration\":1.0,\"velocity\":70},{\"instrument\":\"gm_73\",\"pitch\":79,\"start\":12.0,\"duration\":1.5,\"velocity\":80},{\"instrument\":\"gm_73\",\"pitch\":74,\"start\":13.5,\"duration\":0.5,\"velocity\":68},{\"instrument\":\"gm_73\",\"pitch\":76,\"start\":14.0,\"duration\":2.0,\"velocity\":76}]}",
+       "reply_truncated": false,
+       "output": {
+        "notes": [
+         {
+          "instrument": "gm_73",
+          "pitch": 76,
+          "start": 0,
+          "duration": 1.0,
+          "velocity": 78
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 79,
+          "start": 1.0,
+          "duration": 1.0,
+          "velocity": 74
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 81,
+          "start": 2.0,
+          "duration": 1.5,
+          "velocity": 82
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 79,
+          "start": 3.5,
+          "duration": 0.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 81,
+          "start": 4.0,
+          "duration": 1.0,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 84,
+          "start": 5.0,
+          "duration": 1.0,
+          "velocity": 84
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 81,
+          "start": 6.0,
+          "duration": 2.0,
+          "velocity": 76
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 79,
+          "start": 8.0,
+          "duration": 1.0,
+          "velocity": 78
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 76,
+          "start": 9.0,
+          "duration": 1.0,
+          "velocity": 72
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 74,
+          "start": 10.0,
+          "duration": 1.0,
+          "velocity": 74
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 77,
+          "start": 11.0,
+          "duration": 1.0,
+          "velocity": 70
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 79,
+          "start": 12.0,
+          "duration": 1.5,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 74,
+          "start": 13.5,
+          "duration": 0.5,
+          "velocity": 68
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 76,
+          "start": 14.0,
+          "duration": 2.0,
+          "velocity": 76
+         }
+        ]
+       },
+       "elapsed_ms": 1605.43
+      },
+      "playback_receipt": {
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "bar": 6,
+       "start_sample": 378000
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 2.2055238095238097,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 84,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 9,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 0,
+           "quality": "min"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_40",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "solo violin single-line melody with piano accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "长笛同度加倍小提琴的旋律。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "state_version": 3,
+       "transport": {
+        "bar": 6,
+        "beat": 0.0,
+        "next_bar": 7,
+        "beats_per_bar": 4,
+        "tempo_bpm": 84,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 9,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 0,
+           "quality": "min"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 6
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_40",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_73",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "solo violin single-line melody with piano accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "长笛同度加倍小提琴的旋律。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 568897,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 0,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano",
+       "style_tokens": [
+        509,
+        98,
+        90,
+        543,
+        254,
+        379,
+        509,
+        919,
+        725,
+        889,
+        568,
+        194
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 70.599,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 95.004,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 193,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1258.944,
+       "frame_p95_ms": 18.299
+      },
+      {
+       "bar": 1,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano",
+       "style_tokens": [
+        509,
+        98,
+        90,
+        543,
+        254,
+        379,
+        509,
+        919,
+        725,
+        889,
+        568,
+        194
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.044,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.356,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 157,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1142.014,
+       "frame_p95_ms": 16.34
+      },
+      {
+       "bar": 2,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano",
+       "style_tokens": [
+        509,
+        98,
+        90,
+        543,
+        254,
+        379,
+        509,
+        919,
+        725,
+        889,
+        568,
+        194
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.235,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 54.587,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 156,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1240.605,
+       "frame_p95_ms": 19.68
+      },
+      {
+       "bar": 3,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano",
+       "style_tokens": [
+        509,
+        98,
+        90,
+        543,
+        254,
+        379,
+        509,
+        919,
+        725,
+        889,
+        568,
+        194
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.188,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.604,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 194,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1229.908,
+       "frame_p95_ms": 20.026
+      },
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano",
+       "style_tokens": [
+        509,
+        98,
+        90,
+        543,
+        254,
+        379,
+        509,
+        919,
+        725,
+        889,
+        568,
+        194
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.18,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 45.939,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 191,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1229.992,
+       "frame_p95_ms": 20.133
+      },
+      {
+       "bar": 5,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano",
+       "style_tokens": [
+        509,
+        98,
+        90,
+        543,
+        254,
+        379,
+        509,
+        919,
+        725,
+        889,
+        568,
+        194
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.033,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.06,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 155,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1144.682,
+       "frame_p95_ms": 16.466
+      },
+      {
+       "bar": 6,
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 71.18,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 101.251,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 231,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 4
+       },
+       "frames": 71,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1259.01,
+       "frame_p95_ms": 18.689
+      },
+      {
+       "bar": 7,
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.042,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.399,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 257,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 3
+       },
+       "frames": 72,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1159.12,
+       "frame_p95_ms": 16.41
+      },
+      {
+       "bar": 8,
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.205,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 52.433,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 255,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 4
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1251.656,
+       "frame_p95_ms": 24.051
+      },
+      {
+       "bar": 9,
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.215,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 35.88,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 230,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 3
+       },
+       "frames": 72,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1227.23,
+       "frame_p95_ms": 20.013
+      },
+      {
+       "bar": 10,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.229,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 57.968,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 231,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 4
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1233.325,
+       "frame_p95_ms": 19.697
+      }
+     ],
+     "generated_frames": 786,
+     "frames_over_40ms": 5,
+     "replayed_bars": 5
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 2,
+     "plan_count": 1,
+     "turn_count": 2
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2541,
+      "completion_tokens": 248,
+      "total_tokens": 2789
+     },
+     "reply": "{\n  \"tempo_bpm\": 84,\n  \"rhythm_steps\": [],\n  \"tonic\": 9,\n  \"mode\": \"minor\",\n  \"chords\": [\n    {\"offset\": 0, \"quality\": \"min\"},\n    {\"offset\": 5, \"quality\": \"min\"},\n    {\"offset\": 7, \"quality\": \"maj\"},\n    {\"offset\": 0, \"quality\": \"min\"}\n  ],\n  \"instruments\": [\"gm_40\", \"gm_0\"],\n  \"reason\": \"用户要求小提琴单线条主题、钢琴伴奏，因此仅选用小提琴（gm_40）和钢琴（gm_0），无鼓、贝斯等无关声部。未指定速度，取中板84 BPM便于抒情旋律；未指定调式，基于无哼唱信息，选定A小调（tonic=9, mode=minor）以契合小提琴的温暖音色。和弦进行为Am–Dm–G–Am（偏移0 min, 5 min, 7 maj, 0 min），简单自然。节奏网格未锁定且不需要鼓组，故rhythm_steps留空。\"\n}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "gm_40",
+       "label": "Violin"
+      },
+      {
+       "name": "gm_0",
+       "label": "Piano 1"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 84,
+      "tempo_source": "model",
+      "key": "A minor",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以Violin、Piano 1开场，84 BPM，A minor。和弦依次为Am、Dm、E、Am。",
+     "model_reason": "用户要求小提琴单线条主题、钢琴伴奏，因此仅选用小提琴（gm_40）和钢琴（gm_0），无鼓、贝斯等无关声部。未指定速度，取中板84 BPM便于抒情旋律；未指定调式，基于无哼唱信息，选定A小调（tonic=9, mode=minor）以契合小提琴的温暖音色。和弦进行为Am–Dm–G–Am（偏移0 min, 5 min, 7 maj, 0 min），简单自然。节奏网格未锁定且不需要鼓组，故rhythm_steps留空。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_597ee09023ba4b52973ea64b531a3984",
+       "event_type": "speech",
+       "payload": {
+        "text": "用小提琴演奏单线条主题，钢琴伴奏。"
+       },
+       "provenance": {
+        "original_text": "用小提琴演奏单线条主题，钢琴伴奏。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "长笛改在高八度加倍，小提琴保留。",
+   "request": {
+    "session": "7ab7199819734963894beec9e3d90d4a",
+    "input": {
+     "target": "band",
+     "text": "长笛改在高八度加倍，小提琴保留。",
+     "rhythm_timing": "feel"
+    }
+   },
+   "http": 200,
+   "reply": {
+    "feedback": {
+     "id": "evt_4a5532d78ac44222a6f62bc66c1c408e",
+     "text": "长笛改在高八度加倍，小提琴保留。",
+     "source": "text",
+     "status": "thinking"
+    }
+   },
+   "observed_score_bars": {
+    "10": {
+     "bar_index": 10,
+     "start_sample": 630000,
+     "end_sample": 693000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137142,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 76,
+       "start": 0,
+       "duration": 1.0,
+       "velocity": 78,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 64,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 68,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 79,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 74,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 71,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 82,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 76,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 71,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 79,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 70,
+       "instrument": "gm_73"
+      }
+     ]
+    },
+    "11": {
+     "bar_index": 11,
+     "start_sample": 693000,
+     "end_sample": 756000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 81,
+       "start": 0.0,
+       "duration": 1.0,
+       "velocity": 80,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 84,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 84,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 76,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    },
+    "12": {
+     "bar_index": 12,
+     "start_sample": 756000,
+     "end_sample": 819000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 79,
+       "start": 0.0,
+       "duration": 1.0,
+       "velocity": 78,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 72,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 2.0,
+       "duration": 1.0,
+       "velocity": 74,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 77,
+       "start": 3.0,
+       "duration": 1.0,
+       "velocity": 70,
+       "instrument": "gm_73"
+      }
+     ]
+    },
+    "13": {
+     "bar_index": 13,
+     "start_sample": 819000,
+     "end_sample": 882000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 62,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 69,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 79,
+       "start": 0.0,
+       "duration": 1.5,
+       "velocity": 80,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 62,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 65,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 74,
+       "start": 1.5,
+       "duration": 0.5,
+       "velocity": 68,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 76,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 76,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 74,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 69,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    },
+    "14": {
+     "bar_index": 14,
+     "start_sample": 882000,
+     "end_sample": 945000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 76,
+       "start": 0,
+       "duration": 1.0,
+       "velocity": 78,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 64,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 68,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 79,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 74,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 71,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 82,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 76,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 71,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 79,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 70,
+       "instrument": "gm_73"
+      }
+     ]
+    }
+   },
+   "status": "heard_existing_after_hold",
+   "sample_bars": [
+    11,
+    12,
+    13,
+    14
+   ],
+   "audio": [
+    "bar_011.ogg",
+    "bar_012.ogg",
+    "bar_013.ogg",
+    "bar_014.ogg"
+   ],
+   "debug": {
+    "jam_state": {
+     "schema_version": "1.0.0",
+     "session_id": "7ab7199819734963894beec9e3d90d4a",
+     "state_version": 4,
+     "transport": {
+      "bar": 14,
+      "beat": 0.09098412698412699,
+      "next_bar": 15,
+      "beats_per_bar": 4,
+      "tempo_bpm": 84,
+      "playing": true
+     },
+     "harmony": {
+      "key": {
+       "tonic": 9,
+       "mode": "minor"
+      },
+      "progression_variant": 0,
+      "progression": {
+       "start_bar": 0,
+       "chords": [
+        {
+         "offset": 0,
+         "quality": "min"
+        },
+        {
+         "offset": 5,
+         "quality": "min"
+        },
+        {
+         "offset": 7,
+         "quality": "maj"
+        },
+        {
+         "offset": 0,
+         "quality": "min"
+        }
+       ]
+      }
+     },
+     "form": {
+      "section": "groove",
+      "bars_elapsed": 14
+     },
+     "feel": {
+      "energy": 1,
+      "density": 1.0,
+      "brightness": 0.5,
+      "tension": 0.0,
+      "tags": []
+     },
+     "motifs": {
+      "current_id": null,
+      "items": [],
+      "last_user": [],
+      "last_ai": []
+     },
+     "arrangement": {
+      "layers": [
+       {
+        "name": "drums",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "timekeeper"
+       },
+       {
+        "name": "bass",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "keys",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "lead",
+        "active": false,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "response"
+       },
+       {
+        "name": "gm_40",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_0",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       },
+       {
+        "name": "gm_73",
+        "active": true,
+        "level": 0.5,
+        "density": 1.0,
+        "role": "support"
+       }
+      ],
+      "style": "solo violin single-line melody with piano accompaniment"
+     },
+     "interaction": {
+      "strategy": "FOLLOW",
+      "initiative": 0.0,
+      "current_lead": "user",
+      "user_active": false,
+      "awaiting_user": false,
+      "last_feedback": "长笛改在高八度加倍，小提琴保留。"
+     },
+     "rhythm": null,
+     "rhythm_mode": "follow",
+     "rhythm_sources": []
+    },
+    "bpm": 84,
+    "key": "A minor",
+    "chord": "E",
+    "progression": [
+     "Am",
+     "Dm",
+     "E",
+     "Am"
+    ],
+    "progression_start_bar": 0,
+    "current": {
+     "bar_index": 14,
+     "start_sample": 882000,
+     "end_sample": 945000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 71,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 76,
+       "start": 0,
+       "duration": 1.0,
+       "velocity": 78,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 64,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 68,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 79,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 74,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 71,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.0,
+       "duration": 1.5,
+       "velocity": 82,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 76,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 71,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 79,
+       "start": 3.5,
+       "duration": 0.5,
+       "velocity": 70,
+       "instrument": "gm_73"
+      }
+     ]
+    },
+    "queued": {
+     "bar_index": 15,
+     "start_sample": 945000,
+     "end_sample": 1008000,
+     "tempo_bpm": 84,
+     "beats": 4,
+     "output": {
+      "renderer": "mrt2_stream",
+      "format": "PCM16",
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_frames": 137143,
+      "model": "mrt2_small"
+     },
+     "notes": [
+      {
+       "pitch": 57,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 53,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 64,
+       "start": 0.0,
+       "duration": 3.8,
+       "velocity": 45,
+       "instrument": "gm_40"
+      },
+      {
+       "pitch": 81,
+       "start": 0.0,
+       "duration": 1.0,
+       "velocity": 80,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 69,
+       "start": 0.25,
+       "duration": 0.55,
+       "velocity": 65,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 72,
+       "start": 0.75,
+       "duration": 0.5,
+       "velocity": 54,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 84,
+       "start": 1.0,
+       "duration": 1.0,
+       "velocity": 84,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 76,
+       "start": 1.25,
+       "duration": 0.6,
+       "velocity": 60,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 81,
+       "start": 2.0,
+       "duration": 2.0,
+       "velocity": 76,
+       "instrument": "gm_73"
+      },
+      {
+       "pitch": 81,
+       "start": 2.25,
+       "duration": 0.55,
+       "velocity": 57,
+       "instrument": "gm_0"
+      },
+      {
+       "pitch": 76,
+       "start": 3.0,
+       "duration": 0.7,
+       "velocity": 49,
+       "instrument": "gm_0"
+      }
+     ]
+    },
+    "turns": [
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_4a5532d78ac44222a6f62bc66c1c408e",
+       "event_type": "speech",
+       "payload": {
+        "text": "长笛改在高八度加倍，小提琴保留。"
+       },
+       "provenance": {
+        "original_text": "长笛改在高八度加倍，小提琴保留。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_4a5532d78ac44222a6f62bc66c1c408e",
+       "text": "长笛改在高八度加倍，小提琴保留。",
+       "source": "text",
+       "status": "held",
+       "message": "无法执行“长笛高八度加倍”：当前没有八度移调或音域调整的操作，只能通过更换音色（如 Piccolo gm_72 或 Recorder gm_74）间接改变长笛的听感；如需这样处理请明确告知。"
+      },
+      "proposed_plan": {
+       "actions": [],
+       "based_on_state_version": 4,
+       "effective_at": {
+        "bar": 10,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_2c7b2503b3154b299219ce02e1bc56b7",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "layer:gm_40",
+        "layer:gm_0",
+        "playing"
+       ],
+       "reason": "长笛（Flute）已经作为独立声部加入；把它的旋律整体移到高八度——也就是与小提琴相隔一个八度加倍——目前没有对应的可执行操作，音域/八度移调不在我能做的范围内，所以这轮不改动任何声部，小提琴和钢琴保持原样。",
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_4a5532d78ac44222a6f62bc66c1c408e"
+       ],
+       "unresolved": [
+        "无法执行“长笛高八度加倍”：当前没有八度移调或音域调整的操作，只能通过更换音色（如 Piccolo gm_72 或 Recorder gm_74）间接改变长笛的听感；如需这样处理请明确告知。"
+       ],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_2c7b2503b3154b299219ce02e1bc56b7",
+       "based_on_state_version": 4,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 41100,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 11305,
+          "completion_tokens": 195,
+          "total_tokens": 11500
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"layer:gm_40\",\"layer:gm_0\",\"playing\"],\"actions\":[],\"transport\":{\"playing\":true,\"tempo_bpm\":null},\"reason\":\"长笛（Flute）已经作为独立声部加入；把它的旋律整体移到高八度——也就是与小提琴相隔一个八度加倍——目前没有对应的可执行操作，音域/八度移调不在我能做的范围内，所以这轮不改动任何声部，小提琴和钢琴保持原样。\",\"unresolved\":[\"无法执行“长笛高八度加倍”：当前没有八度移调或音域调整的操作，只能通过更换音色（如 Piccolo gm_72 或 Recorder gm_74）间接改变长笛的听感；如需这样处理请明确告知。\"],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 12847,
+       "schema_chars": 9120,
+       "request_chars": 41100,
+       "elapsed_ms": 2360.69,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [],
+       "based_on_state_version": 4,
+       "effective_at": {
+        "bar": 11,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_2c7b2503b3154b299219ce02e1bc56b7",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "layer:gm_40",
+        "layer:gm_0",
+        "playing"
+       ],
+       "reason": "长笛（Flute）已经作为独立声部加入；把它的旋律整体移到高八度——也就是与小提琴相隔一个八度加倍——目前没有对应的可执行操作，音域/八度移调不在我能做的范围内，所以这轮不改动任何声部，小提琴和钢琴保持原样。",
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true
+       },
+       "trigger_event_ids": [
+        "evt_4a5532d78ac44222a6f62bc66c1c408e"
+       ],
+       "unresolved": [
+        "无法执行“长笛高八度加倍”：当前没有八度移调或音域调整的操作，只能通过更换音色（如 Piccolo gm_72 或 Recorder gm_74）间接改变长笛的听感；如需这样处理请明确告知。"
+       ],
+       "valid_for_bars": 4
+      },
+      "elapsed_ms": 2374.78,
+      "plan_status": "held",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "state_version": 4,
+       "transport": {
+        "bar": 9,
+        "beat": 0.12044444444444445,
+        "next_bar": 10,
+        "beats_per_bar": 4,
+        "tempo_bpm": 84,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 9,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 0,
+           "quality": "min"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 9
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_40",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_73",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "solo violin single-line melody with piano accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "长笛改在高八度加倍，小提琴保留。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     },
+     {
+      "input_event": {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_ffc5f053458b4122a3a97a9e06d9c653",
+       "event_type": "speech",
+       "payload": {
+        "text": "长笛同度加倍小提琴的旋律。"
+       },
+       "provenance": {
+        "original_text": "长笛同度加倍小提琴的旋律。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "source": "text",
+       "started_at": null
+      },
+      "feedback": {
+       "id": "evt_ffc5f053458b4122a3a97a9e06d9c653",
+       "text": "长笛同度加倍小提琴的旋律。",
+       "source": "text",
+       "status": "applied",
+       "bar": 6,
+       "plan": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "keeps_material": false,
+       "partial_result": "加入长笛（gm_73）与小提琴（gm_40）同度齐奏，吹奏同一条单线条旋律；钢琴伴奏、和声与速度保持不变。 引擎无法强制长笛与小提琴在音高上完全同度锁定，只能让长笛作为独立声部按当前和声演奏；如需严格齐奏，请明确指定长笛的旋律来源。",
+       "score_change": null,
+       "message": "加入长笛（gm_73）与小提琴（gm_40）同度齐奏，吹奏同一条单线条旋律；钢琴伴奏、和声与速度保持不变。 引擎无法强制长笛与小提琴在音高上完全同度锁定，只能让长笛作为独立声部按当前和声演奏；如需严格齐奏，请明确指定长笛的旋律来源。",
+       "decision_source": "llm",
+       "timing": "prompt",
+       "playback": {
+        "bar": 6,
+        "sample": 378000,
+        "mode": "mrt2_conditioning"
+       }
+      },
+      "proposed_plan": {
+       "actions": [
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_73",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 4,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "layer:gm_0"
+       ],
+       "reason": "加入长笛（gm_73）与小提琴（gm_40）同度齐奏，吹奏同一条单线条旋律；钢琴伴奏、和声与速度保持不变。",
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true,
+        "tempo_bpm": 84
+       },
+       "trigger_event_ids": [
+        "evt_ffc5f053458b4122a3a97a9e06d9c653"
+       ],
+       "unresolved": [
+        "引擎无法强制长笛与小提琴在音高上完全同度锁定，只能让长笛作为独立声部按当前和声演奏；如需严格齐奏，请明确指定长笛的旋律来源。"
+       ],
+       "valid_for_bars": 4
+      },
+      "decision": {
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "based_on_state_version": 2,
+       "requested_model": "deepseek-flash",
+       "api": "chat_completions",
+       "reasoning_effort": null,
+       "attempts": [
+        {
+         "attempt": 1,
+         "request_chars": 36865,
+         "model": "deepseek-flash",
+         "usage": {
+          "prompt_tokens": 9794,
+          "completion_tokens": 171,
+          "total_tokens": 9965
+         },
+         "reply": "{\"strategy\":\"FOLLOW\",\"valid_for_bars\":4,\"preserve\":[\"tempo\",\"key\",\"progression\",\"layer:gm_0\"],\"actions\":[{\"action\":\"INTRODUCE_LAYER\",\"scope\":\"gm_73\",\"strength\":0.5,\"parameters\":{}}],\"transport\":{\"playing\":true,\"tempo_bpm\":84},\"reason\":\"加入长笛（gm_73）与小提琴（gm_40）同度齐奏，吹奏同一条单线条旋律；钢琴伴奏、和声与速度保持不变。\",\"unresolved\":[\"引擎无法强制长笛与小提琴在音高上完全同度锁定，只能让长笛作为独立声部按当前和声演奏；如需严格齐奏，请明确指定长笛的旋律来源。\"],\"style\":null}",
+         "reply_truncated": false,
+         "status": "accepted"
+        }
+       ],
+       "source": "llm",
+       "context_selection": {
+        "mode": "bounded_read_view",
+        "motifs_total": 0,
+        "motifs_visible": 0,
+        "motifs_omitted": 0,
+        "rhythms_total": 0,
+        "rhythms_visible": 0,
+        "rhythms_omitted": 0,
+        "older_history_dropped": 0,
+        "retrieval": "Current/active, explicitly named IDs, then recent material. Omitted material remains in JamState; ask for an ID/reselection when an old reference is unavailable."
+       },
+       "context_chars": 9167,
+       "schema_chars": 9069,
+       "request_chars": 36865,
+       "elapsed_ms": 1410.07,
+       "tags": {}
+      },
+      "bound_plan": {
+       "actions": [
+        {
+         "action": "INTRODUCE_LAYER",
+         "parameters": {},
+         "scope": "gm_73",
+         "strength": 0.5
+        }
+       ],
+       "based_on_state_version": 2,
+       "effective_at": {
+        "bar": 6,
+        "beat": 0.0
+       },
+       "plan_confidence": null,
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "preserve": [
+        "tempo",
+        "key",
+        "progression",
+        "layer:gm_0"
+       ],
+       "reason": "加入长笛（gm_73）与小提琴（gm_40）同度齐奏，吹奏同一条单线条旋律；钢琴伴奏、和声与速度保持不变。",
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "strategy": "FOLLOW",
+       "transport": {
+        "playing": true,
+        "tempo_bpm": 84
+       },
+       "trigger_event_ids": [
+        "evt_ffc5f053458b4122a3a97a9e06d9c653"
+       ],
+       "unresolved": [
+        "引擎无法强制长笛与小提琴在音高上完全同度锁定，只能让长笛作为独立声部按当前和声演奏；如需严格齐奏，请明确指定长笛的旋律来源。"
+       ],
+       "valid_for_bars": 4
+      },
+      "slot": {
+       "bar": 6,
+       "start_sample": 378000,
+       "enqueue_deadline_sample": 370282,
+       "decision_deadline_sample": 260032
+      },
+      "renderer_input": {
+       "kind": "score",
+       "arrangement": "llm",
+       "prepared_notes": 42,
+       "prepare_bars": 4,
+       "keeps_material": false
+      },
+      "elapsed_ms": 3035.87,
+      "arrangement": {
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "backend": "synth",
+       "source": "llm",
+       "requested_model": "deepseek-flash",
+       "status": "accepted",
+       "model": "deepseek-flash",
+       "usage": {
+        "prompt_tokens": 2053,
+        "completion_tokens": 381,
+        "total_tokens": 2434
+       },
+       "reply": "{\"notes\":[{\"instrument\":\"gm_73\",\"pitch\":76,\"start\":0,\"duration\":1.0,\"velocity\":78},{\"instrument\":\"gm_73\",\"pitch\":79,\"start\":1.0,\"duration\":1.0,\"velocity\":74},{\"instrument\":\"gm_73\",\"pitch\":81,\"start\":2.0,\"duration\":1.5,\"velocity\":82},{\"instrument\":\"gm_73\",\"pitch\":79,\"start\":3.5,\"duration\":0.5,\"velocity\":70},{\"instrument\":\"gm_73\",\"pitch\":81,\"start\":4.0,\"duration\":1.0,\"velocity\":80},{\"instrument\":\"gm_73\",\"pitch\":84,\"start\":5.0,\"duration\":1.0,\"velocity\":84},{\"instrument\":\"gm_73\",\"pitch\":81,\"start\":6.0,\"duration\":2.0,\"velocity\":76},{\"instrument\":\"gm_73\",\"pitch\":79,\"start\":8.0,\"duration\":1.0,\"velocity\":78},{\"instrument\":\"gm_73\",\"pitch\":76,\"start\":9.0,\"duration\":1.0,\"velocity\":72},{\"instrument\":\"gm_73\",\"pitch\":74,\"start\":10.0,\"duration\":1.0,\"velocity\":74},{\"instrument\":\"gm_73\",\"pitch\":77,\"start\":11.0,\"duration\":1.0,\"velocity\":70},{\"instrument\":\"gm_73\",\"pitch\":79,\"start\":12.0,\"duration\":1.5,\"velocity\":80},{\"instrument\":\"gm_73\",\"pitch\":74,\"start\":13.5,\"duration\":0.5,\"velocity\":68},{\"instrument\":\"gm_73\",\"pitch\":76,\"start\":14.0,\"duration\":2.0,\"velocity\":76}]}",
+       "reply_truncated": false,
+       "output": {
+        "notes": [
+         {
+          "instrument": "gm_73",
+          "pitch": 76,
+          "start": 0,
+          "duration": 1.0,
+          "velocity": 78
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 79,
+          "start": 1.0,
+          "duration": 1.0,
+          "velocity": 74
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 81,
+          "start": 2.0,
+          "duration": 1.5,
+          "velocity": 82
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 79,
+          "start": 3.5,
+          "duration": 0.5,
+          "velocity": 70
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 81,
+          "start": 4.0,
+          "duration": 1.0,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 84,
+          "start": 5.0,
+          "duration": 1.0,
+          "velocity": 84
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 81,
+          "start": 6.0,
+          "duration": 2.0,
+          "velocity": 76
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 79,
+          "start": 8.0,
+          "duration": 1.0,
+          "velocity": 78
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 76,
+          "start": 9.0,
+          "duration": 1.0,
+          "velocity": 72
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 74,
+          "start": 10.0,
+          "duration": 1.0,
+          "velocity": 74
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 77,
+          "start": 11.0,
+          "duration": 1.0,
+          "velocity": 70
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 79,
+          "start": 12.0,
+          "duration": 1.5,
+          "velocity": 80
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 74,
+          "start": 13.5,
+          "duration": 0.5,
+          "velocity": 68
+         },
+         {
+          "instrument": "gm_73",
+          "pitch": 76,
+          "start": 14.0,
+          "duration": 2.0,
+          "velocity": 76
+         }
+        ]
+       },
+       "elapsed_ms": 1605.43
+      },
+      "playback_receipt": {
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "bar": 6,
+       "start_sample": 378000
+      },
+      "plan_status": "applied",
+      "decision_state": {
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "state_version": 2,
+       "transport": {
+        "bar": 3,
+        "beat": 2.2055238095238097,
+        "next_bar": 4,
+        "beats_per_bar": 4,
+        "tempo_bpm": 84,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 9,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 0,
+           "quality": "min"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 3
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_40",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "solo violin single-line melody with piano accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "长笛同度加倍小提琴的旋律。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      },
+      "state_after_playback": {
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "state_version": 3,
+       "transport": {
+        "bar": 6,
+        "beat": 0.0,
+        "next_bar": 7,
+        "beats_per_bar": 4,
+        "tempo_bpm": 84,
+        "playing": true
+       },
+       "harmony": {
+        "key": {
+         "tonic": 9,
+         "mode": "minor"
+        },
+        "progression_variant": 0,
+        "progression": {
+         "start_bar": 0,
+         "chords": [
+          {
+           "offset": 0,
+           "quality": "min"
+          },
+          {
+           "offset": 5,
+           "quality": "min"
+          },
+          {
+           "offset": 7,
+           "quality": "maj"
+          },
+          {
+           "offset": 0,
+           "quality": "min"
+          }
+         ]
+        }
+       },
+       "form": {
+        "section": "groove",
+        "bars_elapsed": 6
+       },
+       "feel": {
+        "energy": 1,
+        "density": 1.0,
+        "brightness": 0.5,
+        "tension": 0.0,
+        "tags": []
+       },
+       "motifs": {
+        "current_id": null,
+        "items": [],
+        "last_user": [],
+        "last_ai": []
+       },
+       "arrangement": {
+        "layers": [
+         {
+          "name": "drums",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "timekeeper"
+         },
+         {
+          "name": "bass",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "keys",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "lead",
+          "active": false,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "response"
+         },
+         {
+          "name": "gm_40",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_0",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         },
+         {
+          "name": "gm_73",
+          "active": true,
+          "level": 0.5,
+          "density": 1.0,
+          "role": "support"
+         }
+        ],
+        "style": "solo violin single-line melody with piano accompaniment"
+       },
+       "interaction": {
+        "strategy": "FOLLOW",
+        "initiative": 0.0,
+        "current_lead": "user",
+        "user_active": false,
+        "awaiting_user": false,
+        "last_feedback": "长笛同度加倍小提琴的旋律。"
+       },
+       "rhythm": null,
+       "rhythm_mode": "follow",
+       "rhythm_sources": []
+      }
+     }
+    ],
+    "captures": [],
+    "renderer": "mrt2_stream",
+    "timbres": null,
+    "sample": 883433,
+    "mrt2_stream": {
+     "recent_bars": [
+      {
+       "bar": 4,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano",
+       "style_tokens": [
+        509,
+        98,
+        90,
+        543,
+        254,
+        379,
+        509,
+        919,
+        725,
+        889,
+        568,
+        194
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.18,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 45.939,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 191,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2
+       },
+       "frames": 72,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1229.992,
+       "frame_p95_ms": 20.133
+      },
+      {
+       "bar": 5,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano",
+       "style_tokens": [
+        509,
+        98,
+        90,
+        543,
+        254,
+        379,
+        509,
+        919,
+        725,
+        889,
+        568,
+        194
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.033,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.06,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 155,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2
+       },
+       "frames": 71,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1144.682,
+       "frame_p95_ms": 16.466
+      },
+      {
+       "bar": 6,
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": true,
+       "condition_ready_ms": 71.18,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 101.251,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 231,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 4
+       },
+       "frames": 71,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1259.01,
+       "frame_p95_ms": 18.689
+      },
+      {
+       "bar": 7,
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.042,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.399,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 257,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 3
+       },
+       "frames": 72,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1159.12,
+       "frame_p95_ms": 16.41
+      },
+      {
+       "bar": 8,
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.205,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 52.433,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 255,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 4
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1251.656,
+       "frame_p95_ms": 24.051
+      },
+      {
+       "bar": 9,
+       "plan_id": "plan_557d6bf2e2aa47fbb3a19db054b4ee9a",
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.215,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 35.88,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 230,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 3
+       },
+       "frames": 72,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1227.23,
+       "frame_p95_ms": 20.013
+      },
+      {
+       "bar": 10,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.229,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 57.968,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 231,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 4
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1233.325,
+       "frame_p95_ms": 19.697
+      },
+      {
+       "bar": 11,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.241,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 37.501,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 254,
+        "drum_frames": 0,
+        "held_pitches": 1
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 3
+       },
+       "frames": 72,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1226.806,
+       "frame_p95_ms": 19.991
+      },
+      {
+       "bar": 12,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.21,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 55.806,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 254,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 4
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1273.529,
+       "frame_p95_ms": 19.787
+      },
+      {
+       "bar": 13,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.167,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 57.742,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 230,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 3
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1240.919,
+       "frame_p95_ms": 20.055
+      },
+      {
+       "bar": 14,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.044,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 16.156,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 72,
+        "pitch_cells": 231,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 4
+       },
+       "frames": 72,
+       "frames_over_40ms": 0,
+       "generation_wall_ms": 1158.282,
+       "frame_p95_ms": 16.478
+      },
+      {
+       "bar": 15,
+       "plan_id": null,
+       "style_prompt": "violin, acoustic grand piano, flute",
+       "style_tokens": [
+        509,
+        98,
+        226,
+        543,
+        606,
+        379,
+        593,
+        919,
+        813,
+        374,
+        505,
+        959
+       ],
+       "audio_ref_event": null,
+       "audio_reference_prepared": false,
+       "style_reencoded": false,
+       "condition_ready_ms": 0.231,
+       "conditioning": "text_pitch_drum",
+       "first_model_pcm_ms": 53.499,
+       "backing_context_restored": false,
+       "grid": {
+        "frame_rate": 25,
+        "frames": 71,
+        "pitch_cells": 255,
+        "drum_frames": 0,
+        "held_pitches": 0
+       },
+       "score_layers": {
+        "gm_0": 5,
+        "gm_40": 2,
+        "gm_73": 3
+       },
+       "frames": 71,
+       "frames_over_40ms": 1,
+       "generation_wall_ms": 1232.199,
+       "frame_p95_ms": 20.213
+      }
+     ],
+     "generated_frames": 1143,
+     "frames_over_40ms": 8,
+     "replayed_bars": 8
+    },
+    "runtime": {
+     "log_write_failures": 0,
+     "last_log_error": null,
+     "event_count": 3,
+     "plan_count": 2,
+     "turn_count": 3
+    },
+    "opening": {
+     "mode": "warm",
+     "requested_model": "deepseek-flash",
+     "model": "deepseek-flash",
+     "usage": {
+      "prompt_tokens": 2541,
+      "completion_tokens": 248,
+      "total_tokens": 2789
+     },
+     "reply": "{\n  \"tempo_bpm\": 84,\n  \"rhythm_steps\": [],\n  \"tonic\": 9,\n  \"mode\": \"minor\",\n  \"chords\": [\n    {\"offset\": 0, \"quality\": \"min\"},\n    {\"offset\": 5, \"quality\": \"min\"},\n    {\"offset\": 7, \"quality\": \"maj\"},\n    {\"offset\": 0, \"quality\": \"min\"}\n  ],\n  \"instruments\": [\"gm_40\", \"gm_0\"],\n  \"reason\": \"用户要求小提琴单线条主题、钢琴伴奏，因此仅选用小提琴（gm_40）和钢琴（gm_0），无鼓、贝斯等无关声部。未指定速度，取中板84 BPM便于抒情旋律；未指定调式，基于无哼唱信息，选定A小调（tonic=9, mode=minor）以契合小提琴的温暖音色。和弦进行为Am–Dm–G–Am（偏移0 min, 5 min, 7 maj, 0 min），简单自然。节奏网格未锁定且不需要鼓组，故rhythm_steps留空。\"\n}",
+     "reply_truncated": false,
+     "instruments": [
+      {
+       "name": "gm_40",
+       "label": "Violin"
+      },
+      {
+       "name": "gm_0",
+       "label": "Piano 1"
+      }
+     ],
+     "settings": {
+      "tempo_bpm": 84,
+      "tempo_source": "model",
+      "key": "A minor",
+      "key_source": "model",
+      "rhythm_source": null,
+      "rhythm_beats_zero_based": [],
+      "beats_per_bar": 4
+     },
+     "reason": "以Violin、Piano 1开场，84 BPM，A minor。和弦依次为Am、Dm、E、Am。",
+     "model_reason": "用户要求小提琴单线条主题、钢琴伴奏，因此仅选用小提琴（gm_40）和钢琴（gm_0），无鼓、贝斯等无关声部。未指定速度，取中板84 BPM便于抒情旋律；未指定调式，基于无哼唱信息，选定A小调（tonic=9, mode=minor）以契合小提琴的温暖音色。和弦进行为Am–Dm–G–Am（偏移0 min, 5 min, 7 maj, 0 min），简单自然。节奏网格未锁定且不需要鼓组，故rhythm_steps留空。",
+     "input_events": [
+      {
+       "confidence": null,
+       "ended_at": null,
+       "event_id": "evt_597ee09023ba4b52973ea64b531a3984",
+       "event_type": "speech",
+       "payload": {
+        "text": "用小提琴演奏单线条主题，钢琴伴奏。"
+       },
+       "provenance": {
+        "original_text": "用小提琴演奏单线条主题，钢琴伴奏。",
+        "producer": "text",
+        "target": "band"
+       },
+       "schema_version": "1.0.0",
+       "session_id": "7ab7199819734963894beec9e3d90d4a",
+       "source": "text",
+       "started_at": null
+      }
+     ],
+     "mrt2_preview": null
+    }
+   }
+  }
+ ],
+ "capture_errors": [],
+ "error": null,
+ "captured_bars": {
+  "0": "bar_000.ogg",
+  "1": "bar_001.ogg",
+  "2": "bar_002.ogg",
+  "3": "bar_003.ogg",
+  "4": "bar_004.ogg",
+  "5": "bar_005.ogg",
+  "6": "bar_006.ogg",
+  "7": "bar_007.ogg",
+  "8": "bar_008.ogg",
+  "9": "bar_009.ogg",
+  "10": "bar_010.ogg",
+  "11": "bar_011.ogg",
+  "12": "bar_012.ogg",
+  "13": "bar_013.ogg",
+  "14": "bar_014.ogg",
+  "15": "bar_015.ogg"
+ }
+}
