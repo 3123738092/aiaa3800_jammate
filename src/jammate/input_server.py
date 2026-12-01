@@ -74,9 +74,9 @@ class Handler(SimpleHTTPRequestHandler):
             explicit_classic = classic and "classic" in parse_qs(query).get("view", ())
             allowed_origin = canonical
             if not bypass_local and host != urlsplit(canonical).netloc.lower():
-                backup = self.backup_origin()
-                if backup and host == urlsplit(backup).netloc.lower():
-                    allowed_origin = backup
+                origins = (*getattr(self.server, "public_origins", ()), self.backup_origin())
+                allowed_origin = next((origin for origin in origins if origin and host == urlsplit(origin).netloc.lower()),
+                                      canonical)
             if not bypass_local and (host != urlsplit(allowed_origin).netloc.lower() or (classic and not explicit_classic)):
                 destination = "/jam-classic.html" if explicit_classic else "/jam.html"
                 self.send_response(302)

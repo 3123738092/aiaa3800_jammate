@@ -18,7 +18,7 @@ PUBLIC_ORIGIN = "https://studio.example.com"
 
 
 @contextmanager
-def serve(public_origin=None, *, origin_file=None, drain_file=None):
+def serve(public_origin=None, *, additional_origins=(), origin_file=None, drain_file=None):
     @contextmanager
     def open_bar(session, index, *, replayable=False):
         assert (session, index) == ("jam", 2)
@@ -26,6 +26,7 @@ def serve(public_origin=None, *, origin_file=None, drain_file=None):
 
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=ROOT)) as server:
         server.public_origins = {public_origin} if public_origin else set()
+        server.public_origins.update(additional_origins)
         server.canonical_origin = public_origin
         server.public_origin_file = origin_file
         server.remote_backend_url = ""
@@ -111,6 +112,15 @@ def test_current_backup_keeps_the_studio_and_classic_on_its_own_host(tmp_path):
         origin_file.write_text("https://next.example.com")
         assert request(port, "GET", "/jam.html", host=backup)[0] == 302
         assert request(port, "GET", "/jam.html", host="next.example.com")[0] == 200
+
+
+def test_configured_secondary_origin_keeps_its_own_session():
+    secondary = "backup.example.com"
+    with serve(PUBLIC_ORIGIN, additional_origins=(f"https://{secondary}",)) as port:
+        assert request(port, "GET", "/jam.html", host=secondary)[0] == 200
+        assert request(port, "GET", "/jam-classic.html?view=classic", host=secondary)[0] == 200
+        assert request(port, "GET", "/jam-classic.html", host=secondary)[0] == 302
+        assert request(port, "GET", "/jam.html", host="untrusted.example.com")[0] == 302
 
 
 def test_release_notice_and_drain_are_independent(tmp_path, monkeypatch):

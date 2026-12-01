@@ -2,6 +2,12 @@
 
 JamMate 是 AIAA 3800 的浏览器音乐工作台。你可以用一句话、哼唱、拍手或 MIDI 开场，之后边听边调整乐队。工作台显示每次指令的处理结果，也能导出这场演奏的 WAV。
 
+## 在线使用
+
+电脑和手机都用团队邀请链接进入 Studio。首次使用语音时，允许浏览器使用麦克风。看到「在听」后可以说「Hey JamMate」，也可以点麦克风说一句指令。演奏开始后，可以接着说「加一条贝斯，鼓照旧」，在 Inspector 查看执行与实际播放记录。
+
+团队默认入口走 HTTPS。已经加入团队 Tailscale 的成员也可直接用内网入口，两条入口分别保存登录状态。请在浏览器的新标签页打开团队邀请链接。 [团队站](https://manly-mammary-entree.ngrok-free.dev/team-login) · [Tailscale 入口](https://cx25mac-mini.tail413e5b.ts.net/team-login)
+
 ## 在 Windows 上启动
 
 用 Python 3.12 在 PowerShell 里运行。首次试用只需要本地规则和内置合成器。
