@@ -111,7 +111,9 @@ function saveRequest(id, requestId) {
 }
 
 function isComponentPlayback() {
-  return new URLSearchParams(location.search).get('arrangement') === 'components';
+  const mode = new URLSearchParams(location.search).get('arrangement');
+  return mode === 'components' || (mode !== 'classic' &&
+    Boolean(service?.component_preview || service?.studio_requires_stream));
 }
 
 function studioProfile() {
@@ -134,12 +136,12 @@ function renderConnection() {
   const mode = $('arrangement-mode');
   $('arrangement-setting').hidden = !service?.component_preview;
   mode.disabled = Boolean(live || preparing);
-  mode.value = profile.renderer === 'components' ? 'components' : '';
+  mode.value = isComponentPlayback() ? 'components' : 'classic';
   $('backend-agent').textContent = !ready ? '未连接' : profile.agent === 'llm' ? '大模型 Agent' : '本地规则';
   $('backend-arranger').textContent = !ready ? '未连接' : profile.arranger === 'llm_all' ? '大模型编排' : '本地规则';
   $('backend-renderer').textContent = !ready ? '未连接' : profile.renderer === 'mrt2_stream'
     ? (service?.sampled_drum_kit ? '纯鼓 MIDI · 乐队 MRT2' : 'MRT2 流式伴奏')
-    : profile.renderer === 'components' ? '独立声部 · 试用' : profile.renderer === null ? '当前音频后端不可用' : '本地合成器';
+    : profile.renderer === 'components' ? '独立声部混音' : profile.renderer === null ? '当前音频后端不可用' : '本地合成器';
   $('backend-stop').disabled = !live?.id;
   const choices = service?.llm_backends ?? [];
   const selector = $('llm-backend');
@@ -755,7 +757,7 @@ $('backend-stop').onclick = () => { stop(); $('backend-dialog').close(); };
 $('arrangement-mode').onchange = event => {
   if (live || preparing) return;
   const url = new URL(location.href);
-  if (event.target.value === 'components') url.searchParams.set('arrangement', 'components');
+  if (event.target.value === 'classic') url.searchParams.set('arrangement', 'classic');
   else url.searchParams.delete('arrangement');
   history.replaceState(null, '', url);
   renderConnection();
